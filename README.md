@@ -62,7 +62,6 @@ Roles come in three types, which change how results are shown:
 - **Competitive Landscape:** up to 10 employers competing for the talent. **Local** employers (headquartered or with major operations in that city, in the selected industry) are listed first, then **Global** national and global players. US-only employers are left out of non-US markets.
 - **Work Mode Preferences** donut (remote / hybrid / in-office).
 - **What Employees Want:** top perks by importance.
-- **Insights strip:** Hiring Difficulty, Grid Advantage, Time to Hire.
 
 ### Talent Market Command Center (7 tabs)
 | Tab | What it shows |
@@ -80,13 +79,17 @@ Roles come in three types, which change how results are shown:
 ### Export the analysis
 After a search, an **Analysis ready** bar appears at the top of the results with two downloads:
 
-- **Download PDF report:** a 5-page, 16:9 deck with the Global Workforce Grid logo and dark theme.
+- **Download PDF report:** a 7-page, 16:9 deck with the Global Workforce Grid logo and dark theme.
   1. Talent Market Summary: KPI tiles, key takeaways, opportunity score
   2. Job Demand & Talent Supply: demand bars, talent availability, work-mode split, market signals
   3. Compensation Benchmarks: P25/P50/P75 table, pay-range chart, bonus and city multiplier
-  4. Competitor Analysis & Skills: top hiring companies with scores, in-demand skills, candidate priorities
-  5. Location Comparison & Recommendations: comparison markets, prioritized actions, disclaimer
-- **Download Excel:** an .xlsx workbook with 11 sheets: Summary, Compensation (USD-formatted), Demand, Talent Supply, Work Mode, Competitors, Skills, Candidate Priorities, Locations, Recommendations and Notes.
+  4. Competitor Analysis & Skills: competitive landscape with scores, in-demand skills, candidate priorities
+  5. Location Comparison & Recommendations: comparison markets and prioritized actions
+  6. Data Sources: each source tagged in the report, what it was used for, and a clickable link
+  7. Closing page: the globe logo, wordmark and full legal statement
+- **Download Excel:** an .xlsx workbook with 12 sheets: Summary, Compensation (USD-formatted), Demand, Talent Supply, Work Mode, Competitors, Skills, Candidate Priorities, Locations, Recommendations, **Data Sources** (with clickable links) and **Legal**.
+
+The source list and legal text live in the `SOURCES` and `LEGAL` arrays in `index.html`; edit them there and both downloads update.
 
 Files are named `Global Workforce Grid - <City> - <Role>`. Both are built in the visitor's browser; nothing is sent to a server. The PDF and Excel libraries (jsPDF and SheetJS) load from cdnjs only when a download button is clicked, so the page itself stays fast.
 
