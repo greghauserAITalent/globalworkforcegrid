@@ -10,15 +10,14 @@ The entire site is one self-contained file, `index.html`. The logo and globe art
 
 | Section | Anchor | Description |
 |---|---|---|
-| Navigation | — | Logo, section links, Sign In, Get Started. Collapses to a menu on mobile. |
+| Navigation | — | Logo, section links, Sign In, Get Started (jumps to the Platform). Collapses to a menu on mobile. |
 | Hero | `#top` | Headline, "Explore the Platform" button, open-data value statement with disclaimer link, and an animated dashboard preview. |
 | Stats strip | — | Headline figures (cities, roles, shortlist time, passive talent share). |
 | Solutions | `#solutions` | Six service cards. |
 | Platform | `#platform` | Interactive Talent Market Intelligence search and Command Center (see below). |
 | Global Talent | `#global` | Passive-talent network overview. |
 | Enterprise | `#enterprise` | Enterprise, security and reporting cards. |
-| Contact | `#contact` / `#company` | Briefing request form. |
-| Footer | `#resources` | Links, full informational-use disclaimer, privacy and cookie links. |
+| Footer | `#resources` / `#company` | About text, links, full informational-use disclaimer, privacy and cookie links. |
 
 ---
 
@@ -95,7 +94,6 @@ function activateMarketing(){ /* marketing / ad tags here */ }
 
 ## Before going live
 
-- [ ] **Contact form:** it currently shows a thank-you message but doesn't send anything. Connect it to a form service such as Formspree, or to your own endpoint.
 - [ ] **Sign In:** it currently shows a short message. Point it to the client portal once one exists.
 - [ ] **Analytics and marketing tags:** add them to the consent functions above if needed.
 - [ ] **Legal review:** have counsel review the disclaimer and the Privacy & Cookie Policy wording.
