@@ -1638,7 +1638,7 @@ function exportXLSX(){
 /* ===================== FEEDBACK & PUBLIC REVIEWS ===================== */
 /* REVIEWS_API: paste your Google Apps Script web-app URL here (see README) so reviews are shared with every visitor.
    Left blank, reviews are stored only in the visitor's own browser. */
-var REVIEWS_API='https://script.google.com/macros/s/AKfycbwXdbeGFdP4ThRY06nEeFe1mwti_m3oQapLicFVMg3MmyS5XUxkEUGnL9o3AMwpQfxM/exec';
+var REVIEWS_API='https://script.google.com/macros/s/AKfycbz1BYNVW53rc38KDwA5PCPkfH1MmAj0J7bQLW-hyJ133iz2m5m8w-hv7f2aDVlwDnIl/exec';
 var RV={list:[],summary:null,sort:'new',shown:6};
 function rvName(f,l){l=String(l||'').trim();return String(f||'').trim()+(l?' '+l.charAt(0).toUpperCase()+'.':'')}
 function rvLocal(){try{return JSON.parse(localStorage.getItem('gwg_feedback')||'[]')}catch(e){return []}}
