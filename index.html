@@ -63,7 +63,7 @@ section{position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;position:relative}
 .hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:700;margin-bottom:22px}
 .hero p.lead{margin-bottom:32px}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-btns{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .trusted{margin-top:54px}
 .trusted p{font-size:14px;color:var(--mute);margin-bottom:14px}
 .logos{display:flex;gap:30px;flex-wrap:wrap;align-items:center;color:#8E9BBD;font-weight:600;font-size:19px;font-family:var(--head)}
@@ -339,8 +339,41 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:4px}
 .ex-btns .btn{padding:11px 18px;font-size:14px}
 .btn:disabled{opacity:.7;cursor:wait;transform:none}
 .spin.sm{width:14px;height:14px;border-width:2px;margin:0;border-color:rgba(5,33,58,.3);border-top-color:currentColor}
-.fb{margin-top:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:30px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(500px 240px at 0% 0%,rgba(46,230,197,.09),transparent 60%),var(--panel)}
-.fb[hidden],.fb-ok[hidden],.form[hidden]{display:none}
+.fb-wrap{margin-top:22px;display:grid;gap:18px}
+.fb{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:30px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(500px 240px at 0% 0%,rgba(46,230,197,.09),transparent 60%),var(--panel)}
+.fb-ok[hidden],.form[hidden],.hero-rt[hidden],#rv-more[hidden]{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sd{position:relative;display:inline-block;color:rgba(255,255,255,.16);font-size:15px;letter-spacing:2px;line-height:1;white-space:nowrap}
+.sd-on{position:absolute;left:0;top:0;overflow:hidden;color:#F5B544}
+.sd-lg{font-size:22px}
+.rs{margin-top:24px;padding:20px;border-radius:14px;border:1px solid var(--line2);background:rgba(10,17,36,.45)}
+.rs-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.rs-avg{font-family:var(--head);font-size:46px;font-weight:700;line-height:1}
+.rs-count{font-size:13px;color:var(--mute);margin-top:6px}
+.rs-dist{display:grid;gap:6px}
+.rs-row{display:grid;grid-template-columns:26px 1fr 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.rs-row .row-b{height:6px}
+.rs-row .row-b i{background:#F5B544}
+.rs-row b{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--mute);font-weight:400}
+.rv-wall{padding:28px 30px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.rv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.rv-h h3{font-size:22px}
+.rv-sort{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.rv-sort select{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;color:var(--ink);font-size:13px}
+.rv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rv{padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:8px}
+.rv-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv-top small{font-size:12px;color:var(--mute)}
+.rv p{font-size:14.5px;color:var(--ink);white-space:pre-line;word-wrap:break-word}
+.rv-who{font-size:13px;color:var(--ink2)}
+.rv-who b{color:var(--ink);font-weight:600}
+.rv-ctx{font-size:11.5px;color:var(--mute);font-family:var(--mono)}
+.rv-empty{grid-column:1/-1;text-align:center;padding:30px;border:1.5px dashed var(--line2);border-radius:12px;color:var(--mute)}
+.rv-more{text-align:center;margin-top:16px}
+.hero-rt{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.hero-rt b{color:var(--ink);font-family:var(--head)}
+.hero-rt:hover{color:var(--ink)}
+@media(max-width:860px){.rv-grid{grid-template-columns:1fr}.rv-wall{padding:22px}}
 .fb h3{font-size:26px;margin:8px 0 8px}
 .fb-l p{color:var(--ink2);font-size:15px}
 .fb-ctx{margin-top:16px;font-size:13px;color:var(--mute)}
@@ -503,6 +536,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
       <p class="lead">Empowering global enterprises with a dynamic network of distributed workforce solutions and real-time connectivity.</p>
       <div class="hero-btns">
         <a class="btn btn-primary" href="#platform">Explore the Platform</a>
+        <a class="hero-rt" id="hero-rt" href="#fb" hidden><span class="sd"><span class="sd-on" id="hero-rt-on" style="width:0%">★★★★★</span>★★★★★</span><b id="hero-rt-avg"></b><span id="hero-rt-n"></span></a>
       </div>
       <div class="trusted">
         <div class="open-data">
@@ -604,32 +638,51 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
 
     <div id="mi-results" class="mi-results"><div class="hint">ENTER A CITY AND ROLE, THEN ANALYZE MARKET</div></div>
 
-    <div class="fb" id="fb" hidden>
-      <div class="fb-l">
-        <div class="eyebrow">Feedback</div>
-        <h3>Was this information helpful?</h3>
-        <p>Rate this analysis and tell us how we can make the grid more useful for your team.</p>
-        <div class="fb-ctx">You&rsquo;re rating: <b id="fb-ctx"></b></div>
-      </div>
-      <div>
-        <form class="form" id="fb-form" novalidate>
-          <div>
-            <div class="stars" id="stars" role="radiogroup" aria-label="Rating from 1 to 5 stars">
-              <button type="button" class="star" role="radio" aria-checked="false" aria-label="1 star">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="2 stars">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="3 stars">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="4 stars">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+    <div id="fb" class="fb-wrap">
+      <div class="fb">
+        <div class="fb-l">
+          <div class="eyebrow">Feedback</div>
+          <h3>Was this information helpful?</h3>
+          <p>Rate your analysis and share what worked. Reviews are shown below for everyone to read.</p>
+          <div class="fb-ctx">You&rsquo;re rating: <b id="fb-ctx">the Global Workforce Grid platform</b></div>
+          <div class="rs" id="rs" aria-live="polite">
+            <div class="rs-top">
+              <div class="rs-avg" id="rs-avg">&ndash;</div>
+              <div><div class="sd sd-lg" id="rs-stars"><span class="sd-on" style="width:0%">★★★★★</span>★★★★★</div><div class="rs-count" id="rs-count">No reviews yet</div></div>
             </div>
-            <div class="star-lbl" id="star-lbl">Select a rating</div>
+            <div class="rs-dist" id="rs-dist"></div>
           </div>
-          <div class="two"><input name="fn" placeholder="First name" autocomplete="given-name" maxlength="60" aria-label="First name"><input name="ln" placeholder="Last name" autocomplete="family-name" maxlength="60" aria-label="Last name"></div>
-          <input name="co" placeholder="Company" autocomplete="organization" maxlength="100" aria-label="Company">
-          <textarea name="rv" rows="4" placeholder="Your review — what was useful, and what would make it better?" maxlength="2000" aria-label="Review"></textarea>
-          <div class="fb-err" id="fb-err" role="alert"></div>
-          <div class="fb-foot"><button class="btn btn-primary" type="submit">Submit review</button><small>Please don&rsquo;t include confidential information. See our <a href="#" onclick="openModal('m-privacy');return false">Privacy Policy</a>.</small></div>
-        </form>
-        <div class="fb-ok" id="fb-ok" hidden>
-          <h4>Thanks for your review!</h4>
-          <div id="fb-ok-body"></div>
-          <button class="btn btn-ghost" id="fb-again" type="button">Submit another review</button>
         </div>
+        <div>
+          <form class="form" id="fb-form" novalidate>
+            <div>
+              <div class="stars" id="stars" role="radiogroup" aria-label="Rating from 1 to 5 stars">
+                <button type="button" class="star" role="radio" aria-checked="false" aria-label="1 star">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="2 stars">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="3 stars">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="4 stars">★</button><button type="button" class="star" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+              </div>
+              <div class="star-lbl" id="star-lbl">Select a rating</div>
+            </div>
+            <div class="two"><input name="fn" placeholder="First name" autocomplete="given-name" maxlength="60" aria-label="First name"><input name="ln" placeholder="Last name" autocomplete="family-name" maxlength="60" aria-label="Last name"></div>
+            <input name="co" placeholder="Company" autocomplete="organization" maxlength="100" aria-label="Company">
+            <textarea name="rv" rows="4" placeholder="Your review — what was useful, and what would make it better?" maxlength="2000" aria-label="Review"></textarea>
+            <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="fb-err" id="fb-err" role="alert"></div>
+            <div class="fb-foot"><button class="btn btn-primary" type="submit">Submit review</button><small>Your rating, review, first name, last initial and company are shown publicly. Your full last name is not. Please don&rsquo;t include confidential information. <a href="#" onclick="openModal('m-privacy');return false">Privacy Policy</a></small></div>
+          </form>
+          <div class="fb-ok" id="fb-ok" hidden>
+            <h4>Thanks for your review!</h4>
+            <div id="fb-ok-body"></div>
+            <button class="btn btn-ghost" id="fb-again" type="button">Submit another review</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-wall">
+        <div class="rv-h">
+          <h3>What people are saying</h3>
+          <label class="rv-sort">Sort <select id="rv-sort"><option value="new">Newest</option><option value="high">Highest rated</option><option value="low">Lowest rated</option></select></label>
+        </div>
+        <div class="rv-grid" id="rv-grid"></div>
+        <div class="rv-more"><button class="btn btn-ghost" id="rv-more" hidden>Show more reviews</button></div>
       </div>
     </div>
   </div>
@@ -713,7 +766,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     <h3 id="pvt">Privacy &amp; Cookie Policy</h3>
     <p>This summary explains how the Global Workforce Grid website handles information.</p>
     <h5>What we collect</h5>
-    <ul><li>Feedback you choose to submit: your rating, review, first and last name and company.</li><li>With your consent, cookie and usage data such as pages visited and device type.</li></ul>
+    <ul><li>Reviews you choose to submit: your rating, review, first and last name and company. Your rating, review, first name, last initial and company are published on the site; your full last name is not.</li><li>With your consent, cookie and usage data such as pages visited and device type.</li></ul>
     <h5>How we use it</h5>
     <ul><li>To review feedback and improve the site and its data.</li><li>To operate, secure and improve the site.</li><li>For analytics and marketing only if you have opted in.</li></ul>
     <h5>Cookies we use</h5>
@@ -1070,7 +1123,7 @@ function miRun(){
     h+='<div class="src">Modeled from public labor-market and compensation sources (BLS, Levels.fyi, Glassdoor, LinkedIn Salary Insights, Radford/Aon public releases) &middot; Global Workforce Grid Market Intelligence Engine &middot; Updated Q4 2026<br>Built from open-source public data; some figures are estimated where public data is limited. For informational use only &mdash; not compensation, legal or employment advice. <a href="#" onclick="openModal(\'m-disclaimer\');return false" style="color:var(--cyan)">Disclaimer</a></div>';
     el.innerHTML=h;
     tmcRender();
-    $('fb').hidden=false;$('fb-ctx').textContent=c.label+' · '+x.roleLabel;
+    $('fb-ctx').textContent=c.label+' · '+x.roleLabel;
   },650);
 }
 function bars(rows){return rows.map(function(r){return '<div class="row"><div class="row-l">'+esc(r.n)+'</div><div class="row-b"><i style="width:'+r.p+'%;background:'+r.c+'"></i></div><div class="row-v">'+r.p+'%</div></div>'}).join('')}
@@ -1369,10 +1422,41 @@ function exportXLSX(){
   }).catch(function(){toast('Couldn’t load the Excel builder. Check your connection and try again.')}).then(function(){setBusy('btn-xlsx',false)});
 }
 
-/* ===================== FEEDBACK ===================== */
-/* Set FEEDBACK_ENDPOINT to a form service URL (e.g. a Formspree form endpoint) to receive reviews.
-   Left blank, reviews are kept only in the visitor's own browser. */
-var FEEDBACK_ENDPOINT='';
+/* ===================== FEEDBACK & PUBLIC REVIEWS ===================== */
+/* REVIEWS_API: paste your Google Apps Script web-app URL here (see README) so reviews are shared with every visitor.
+   Left blank, reviews are stored only in the visitor's own browser. */
+var REVIEWS_API='https://script.google.com/macros/s/AKfycbybTu245nV4iHDhyktDs9RjJgD-hMYnZbxRR00_QP4djLR5l-_LhRXVZOJ10Hd68cAK/exec';
+var RV={list:[],summary:null,sort:'new',shown:6};
+function rvName(f,l){l=String(l||'').trim();return String(f||'').trim()+(l?' '+l.charAt(0).toUpperCase()+'.':'')}
+function rvLocal(){try{return JSON.parse(localStorage.getItem('gwg_feedback')||'[]')}catch(e){return []}}
+function rvSummary(list){var d=[0,0,0,0,0],s=0;list.forEach(function(r){var v=Math.round(r.rating);if(v>=1&&v<=5){d[v-1]++;s+=v}});var n=d.reduce(function(a,b){return a+b},0);return {count:n,average:n?Math.round(s/n*10)/10:0,distribution:d}}
+function rvLoad(){
+  if(REVIEWS_API){
+    return fetch(REVIEWS_API+(REVIEWS_API.indexOf('?')>-1?'&':'?')+'action=list').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)throw 0;RV.list=(j.reviews||[]).map(function(r){return {rating:+r.rating,name:r.name,company:r.company,review:r.review,market:r.market,role:r.role,date:r.date}});RV.summary=j.summary||rvSummary(RV.list);rvRender();
+    }).catch(function(){RV.list=[];RV.summary=null;rvRender(true)});
+  }
+  RV.list=rvLocal().map(function(r){return {rating:+r.rating,name:rvName(r.firstName,r.lastName),company:r.company,review:r.review,market:r.market,role:r.role,date:r.submittedAt}});
+  RV.summary=rvSummary(RV.list);rvRender();return Promise.resolve();
+}
+function rvRender(failed){
+  var S=RV.summary||{count:0,average:0,distribution:[0,0,0,0,0]},pct=S.count?S.average/5*100:0;
+  $('rs-avg').textContent=S.count?S.average.toFixed(1):'–';
+  $('rs-stars').querySelector('.sd-on').style.width=pct+'%';
+  $('rs-count').textContent=failed?'Reviews are unavailable right now':S.count?'Based on '+S.count.toLocaleString()+' review'+(S.count===1?'':'s'):'No reviews yet — be the first';
+  var mx=Math.max.apply(null,S.distribution.concat([1]));
+  $('rs-dist').innerHTML=[5,4,3,2,1].map(function(k){var c=S.distribution[k-1]||0;return '<div class="rs-row"><span>'+k+'★</span><div class="row-b"><i style="width:'+(S.count?c/mx*100:0)+'%"></i></div><b>'+c+'</b></div>'}).join('');
+  var hr=$('hero-rt');if(S.count){hr.hidden=false;$('hero-rt-on').style.width=pct+'%';$('hero-rt-avg').textContent=S.average.toFixed(1);$('hero-rt-n').textContent='from '+S.count.toLocaleString()+' review'+(S.count===1?'':'s')}else hr.hidden=true;
+  var L=RV.list.slice();
+  if(RV.sort==='high')L.sort(function(a,b){return b.rating-a.rating||String(b.date).localeCompare(String(a.date))});
+  else if(RV.sort==='low')L.sort(function(a,b){return a.rating-b.rating||String(b.date).localeCompare(String(a.date))});
+  else L.sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+  if(!L.length){$('rv-grid').innerHTML='<div class="rv-empty">'+(failed?'We couldn’t load reviews. Please try again later.':'No reviews yet. Run a search above and be the first to share how it helped.')+'</div>';$('rv-more').hidden=true;return}
+  $('rv-grid').innerHTML=L.slice(0,RV.shown).map(function(r){var d=r.date?new Date(r.date):null,ds=d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+    var ctx=[r.market,r.role].filter(Boolean).join(' · ');
+    return '<article class="rv"><div class="rv-top"><span class="sd" aria-label="'+r.rating+' out of 5 stars"><span class="sd-on" style="width:'+(r.rating/5*100)+'%">★★★★★</span>★★★★★</span><small>'+esc(ds)+'</small></div><p>'+esc(r.review)+'</p><div class="rv-who"><b>'+esc(r.name)+'</b>'+(r.company?' · '+esc(r.company):'')+'</div>'+(ctx?'<div class="rv-ctx">Rated: '+esc(ctx)+'</div>':'')+'</article>'}).join('');
+  $('rv-more').hidden=L.length<=RV.shown;
+}
 (function(){
   var rating=0,stars=document.querySelectorAll('#stars .star'),lbls=['Select a rating','Not helpful','Slightly helpful','Somewhat helpful','Very helpful','Extremely helpful'];
   function paint(n){stars.forEach(function(s,i){s.classList.toggle('on',i<n)});$('star-lbl').textContent=lbls[n]}
@@ -1382,25 +1466,31 @@ var FEEDBACK_ENDPOINT='';
     s.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();var n=stars[Math.min(4,i+1)];n.focus();n.click()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();var p=stars[Math.max(0,i-1)];p.focus();p.click()}};
   });
   $('stars').onmouseleave=function(){paint(rating)};
+  $('rv-sort').onchange=function(){RV.sort=this.value;RV.shown=6;rvRender()};
+  $('rv-more').onclick=function(){RV.shown+=6;rvRender()};
   $('fb-form').onsubmit=function(e){e.preventDefault();
-    var f=e.target,v={rating:rating,firstName:f.fn.value.trim(),lastName:f.ln.value.trim(),company:f.co.value.trim(),review:f.rv.value.trim()};
+    var f=e.target,v={rating:rating,firstName:f.fn.value.trim(),lastName:f.ln.value.trim(),company:f.co.value.trim(),review:f.rv.value.trim(),website:f.website.value};
     if(!v.rating){$('fb-err').textContent='Please choose a star rating.';stars[0].focus();return}
     var miss=[['firstName','first name'],['lastName','last name'],['company','company'],['review','review']].filter(function(k){return !v[k[0]]}).map(function(k){return k[1]});
     if(miss.length){$('fb-err').textContent='Please add your '+miss.join(', ')+'.';return}
     v.market=CTX?plain(CTX.city.label):'';v.role=CTX?plain(CTX.roleLabel):'';v.submittedAt=new Date().toISOString();
-    var btn=f.querySelector('button[type=submit]');btn.disabled=true;
-    function done(){
-      try{var a=JSON.parse(localStorage.getItem('gwg_feedback')||'[]');a.push(v);localStorage.setItem('gwg_feedback',JSON.stringify(a))}catch(err){}
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;$('fb-err').textContent='';
+    function done(pending){
       f.hidden=true;$('fb-ok').hidden=false;
-      $('fb-ok-body').innerHTML='<div class="rv-stars">'+'★★★★★'.slice(0,v.rating)+'<span>'+'★★★★★'.slice(v.rating)+'</span></div><p>&ldquo;'+esc(v.review)+'&rdquo;</p><small>'+esc(v.firstName+' '+v.lastName)+' &middot; '+esc(v.company)+'</small>';
-      btn.disabled=false;
+      $('fb-ok-body').innerHTML='<div class="rv-stars">'+'★★★★★'.slice(0,v.rating)+'<span>'+'★★★★★'.slice(v.rating)+'</span></div><p>&ldquo;'+esc(v.review)+'&rdquo;</p><small>'+esc(rvName(v.firstName,v.lastName))+' &middot; '+esc(v.company)+(pending?'<br>Your review will appear once it&rsquo;s approved.':'')+'</small>';
+      btn.disabled=false;rvLoad();
     }
-    if(FEEDBACK_ENDPOINT){
-      fetch(FEEDBACK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(v)})
-        .then(function(r){if(!r.ok)throw 0;done()}).catch(function(){btn.disabled=false;$('fb-err').textContent='We couldn’t send your review. Please try again in a moment.'});
-    }else done();
+    if(REVIEWS_API){
+      fetch(REVIEWS_API,{method:'POST',body:JSON.stringify(v)}).then(function(r){return r.json()})
+        .then(function(j){if(!j||!j.ok)throw 0;done(j.approved===false)})
+        .catch(function(){btn.disabled=false;$('fb-err').textContent='We couldn’t send your review. Please try again in a moment.'});
+    }else{
+      if(!v.website){try{var a=rvLocal();delete v.website;a.push(v);localStorage.setItem('gwg_feedback',JSON.stringify(a))}catch(err){}}
+      done(false);
+    }
   };
   $('fb-again').onclick=function(){var f=$('fb-form');f.reset();rating=0;paint(0);stars.forEach(function(z){z.setAttribute('aria-checked','false')});f.hidden=false;$('fb-ok').hidden=true};
+  rvLoad();
 })();
 
 /* ===================== SEARCH CONTROLS ===================== */
