@@ -220,6 +220,9 @@ table.t{width:100%;border-collapse:collapse;min-width:620px}
 .cb{display:inline-block;margin-top:7px;font-family:var(--mono);font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;letter-spacing:.06em}
 .cb.hot{background:rgba(255,107,107,.12);color:#FF8E8E;border:1px solid rgba(255,107,107,.3)}
 .cb.active{background:rgba(59,130,246,.12);color:#7FB0FF;border:1px solid rgba(59,130,246,.3)}
+.cb.hiring{background:rgba(245,181,68,.12);color:var(--amber);border:1px solid rgba(245,181,68,.35)}
+.cb.national{background:rgba(59,130,246,.12);color:#7FB0FF;border:1px solid rgba(59,130,246,.3)}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:6px;vertical-align:1px;box-shadow:0 0 8px var(--teal)}
 .cb.local{background:rgba(46,230,197,.12);color:var(--teal);border:1px solid rgba(46,230,197,.3)}
 .cb.global{background:rgba(59,130,246,.12);color:#7FB0FF;border:1px solid rgba(59,130,246,.3)}
 .cb.scale{background:rgba(46,230,197,.12);color:var(--teal);border:1px solid rgba(46,230,197,.3)}
@@ -1109,18 +1112,18 @@ function build(cityQ,roleKey,roleLabel){
 var CITY_COS={
 "San Francisco":"Salesforce|tech;OpenAI|tech;Anthropic|tech;Wells Fargo|fin;Charles Schwab|fin;Visa|fin;Stripe|fin,tech;Uber|tech,logi;Airbnb|tech,hosp;Genentech|health;UCSF Health|health,edu;Kaiser Permanente|health;Gap Inc.|retail;Levi Strauss & Co.|retail;PG&E|energy;Pinterest|tech,mktg;Clorox|mfg;Deloitte|cons",
 "Silicon Valley":"Apple|tech;Google|tech,mktg;Nvidia|tech,mfg;Meta|tech,mktg;Cisco|tech,care;Intel|tech,mfg;Broadcom|tech;Applied Materials|mfg,tech;Adobe|tech,mktg;Netflix|mktg;Tesla|mfg;Lockheed Martin Space|aero;Stanford Health Care|health,edu;Intuitive Surgical|health;Santa Clara Valley Healthcare|health",
-"New York":"JPMorgan Chase|fin;Citi|fin;Goldman Sachs|fin;Morgan Stanley|fin;BlackRock|fin;American Express|fin;Pfizer|health;Northwell Health|health;NewYork-Presbyterian|health;Mount Sinai|health;Google NYC|tech;IBM|tech,cons;Verizon|care;Omnicom|mktg;Paramount|mktg;McKinsey|cons;Deloitte|cons;Macy's|retail;Columbia University|edu;Con Edison|energy;Turner Construction|constr",
+"New York":"JPMorgan Chase|fin;Citi|fin;Goldman Sachs|fin;Morgan Stanley|fin;BlackRock|fin;American Express|fin;Pfizer|health;Northwell Health|health;NewYork-Presbyterian|health;Mount Sinai|health;Google NYC|tech;IBM|tech,cons;Verizon|care;Omnicom|mktg;Paramount|mktg;McKinsey|cons;Deloitte|cons;Macy's|retail;Columbia University|edu;Con Edison|energy;Turner Construction|constr;Meta|tech;Amazon|tech,retail;Datadog|tech;Bloomberg|fin,tech,mktg",
 "Seattle":"Amazon|retail,tech,logi;Microsoft|tech;Boeing|aero,mfg;Starbucks|hosp,retail;Costco|retail;T-Mobile|care;Providence|health;UW Medicine|health,edu;Fred Hutch|health;Expedia|tech,hosp;Nordstrom|retail;Alaska Airlines|aero;PACCAR|mfg;Zillow|tech,constr;Expeditors|logi;Port of Seattle|logi;Weyerhaeuser|constr,agri",
-"Boston":"Mass General Brigham|health;Moderna|health;Vertex Pharmaceuticals|health;Biogen|health;Takeda|health;Thermo Fisher|health;Fidelity|fin;State Street|fin;Liberty Mutual|fin;RTX (Raytheon)|aero;GE Vernova|energy,mfg;MIT|edu;Harvard University|edu;Wayfair|retail;HubSpot|tech,mktg;Boston Consulting Group|cons;Bain & Company|cons;Suffolk Construction|constr;DraftKings|tech",
+"Boston":"Mass General Brigham|health;Moderna|health;Vertex Pharmaceuticals|health;Biogen|health;Takeda|health;Thermo Fisher|health;Fidelity|fin;State Street|fin;Liberty Mutual|fin;RTX (Raytheon)|aero;GE Vernova|energy,mfg;MIT|edu;Harvard University|edu;Wayfair|retail;HubSpot|tech,mktg;Boston Consulting Group|cons;Bain & Company|cons;Suffolk Construction|constr;DraftKings|tech;Google|tech;Amazon|tech",
 "Los Angeles":"Disney|mktg,hosp;Warner Bros. Discovery|mktg;Netflix|mktg;Universal Music Group|mktg;Live Nation|mktg;Snap|tech,mktg;Riot Games|tech;SpaceX|aero;Northrop Grumman|aero;RTX (Raytheon)|aero;Cedars-Sinai|health;Kaiser Permanente|health;UCLA|edu,health;Mattel|mfg,retail;Port of Los Angeles|logi",
 "Washington, DC":"Lockheed Martin|aero;Northrop Grumman|aero;General Dynamics|aero;RTX|aero;Boeing (Arlington HQ)|aero;Booz Allen Hamilton|cons,tech;Leidos|tech,aero;CACI|tech;SAIC|tech;Amazon HQ2|tech,retail;Capital One|fin;Freddie Mac|fin;Marriott|hosp;Hilton|hosp;MedStar Health|health;Georgetown University|edu;Accenture Federal|cons",
 "Austin":"Dell Technologies|tech;Tesla Giga Texas|mfg;Apple|tech;Samsung Austin Semiconductor|mfg,tech;Oracle|tech;IBM|tech;Google|tech;Amazon|tech,retail;H-E-B|retail;NXP|mfg;Applied Materials|mfg;Indeed|tech;St. David's HealthCare|health;Ascension Seton|health;University of Texas|edu",
-"Denver":"Lockheed Martin Space|aero;BAE Systems Space & Mission Systems|aero;United Airlines|aero;Frontier Airlines|aero;Palantir|tech;Arrow Electronics|logi,tech;Western Union|fin;Newmont|energy;Ovintiv|energy;Xcel Energy|energy;DaVita|health;UCHealth|health;Molson Coors|agri;VF Corporation|retail;Vail Resorts|hosp",
-"Chicago":"United Airlines|aero;Abbott|health;AbbVie|health;Northwestern Medicine|health;Walgreens|retail,health;McDonald's|hosp;Kraft Heinz|agri;Mondelez|agri;ADM|agri;Motorola Solutions|tech,care;Allstate|fin;Northern Trust|fin;CME Group|fin;Exelon|energy;W.W. Grainger|logi,retail;Ulta Beauty|retail;University of Chicago|edu;Accenture|cons",
+"Denver":"Lockheed Martin Space|aero;BAE Systems Space & Mission Systems|aero;United Airlines|aero;Frontier Airlines|aero;Palantir|tech;Arrow Electronics|logi,tech;Western Union|fin;Newmont|energy;Ovintiv|energy;Xcel Energy|energy;DaVita|health;UCHealth|health;Molson Coors|agri;VF Corporation|retail;Vail Resorts|hosp;Google|tech",
+"Chicago":"United Airlines|aero;Abbott|health;AbbVie|health;Northwestern Medicine|health;Walgreens|retail,health;McDonald's|hosp;Kraft Heinz|agri;Mondelez|agri;ADM|agri;Motorola Solutions|tech,care;Allstate|fin;Northern Trust|fin;CME Group|fin;Exelon|energy;W.W. Grainger|logi,retail;Ulta Beauty|retail;University of Chicago|edu;Accenture|cons;Google|tech;Salesforce|tech",
 "Miami":"Citadel|fin;Royal Caribbean|hosp;Carnival|hosp;Norwegian Cruise Line|hosp;Restaurant Brands International|hosp;Lennar|constr;Ryder|logi;PortMiami|logi;World Kinect|energy,logi;American Airlines|aero;Baptist Health South Florida|health;Jackson Health System|health;University of Miami|edu,health;Bacardi|agri",
 "Dallas":"AT&T|care;Texas Instruments|tech,mfg;Toyota North America|mfg;Caterpillar|mfg;Kimberly-Clark|mfg;American Airlines|aero;Southwest Airlines|aero;Lockheed Martin|aero;Bell Textron|aero;Charles Schwab|fin;JPMorgan Chase|fin;Goldman Sachs|fin;McKesson|health,logi;Tenet Healthcare|health;Baylor Scott & White|health;7-Eleven|retail;D.R. Horton|constr;Fluor|constr;Jacobs|constr,cons;AECOM|constr;CBRE|constr;Vistra|energy;Energy Transfer|energy",
 "Houston":"Chevron|energy;ExxonMobil|energy;Shell USA|energy;ConocoPhillips|energy;SLB|energy;Halliburton|energy;Baker Hughes|energy;Occidental|energy;Phillips 66|energy;LyondellBasell|energy;NASA Johnson Space Center|aero;HPE|tech;Sysco|hosp,logi;Port Houston|logi;Memorial Hermann|health;Houston Methodist|health;MD Anderson|health,edu;CenterPoint Energy|energy;NRG Energy|energy",
-"Atlanta":"Delta Air Lines|aero;Lockheed Martin|aero;Home Depot|retail;Genuine Parts|retail,logi;UPS|logi;Norfolk Southern|logi;Coca-Cola|agri;NCR Voyix|tech;Global Payments|fin;Southern Company|energy;Cox Enterprises|mktg,care;Chick-fil-A|hosp;Inspire Brands|hosp;Emory Healthcare|health;Piedmont Healthcare|health;Georgia Tech|edu",
+"Atlanta":"Delta Air Lines|aero;Lockheed Martin|aero;Home Depot|retail;Genuine Parts|retail,logi;UPS|logi;Norfolk Southern|logi;Coca-Cola|agri;NCR Voyix|tech;Global Payments|fin;Southern Company|energy;Cox Enterprises|mktg,care;Chick-fil-A|hosp;Inspire Brands|hosp;Emory Healthcare|health;Piedmont Healthcare|health;Georgia Tech|edu;Microsoft|tech;Google|tech",
 "Phoenix":"TSMC Arizona|mfg,tech;Intel|mfg,tech;Microchip|mfg;Amkor|mfg;Honeywell Aerospace|aero;Boeing|aero;Axon|tech;Avnet|logi,tech;American Express|fin;Wells Fargo|fin;Banner Health|health;Mayo Clinic Arizona|health;Freeport-McMoRan|energy;Republic Services|energy;APS|energy;Carvana|retail;Arizona State University|edu",
 "Raleigh":"SAS|tech;IBM|tech;Cisco|tech;Red Hat|tech;Lenovo|tech;Epic Games|tech,mktg;Fidelity|fin;Duke Health|health;UNC Health|health;WakeMed|health;Novo Nordisk|health;Biogen|health;Fujifilm Diosynth|health;Martin Marietta|constr;NC State University|edu",
 "Charlotte":"Bank of America|fin;Truist|fin;Wells Fargo|fin;Brighthouse Financial|fin;Atrium Health|health;Novant Health|health;Honeywell|mfg,aero;Nucor|mfg;Sealed Air|mfg;Lowe's|retail;Sonic Automotive|retail;Duke Energy|energy;Siemens Energy|energy;American Airlines|aero;Compass Group USA|hosp",
@@ -1132,44 +1135,44 @@ var CITY_COS={
 "Philadelphia":"Comcast|care,mktg;Vanguard|fin;Penn Medicine|health;Jefferson Health|health;Children's Hospital of Philadelphia|health;Cigna|health;Independence Blue Cross|health;GSK|health;Merck|health;Boeing|aero;Aramark|hosp;University of Pennsylvania|edu;Day & Zimmermann|cons,constr;Urban Outfitters|retail;Five Below|retail;FMC|agri",
 "Salt Lake City":"Intermountain Health|health;University of Utah Health|health,edu;Goldman Sachs|fin;Northrop Grumman|aero;L3Harris|aero;Delta Air Lines|aero;Adobe|tech;Qualtrics|tech;Domo|tech;Rio Tinto Kennecott|energy;Sinclair|energy;Beyond (Overstock)|retail",
 "Pittsburgh":"UPMC|health,edu;Highmark Health|health;PNC|fin;BNY|fin;U.S. Steel|mfg;PPG|mfg;Alcoa|mfg;Wabtec|mfg,logi;Kraft Heinz|agri;Westinghouse Electric|energy;EQT|energy;Duolingo|edu,tech;Google|tech;Carnegie Mellon University|edu,tech;Dick's Sporting Goods|retail",
-"Columbus":"Nationwide|fin;JPMorgan Chase|fin;Huntington Bank|fin;Ohio State University|edu,health;OhioHealth|health;Cardinal Health|health,logi;Honda|mfg;Intel Ohio|mfg,tech;Amazon Web Services|tech;Bath & Body Works|retail;Abercrombie & Fitch|retail;Wendy's|hosp;Battelle|cons,energy;AEP|energy",
+"Columbus":"Nationwide|fin;JPMorgan Chase|fin;Huntington Bank|fin;Ohio State University|edu,health;OhioHealth|health;Cardinal Health|health,logi;Honda|mfg;Amazon Web Services|tech;Bath & Body Works|retail;Abercrombie & Fitch|retail;Wendy's|hosp;Battelle|cons,energy;AEP|energy",
 "Kansas City":"Oracle Health|tech,health;Garmin|tech,mfg;Ford Kansas City Assembly|mfg;Hallmark|retail,mfg;Honeywell FM&T|aero;H&R Block|fin;Commerce Bank|fin;T-Mobile|care;Burns & McDonnell|constr,cons;Black & Veatch|constr,energy;Evergy|energy;Saint Luke's|health;University of Kansas Health System|health",
 "St. Louis":"Boeing Defense|aero;BJC HealthCare|health;Mercy|health;Centene|health;Emerson|mfg;Edward Jones|fin;Stifel|fin;Anheuser-Busch|agri;Bayer Crop Science|agri;Nestlé Purina|agri;World Wide Technology|tech,logi;Enterprise Mobility|logi,retail;Ameren|energy;Peabody|energy;Washington University|edu",
 "Huntsville":"NASA Marshall Space Flight Center|aero;Boeing|aero;Northrop Grumman|aero;Lockheed Martin|aero;Blue Origin|aero;United Launch Alliance|aero;Leidos (Dynetics)|tech,aero;SAIC|tech;Adtran|care,tech;Mazda Toyota Manufacturing|mfg;Sanmina|mfg;Huntsville Hospital|health;University of Alabama in Huntsville|edu",
-"Albuquerque":"Sandia National Laboratories|energy,aero;Los Alamos National Laboratory|energy;Intel|mfg;Presbyterian Healthcare|health;UNM Health|health,edu;Lovelace Health|health;Netflix Studios|mktg;PNM|energy",
+"Albuquerque":"Sandia National Laboratories|energy,aero;Intel|mfg;Presbyterian Healthcare|health;UNM Health|health,edu;Lovelace Health|health;Netflix Studios|mktg;PNM|energy",
 "Boise":"Micron|mfg,tech;HP Inc.|tech;Albertsons|retail;WinCo Foods|retail;St. Luke's Health System|health;Saint Alphonsus|health;J.R. Simplot|agri;Boise Cascade|constr,mfg;Idaho Power|energy;Boise State University|edu",
 "Tampa":"BayCare|health;Tampa General Hospital|health;Moffitt Cancer Center|health;Raymond James|fin;Citi|fin;JPMorgan Chase|fin;Jabil|mfg;Publix|retail;Mosaic|agri,energy;Tampa Electric|energy;Bloomin' Brands|hosp;Port Tampa Bay|logi;University of South Florida|edu",
 "Detroit":"General Motors|mfg;Ford|mfg;Stellantis|mfg;Lear|mfg;BorgWarner|mfg;Rocket Companies|fin;Ally Financial|fin;Henry Ford Health|health;Corewell Health|health;University of Michigan|edu,health;DTE Energy|energy;Delta Air Lines|aero;Penske|logi;Domino's|hosp;Little Caesars|hosp",
-"Toronto":"RBC|fin;TD Bank|fin;Scotiabank|fin;BMO|fin;CIBC|fin;Manulife|fin;Sun Life|fin;Shopify|tech,retail;Thomson Reuters|tech;Celestica|mfg;Rogers|care,mktg;Bell Canada|care;Loblaw|retail;University Health Network|health;University of Toronto|edu;Deloitte Canada|cons;Magna International|mfg;Canadian Tire|retail;Purolator|logi;Metrolinx|logi;Toronto Pearson (GTAA)|aero;EllisDon|constr;Bell Media|mktg;Ontario Power Generation|energy;Maple Leaf Foods|agri;Fairfax Financial|fin",
-"Vancouver":"Amazon|tech;Microsoft|tech;Electronic Arts|tech,mktg;Clio|tech;Telus|care;lululemon|retail;Teck Resources|energy;Methanex|energy;BC Hydro|energy;Vancouver Coastal Health|health;Fraser Health|health;Port of Vancouver|logi;University of British Columbia|edu",
-"Montreal":"Bombardier|aero;CAE|aero,tech;Pratt & Whitney Canada|aero;Air Canada|aero;National Bank of Canada|fin;Desjardins|fin;CGI|cons,tech;Ubisoft Montréal|tech,mktg;Hydro-Québec|energy;WSP|constr,cons;Couche-Tard|retail;Saputo|agri;CHUM|health;McGill University|edu",
+"Toronto":"RBC|fin;TD Bank|fin;Scotiabank|fin;BMO|fin;CIBC|fin;Manulife|fin;Sun Life|fin;Shopify|tech,retail;Thomson Reuters|tech;Celestica|mfg;Rogers|care,mktg;Bell Canada|care;Loblaw|retail;University Health Network|health;University of Toronto|edu;Deloitte Canada|cons;Magna International|mfg;Canadian Tire|retail;Purolator|logi;Metrolinx|logi;Toronto Pearson (GTAA)|aero;EllisDon|constr;Bell Media|mktg;Ontario Power Generation|energy;Maple Leaf Foods|agri;Fairfax Financial|fin;Google|tech;Microsoft|tech;Amazon|tech,retail;Nvidia|tech;Cohere|tech;Wealthsimple|fin,tech",
+"Vancouver":"Amazon|tech;Microsoft|tech;Electronic Arts|tech,mktg;Clio|tech;Telus|care;lululemon|retail;Teck Resources|energy;Methanex|energy;BC Hydro|energy;Vancouver Coastal Health|health;Fraser Health|health;Port of Vancouver|logi;University of British Columbia|edu;SAP|tech",
+"Montreal":"Bombardier|aero;CAE|aero,tech;Pratt & Whitney Canada|aero;Air Canada|aero;National Bank of Canada|fin;Desjardins|fin;CGI|cons,tech;Ubisoft Montréal|tech,mktg;Hydro-Québec|energy;WSP|constr,cons;Couche-Tard|retail;Saputo|agri;CHUM|health;McGill University|edu;Google|tech;Mila|tech,edu",
 "Ottawa":"Shopify|tech,retail;Ciena|care,tech;Nokia|care;Ericsson Canada|care;Mitel|tech;Calian|cons,tech;General Dynamics Mission Systems–Canada|aero;The Ottawa Hospital|health;CHEO|health;University of Ottawa|edu",
 "Waterloo":"OpenText|tech;Google|tech;BlackBerry|tech;Arctic Wolf|tech;D2L|edu,tech;Sun Life|fin;Manulife|fin;Definity Financial|fin;Toyota Motor Manufacturing Canada|mfg;Grand River Hospital|health;University of Waterloo|edu;Wilfrid Laurier University|edu",
 "Mexico City":"BBVA México|fin;Banorte|fin;Santander México|fin;América Móvil (Telcel)|care;Walmart de México|retail;Liverpool|retail;Mercado Libre|retail,tech;Amazon México|retail,logi;Grupo Bimbo|agri;Nestlé México|agri;Pemex|energy;Televisa|mktg;Grupo Carso|constr;Accenture|cons;Deloitte|cons;Aeroméxico|aero;Grupo Posadas|hosp;Estafeta|logi;Grupo México|energy,logi;CFE|energy;TV Azteca|mktg;Hospital Ángeles|health;UNAM|edu",
-"Guadalajara":"Oracle|tech;Intel|tech;IBM|tech;HP|tech;Wizeline|tech;Jabil|mfg;Flex|mfg;Continental|mfg;Bosch|mfg;Honda|mfg;José Cuervo|agri;Universidad de Guadalajara|edu",
+"Guadalajara":"Oracle|tech;Intel|tech;IBM|tech;HP|tech;Wizeline|tech;Jabil|mfg;Flex|mfg;Continental|mfg;Honda|mfg;José Cuervo|agri;Universidad de Guadalajara|edu",
 "São Paulo":"Itaú Unibanco|fin;Bradesco|fin;Santander Brasil|fin;Nubank|fin,tech;Mercado Livre|retail,tech;Magazine Luiza|retail;Natura &Co|retail;iFood|tech,logi;Vivo|care;Ambev|agri;JBS|agri;Raízen|energy;Embraer|aero;Hospital Israelita Albert Einstein|health;Rede D'Or|health;Universidade de São Paulo|edu;Loggi|logi,tech;Votorantim|mfg,energy;Gerdau|mfg;Cyrela|constr;Sabesp|energy;BRF|agri",
 "Bogotá":"Grupo Aval|fin;Bancolombia|fin;Ecopetrol|energy;Avianca|aero;Rappi|tech,logi;Claro Colombia|care;Teleperformance|care;Grupo Éxito|retail;Bavaria|agri;Accenture|cons;Fundación Santa Fe de Bogotá|health;Universidad de los Andes|edu",
 "Buenos Aires":"Mercado Libre|retail,tech;Globant|tech,cons;Ualá|fin;Banco Galicia|fin;Santander Argentina|fin;YPF|energy;Tenaris|mfg,energy;Telecom Argentina|care;Despegar|hosp,tech;Arcor|agri;Hospital Italiano|health;Accenture|cons;Universidad de Buenos Aires|edu",
-"London":"HSBC|fin;Barclays|fin;Lloyds Banking Group|fin;JPMorgan Chase|fin;Goldman Sachs|fin;Revolut|fin,tech;Google DeepMind|tech;NHS|health;GSK|health;BP|energy;Shell|energy;BAE Systems|aero;Heathrow Airport|aero,logi;Unilever|retail,agri;Tesco|retail;WPP|mktg;BBC|mktg;Deloitte|cons;PwC|cons;British Airways|aero;Royal Mail|logi;Whitbread (Premier Inn)|hosp;IHG Hotels & Resorts|hosp;Compass Group|hosp;Balfour Beatty|constr;BT Group|care;Sainsbury's|retail;Diageo|agri;Pearson|edu;Imperial College London|edu;UCL|edu",
-"Dublin":"Google|tech;Meta|tech;Microsoft|tech;Salesforce|tech;Stripe|fin,tech;Bank of Ireland|fin;AIB|fin;Intel|mfg;Pfizer|health;Medtronic|health;HSE|health;Ryanair|aero;Aer Lingus|aero;Accenture|cons;Kerry Group|agri;CRH|constr;Trinity College Dublin|edu",
-"Amsterdam":"ING|fin;ABN AMRO|fin;Adyen|fin,tech;Booking.com|hosp,tech;Uber|tech;Just Eat Takeaway|tech,logi;ASML|mfg,tech;Philips|health;Amsterdam UMC|health;Heineken|agri;KLM|aero;Schiphol|aero,logi;Ahold Delhaize|retail",
+"London":"HSBC|fin;Barclays|fin;Lloyds Banking Group|fin;JPMorgan Chase|fin;Goldman Sachs|fin;Revolut|fin,tech;Google DeepMind|tech;NHS|health;GSK|health;BP|energy;Shell|energy;BAE Systems|aero;Heathrow Airport|aero,logi;Unilever|retail,agri;Tesco|retail;WPP|mktg;BBC|mktg;Deloitte|cons;PwC|cons;British Airways|aero;Royal Mail|logi;Whitbread (Premier Inn)|hosp;IHG Hotels & Resorts|hosp;Compass Group|hosp;Balfour Beatty|constr;BT Group|care;Sainsbury's|retail;Diageo|agri;Pearson|edu;Imperial College London|edu;UCL|edu;Microsoft|tech;Meta|tech;Amazon|tech,retail;Anthropic|tech;OpenAI|tech;Palantir|tech",
+"Dublin":"Google|tech;Meta|tech;Microsoft|tech;Salesforce|tech;Stripe|fin,tech;Bank of Ireland|fin;AIB|fin;Intel|mfg;Pfizer|health;Medtronic|health;HSE|health;Ryanair|aero;Aer Lingus|aero;Accenture|cons;CRH|constr;Trinity College Dublin|edu",
+"Amsterdam":"ING|fin;ABN AMRO|fin;Adyen|fin,tech;Booking.com|hosp,tech;Uber|tech;Just Eat Takeaway|tech,logi;Philips|health;Amsterdam UMC|health;Heineken|agri;KLM|aero;Schiphol|aero,logi;Ahold Delhaize|retail",
 "Berlin":"Zalando|retail,tech;Delivery Hero|tech,logi;HelloFresh|retail,agri;SAP|tech;N26|fin;Trade Republic|fin;Siemens|mfg,energy;Tesla Giga Berlin|mfg;Rolls-Royce Deutschland|aero;Deutsche Bahn|logi;Charité|health,edu;Bayer|health;Vattenfall|energy;Axel Springer|mktg;BVG|logi;Siemens Energy|energy;Humboldt University|edu",
 "Munich":"Siemens|mfg;BMW|mfg;Infineon|mfg,tech;Linde|energy,mfg;Allianz|fin;Munich Re|fin;Airbus Defence and Space|aero;MTU Aero Engines|aero;Rohde & Schwarz|tech,aero;Celonis|tech;Google|tech;Apple|tech;LMU Klinikum|health;TUM|edu",
-"Paris":"LVMH|retail;L'Oréal|retail;Carrefour|retail;BNP Paribas|fin;AXA|fin;Société Générale|fin;TotalEnergies|energy;Sanofi|health;AP-HP|health;Safran|aero;Thales|aero,tech;Air France-KLM|aero;Dassault Systèmes|tech;Mistral AI|tech;Capgemini|cons,tech;Publicis|mktg;Accor|hosp;Vinci|constr;Danone|agri;Orange|care;Bouygues|constr,care;SNCF|logi;GEODIS|logi;Sodexo|hosp;Club Med|hosp;Pernod Ricard|agri;Havas|mktg;Sorbonne Université|edu",
-"Zurich":"UBS|fin;Zurich Insurance|fin;Swiss Re|fin;Google|tech;ABB|mfg,energy;Glencore|energy;Sika|constr;Swiss International Air Lines|aero;Migros|retail;University Hospital Zurich|health;ETH Zurich|edu;Accenture|cons",
+"Paris":"LVMH|retail;L'Oréal|retail;Carrefour|retail;BNP Paribas|fin;AXA|fin;Société Générale|fin;TotalEnergies|energy;Sanofi|health;AP-HP|health;Safran|aero;Thales|aero,tech;Air France-KLM|aero;Dassault Systèmes|tech;Mistral AI|tech;Capgemini|cons,tech;Publicis|mktg;Accor|hosp;Vinci|constr;Danone|agri;Orange|care;Bouygues|constr,care;SNCF|logi;GEODIS|logi;Sodexo|hosp;Club Med|hosp;Pernod Ricard|agri;Havas|mktg;Sorbonne Université|edu;Google|tech;Meta|tech",
+"Zurich":"UBS|fin;Zurich Insurance|fin;Swiss Re|fin;Google|tech;ABB|mfg,energy;Glencore|energy;Sika|constr;Swiss International Air Lines|aero;Migros|retail;University Hospital Zurich|health;ETH Zurich|edu;Accenture|cons;Apple|tech",
 "Stockholm":"Ericsson|care,tech;Spotify|mktg,tech;King|tech,mktg;Klarna|fin;SEB|fin;Handelsbanken|fin;H&M|retail;Atlas Copco|mfg;Scania|mfg;Electrolux|mfg;Saab|aero;Vattenfall|energy;AstraZeneca|health;Karolinska|health,edu",
-"Tel Aviv":"Nvidia|tech;Intel|mfg,tech;Google|tech;Microsoft|tech;Check Point|tech;Wix|tech;Monday.com|tech;Amdocs|care,tech;Bank Hapoalim|fin;Bank Leumi|fin;Elbit Systems|aero;Israel Aerospace Industries|aero;Rafael|aero;El Al|aero;Teva|health;Sheba Medical Center|health",
+"Tel Aviv":"Nvidia|tech;Intel|mfg,tech;Google|tech;Microsoft|tech;Check Point|tech;Wix|tech;Monday.com|tech;Amdocs|care,tech;Bank Hapoalim|fin;Bank Leumi|fin;Elbit Systems|aero;Israel Aerospace Industries|aero;El Al|aero;Teva|health;Sheba Medical Center|health",
 "Madrid":"Santander|fin;BBVA|fin;Mapfre|fin;Telefónica|care;Iberdrola|energy;Repsol|energy;Iberia|aero;Indra|tech,aero;El Corte Inglés|retail;Amazon|retail,logi;Ferrovial|constr;ACS|constr;Accenture|cons;Deloitte|cons;Hospital La Paz|health",
 "Barcelona":"CaixaBank|fin;SEAT / Cupra|mfg;Glovo|tech,logi;Mango|retail;Puig|retail;Grifols|health;Almirall|health;Ferrer|health;Hospital Clínic|health;Naturgy|energy;Port of Barcelona|logi;Damm|agri;Cuatrecasas|cons;Universitat de Barcelona|edu",
-"Warsaw":"PKO Bank Polski|fin;Bank Pekao|fin;PZU|fin;Orlen|energy;Allegro|retail,tech;Żabka|retail;Google|tech;Microsoft|tech;Samsung R&D Poland|tech;Orange Polska|care;LOT Polish Airlines|aero;Polpharma|health;Medicover|health;Accenture|cons;Deloitte|cons",
+"Warsaw":"PKO Bank Polski|fin;Bank Pekao|fin;PZU|fin;Orlen|energy;Allegro|retail,tech;Google|tech;Microsoft|tech;Samsung R&D Poland|tech;Orange Polska|care;LOT Polish Airlines|aero;Medicover|health;Accenture|cons;Deloitte|cons",
 "Prague":"Škoda Auto|mfg;ČEZ|energy;Česká spořitelna|fin;ČSOB|fin;Komerční banka|fin;Gen Digital (Avast)|tech;Honeywell Aerospace|aero;Rohlik|retail,logi;General University Hospital|health;Charles University|edu;Accenture|cons",
-"Bucharest":"UiPath|tech;Bitdefender|tech;Oracle|tech;Amazon|tech;BCR|fin;Banca Transilvania|fin;BRD|fin;OMV Petrom|energy;Electrica|energy;Dacia (Renault)|mfg;Orange Romania|care;Ericsson|care;eMAG|retail;Accenture|cons",
+"Bucharest":"UiPath|tech;Bitdefender|tech;Oracle|tech;Amazon|tech;BCR|fin;Banca Transilvania|fin;BRD|fin;OMV Petrom|energy;Electrica|energy;Orange Romania|care;Ericsson|care;eMAG|retail;Accenture|cons",
 "Lisbon":"EDP|energy;Galp|energy;Millennium bcp|fin;Caixa Geral de Depósitos|fin;TAP Air Portugal|aero;Sonae|retail;Jerónimo Martins|retail;Farfetch|retail,tech;OutSystems|tech;Talkdesk|tech,care;Mercedes-Benz.io|tech;Vodafone Portugal|care;Hospital de Santa Maria|health;Accenture|cons",
 "Dubai":"Emirates Group|aero,hosp;flydubai|aero;DP World|logi;Emaar|constr;Emirates NBD|fin;Mashreq|fin;ENOC|energy;Majid Al Futtaim|retail;Noon|retail,tech;Careem|tech,logi;e&|care;du|care;Jumeirah Group|hosp;Dubai Health Authority|health;Accenture|cons;Aramex|logi;Dubai Airports|aero;Dubai Holding|constr,hosp;Nakheel|constr;DEWA|energy;Al-Futtaim|retail;Mediclinic Middle East|health;GEMS Education|edu",
-"Reading":"Microsoft|tech;Oracle|tech;Cisco|tech;Ericsson|care;Thames Water|energy;PepsiCo|agri;Bayer|health;Royal Berkshire Hospital|health;University of Reading|edu;Deloitte|cons",
-"Manchester":"BBC|mktg;ITV|mktg;Auto Trader|tech;Booking.com|tech,hosp;THG|retail;Boohoo|retail;Co-op|retail,fin;Siemens|mfg;BAE Systems|aero;Manchester Airports Group|aero,logi;Manchester University NHS FT|health;AstraZeneca|health;Bruntwood|constr;University of Manchester|edu",
+"Reading":"Microsoft|tech;Oracle|tech;Thames Water|energy;PepsiCo|agri;Bayer|health;Royal Berkshire Hospital|health;University of Reading|edu;Deloitte|cons",
+"Manchester":"BBC|mktg;ITV|mktg;Auto Trader|tech;Booking.com|tech,hosp;THG|retail;Boohoo|retail;Co-op|retail,fin;Manchester Airports Group|aero,logi;Manchester University NHS FT|health;AstraZeneca|health;Bruntwood|constr;University of Manchester|edu",
 "Edinburgh":"NatWest|fin;Lloyds Banking Group|fin;abrdn|fin;Baillie Gifford|fin;Scottish Widows|fin;Skyscanner|tech,hosp;FanDuel|tech;Amazon|tech;Leonardo UK|aero;NHS Lothian|health;University of Edinburgh|edu",
-"Cairo":"Commercial International Bank|fin;National Bank of Egypt|fin;Banque Misr|fin;Fawry|fin,tech;Swvl|tech;Valeo|tech,mfg;Telecom Egypt|care;Vodafone Egypt|care;EGPC|energy;EgyptAir|aero;Orascom Construction|constr;Talaat Moustafa Group|constr;Juhayna|agri;Cleopatra Hospitals|health;Cairo University|edu",
+"Cairo":"Commercial International Bank|fin;National Bank of Egypt|fin;Banque Misr|fin;Fawry|fin,tech;Valeo|tech,mfg;Telecom Egypt|care;Vodafone Egypt|care;EGPC|energy;EgyptAir|aero;Orascom Construction|constr;Talaat Moustafa Group|constr;Juhayna|agri;Cleopatra Hospitals|health;Cairo University|edu",
 "Johannesburg":"Standard Bank|fin;FirstRand|fin;Absa|fin;Nedbank|fin;Discovery|fin,health;MTN|care;Vodacom|care;Anglo American|energy;Sasol|energy;Eskom|energy;Netcare|health;Life Healthcare|health;Bidvest|logi;South African Airways|aero;Deloitte|cons",
 "Bengaluru":"Infosys|tech,cons;Wipro|tech,cons;TCS|tech,cons;Accenture|cons;Google|tech;Microsoft|tech;Amazon|tech,retail;Flipkart|retail,tech;Swiggy|tech,logi;Goldman Sachs|fin;JPMorgan Chase|fin;HAL|aero;ISRO|aero;Biocon|health;Narayana Health|health;Manipal Hospitals|health;Toyota Kirloskar|mfg;Bosch|mfg;IISc|edu;Ola|tech,logi;Prestige Group|constr;Britannia Industries|agri",
 "Hyderabad":"Microsoft|tech;Google|tech;Amazon|tech;Apple|tech;Cyient|tech,aero;Deloitte|cons;TCS|cons,tech;Wells Fargo|fin;Novartis|health;Dr. Reddy's|health;Bharat Biotech|health;Aurobindo Pharma|health;Apollo Hospitals|health;Tata Advanced Systems|aero",
@@ -1178,9 +1181,9 @@ var CITY_COS={
 "Gurugram":"Google|tech;Microsoft|tech;Zomato|tech,hosp;American Express|fin;Paytm|fin;Genpact|cons;Accenture|cons;Deloitte|cons;Maruti Suzuki|mfg;Hero MotoCorp|mfg;IndiGo|aero;Bharti Airtel|care;Medanta|health;Fortis Healthcare|health",
 "Mumbai":"Reliance Industries|energy,retail;Jio|care;TCS|tech,cons;HDFC Bank|fin;ICICI Bank|fin;State Bank of India|fin;Kotak Mahindra Bank|fin;Mahindra & Mahindra|mfg;Godrej|mfg,retail;JSW|mfg;Hindustan Unilever|retail,agri;Larsen & Toubro|constr;Sun Pharma|health;Cipla|health;Tata Memorial Hospital|health;JioStar|mktg;Accenture|cons;Blue Dart|logi;JNPA (Nhava Sheva port)|logi;Indian Hotels Company (Taj)|hosp;Tata Power|energy;Tata Consumer Products|agri;IIT Bombay|edu",
 "Singapore":"DBS|fin;OCBC|fin;UOB|fin;GIC|fin;Temasek|fin;Grab|tech,logi;Sea (Shopee)|tech,retail;Google|tech;ByteDance / TikTok|tech,mktg;Micron|mfg;GlobalFoundries|mfg;Singapore Airlines|aero;ST Engineering|aero;Changi Airport Group|aero;PSA International|logi;Shell|energy;SingHealth|health;Marina Bay Sands|hosp;NUS|edu;Ninja Van|logi;Resorts World Sentosa|hosp;CapitaLand|constr,hosp;Keppel|energy,constr;Sembcorp|energy;Singtel|care;StarHub|care;Wilmar|agri;Olam|agri;Mediacorp|mktg;NTU|edu",
-"Tokyo":"Sony|tech,mktg;SoftBank|tech,care;NTT|care;Fujitsu|tech;Hitachi|mfg,tech;Toyota|mfg;Mitsubishi Heavy Industries|aero,energy;MUFG|fin;SMBC|fin;Mizuho|fin;Rakuten|retail,tech;Fast Retailing (Uniqlo)|retail;Takeda|health;Astellas|health;Recruit|tech,cons;JAL|aero;ANA|aero;TEPCO|energy;Yamato Transport|logi;Nippon Express|logi;SG Holdings (Sagawa)|logi;NYK Line|logi;Oriental Land (Tokyo Disney Resort)|hosp;Hoshino Resorts|hosp;Kajima|constr;Obayashi|constr;Taisei|constr;Mitsubishi Estate|constr;Ajinomoto|agri;Kirin|agri;Suntory|agri;Dentsu|mktg;Toho|mktg;University of Tokyo|edu;Benesse|edu",
+"Tokyo":"Sony|tech,mktg;SoftBank|tech,care;NTT|care;Fujitsu|tech;Hitachi|mfg,tech;Toyota|mfg;Mitsubishi Heavy Industries|aero,energy;MUFG|fin;SMBC|fin;Mizuho|fin;Rakuten|retail,tech;Fast Retailing (Uniqlo)|retail;Takeda|health;Astellas|health;Recruit|tech,cons;JAL|aero;ANA|aero;TEPCO|energy;Yamato Transport|logi;Nippon Express|logi;SG Holdings (Sagawa)|logi;NYK Line|logi;Oriental Land (Tokyo Disney Resort)|hosp;Hoshino Resorts|hosp;Kajima|constr;Obayashi|constr;Taisei|constr;Mitsubishi Estate|constr;Ajinomoto|agri;Kirin|agri;Suntory|agri;Dentsu|mktg;Toho|mktg;University of Tokyo|edu;Benesse|edu;Google|tech;Amazon Japan|tech,retail;Microsoft Japan|tech",
 "Seoul":"Samsung Electronics|tech,mfg;SK hynix|mfg,tech;LG Electronics|mfg,tech;Hyundai Motor|mfg;Naver|tech;Kakao|tech;Coupang|retail,logi;KB Financial|fin;Shinhan|fin;SK Telecom|care;KT|care;Korean Air|aero;Korea Aerospace Industries|aero;Hanwha Aerospace|aero;Samsung Medical Center|health;Asan Medical Center|health;Hyundai E&C|constr;CJ|agri;CJ Logistics|logi;Hyundai Glovis|logi;Lotte|retail,hosp;Hotel Shilla|hosp;HYBE|mktg;Samsung C&T|constr;Seoul National University|edu",
-"Sydney":"Commonwealth Bank|fin;Westpac|fin;Macquarie|fin;Atlassian|tech;Canva|tech;Woolworths Group|retail;Qantas|aero;Sydney Airport|aero;Optus|care;NSW Health|health;Ramsay Health Care|health;Lendlease|constr;CIMIC|constr;University of Sydney|edu;Deloitte|cons;Qube|logi;Star Entertainment|hosp;Merivale|hosp;Multiplex|constr;TPG Telecom|care;Nine Entertainment|mktg;Arnott's|agri;UNSW|edu",
+"Sydney":"Commonwealth Bank|fin;Westpac|fin;Macquarie|fin;Atlassian|tech;Canva|tech;Woolworths Group|retail;Qantas|aero;Sydney Airport|aero;Optus|care;NSW Health|health;Ramsay Health Care|health;Lendlease|constr;CIMIC|constr;University of Sydney|edu;Deloitte|cons;Qube|logi;Star Entertainment|hosp;Merivale|hosp;Multiplex|constr;TPG Telecom|care;Nine Entertainment|mktg;Arnott's|agri;UNSW|edu;Google|tech;Amazon|tech,retail;Microsoft|tech",
 "Melbourne":"NAB|fin;ANZ|fin;Telstra|care;BHP|energy;Rio Tinto|energy;Coles|retail;CSL|health;Monash Health|health;Australia Post|logi;Toll Group|logi;SEEK|tech;REA Group|tech,constr;University of Melbourne|edu",
 "Hong Kong":"HSBC|fin;Standard Chartered|fin;Bank of China (Hong Kong)|fin;AIA|fin;HKEX|fin;Cathay Pacific|aero;MTR Corporation|logi,constr;Swire|logi,constr;CK Hutchison|logi,retail;Jardine Matheson|retail,constr;OOCL|logi;Sun Hung Kai Properties|constr;HKT|care;Hospital Authority|health;Hong Kong Jockey Club|hosp;HKUST|edu;CLP Power|energy;Shangri-La Group|hosp;TVB|mktg;Gammon Construction|constr",
 "Shanghai":"Tesla Giga Shanghai|mfg;SAIC Motor|mfg;Baosteel|mfg;COMAC|aero;Bank of Communications|fin;PDD (Temu)|retail,tech;Trip.com|hosp,tech;Bilibili|mktg,tech;COSCO Shipping|logi;SIPG|logi;AstraZeneca China|health;Ruijin Hospital|health;Shanghai Disney Resort|hosp;Fudan University|edu;China Eastern Airlines|aero;Jinjiang International|hosp;Shanghai Construction Group|constr;Bright Food|agri;China Telecom|care;Shanghai Jiao Tong University|edu",
@@ -1202,13 +1205,50 @@ var US_ONLY={"HCA Healthcare":1,"Kaiser Permanente":1,"UnitedHealth Group":1,"CV
 var NON_US_AMERICAS={"Toronto":1,"Vancouver":1,"Montreal":1,"Ottawa":1,"Waterloo":1,"Mexico City":1,"Guadalajara":1,"São Paulo":1,"Bogotá":1,"Buenos Aires":1};
 function isUS(city){return city.region==='Americas'&&!NON_US_AMERICAS[city.label]&&city.known}
 function marketCompanies(city,P,t){
-  var loc=cityCos(city.label),ind=P.ind,out=[],seen={},us=isUS(city)||!city.known;
+  var ind=P.ind,out=[],seen={},loc=cityCos(city.label);
   function add(c){var k=c.n.toLowerCase();if(seen[k]||out.length>=10)return;seen[k]=1;out.push(c)}
   if(loc)loc.forEach(function(c){if(!ind||c.inds.indexOf(ind)>-1)add({n:c.n,s:IND[ind||c.inds[0]]?IND[ind||c.inds[0]].s:'',b:'local'})});
-  var glob=ind?(IND[ind].cos||MI_DATA.topCompanies[1]):MI_DATA.topCompanies[us?t:1];
-  glob.forEach(function(c){if(us||!US_ONLY[c.n])add({n:c.n,s:c.s,b:'global'})});
-  if(out.length<5&&loc)loc.forEach(function(c){add({n:c.n,s:IND[c.inds[0]]?IND[c.inds[0]].s:'',b:'local'})});
+  else if(/Remote|National/.test(city.label)){(ind?(IND[ind].cos||MI_DATA.topCompanies[1]):MI_DATA.topCompanies[1]).forEach(function(c){add({n:c.n,s:c.s,b:'national'})})}
   return out;
+}
+/* ===================== LIVE JOB-BOARD DATA (Adzuna via the Apps Script endpoint) ===================== */
+var LIVE_JOBS=true;
+var ADZ_CC={"Toronto":"ca","Vancouver":"ca","Montreal":"ca","Ottawa":"ca","Waterloo":"ca","Mexico City":"mx","Guadalajara":"mx","São Paulo":"br",
+  "London":"gb","Reading":"gb","Manchester":"gb","Edinburgh":"gb","Amsterdam":"nl","Berlin":"de","Munich":"de","Paris":"fr","Zurich":"ch","Madrid":"es","Barcelona":"es","Warsaw":"pl",
+  "Johannesburg":"za","Bengaluru":"in","Hyderabad":"in","Pune":"in","Chennai":"in","Gurugram":"in","Mumbai":"in","Singapore":"sg","Sydney":"au","Melbourne":"au"};
+var ADZ_WHERE={"San Francisco Bay Area":"San Francisco","Silicon Valley":"San Jose","Washington, DC":"Washington, DC","Gurugram":"Gurgaon","Bengaluru":"Bangalore","Orange County":"Irvine"};
+var ADZ_CAT={tech:'it-jobs',fin:'accounting-finance-jobs',health:'healthcare-nursing-jobs',mfg:'manufacturing-jobs',aero:'engineering-jobs',retail:'retail-jobs',logi:'logistics-warehouse-jobs',
+  hosp:'hospitality-catering-jobs',mktg:'pr-advertising-marketing-jobs',cons:'consultancy-jobs',edu:'teaching-jobs',energy:'energy-oil-gas-jobs',constr:'trade-construction-jobs',care:'social-work-jobs'};
+var ADZ_TITLE={"Head of AI / Principal AI Engineer":"AI Engineer","Staff ML Engineer":"Machine Learning Engineer","Applied AI Scientist":"AI Scientist","Principal / Staff Engineer":"Staff Engineer",
+  "Platform / Infrastructure Engineer":"Platform Engineer","CEO / President":"Chief Executive Officer","CTO / VP Engineering":"VP Engineering","CFO / VP Finance":"VP Finance","CRO / VP Sales":"VP Sales",
+  "CHRO / Chief People Officer":"HR Director","General Counsel / CLO":"General Counsel","Product Manager / Director of Product":"Product Manager","Physician (Internal Medicine)":"Physician",
+  "Financial Analyst (FP&A)":"Financial Analyst","Accountant / CPA":"Accountant","Aircraft Maintenance Technician (A&P)":"Aircraft Maintenance Technician","Cleared Systems Engineer (TS/SCI)":"Systems Engineer",
+  "Cloud Architect (AWS / Azure / GCP)":"Cloud Architect","Project Manager (PMP)":"Project Manager","Network Engineer (Telecom)":"Network Engineer","Technology Implementation Consultant (SAP / Salesforce)":"Implementation Consultant"};
+var NOT_EMPLOYER=/^(jobot|robert half|cybercoders|insight global|teksystems|randstad|adecco|kforce|aya healthcare|amn healthcare|cross country|vivian|trusted health|medical solutions|kelly|manpower|hays|michael page|apex systems|motion recruitment|dice|confidential|unknown|private|staffing|recruit|talent|hireright|clearancejobs|lensa|jobs via|nurse first|ingenovis|fusion medical|host healthcare)/i;
+function liveQuery(city,P){
+  if(!REVIEWS_API||!LIVE_JOBS||!city.known||/Remote|National/.test(city.label))return null;
+  var lbl=city.label,cc=ADZ_CC[lbl]||(isUS(city)?'us':null);if(!cc)return null;
+  var q={action:'jobs',country:cc,where:ADZ_WHERE[lbl]||lbl};
+  if(P.all){if(!ADZ_CAT[P.ind])return null;q.category=ADZ_CAT[P.ind]}
+  else if(P.id!=='all')q.title=ADZ_TITLE[P.label]||P.label.split(' / ')[0].replace(/\s*\([^)]*\)/g,'').trim();
+  return q;
+}
+var _liveCache={};
+function fetchLive(city,P){
+  var q=liveQuery(city,P);if(!q)return Promise.resolve(null);
+  var qs=Object.keys(q).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(q[k])}).join('&');
+  if(_liveCache[qs])return Promise.resolve(_liveCache[qs]);
+  var req=fetch(REVIEWS_API+(REVIEWS_API.indexOf('?')>-1?'&':'?')+qs).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.count>0){_liveCache[qs]=j;return j}return null}).catch(function(){return null});
+  return Promise.race([req,new Promise(function(res){setTimeout(function(){res(null)},6000)})]);
+}
+function coKey(n){return String(n).toLowerCase().replace(/\.com\b/g,'').replace(/\b(inc|llc|ltd|corp|corporation|company|plc|limited|group|holdings)\b\.?/g,'').replace(/[^a-z0-9]/g,'')}
+function applyLive(x,live){
+  x.live={count:live.count,fetched:live.fetched||new Date().toISOString(),sample:live.sample||0};
+  x.openings=live.count;
+  var poolDiv=x.tier===1?0.28:x.tier===2?0.22:0.18;x.pool=Math.round(x.openings/poolDiv*(x.role==='all'?1:1.15));
+  var hiring=(live.companies||[]).filter(function(c){return c.n&&!NOT_EMPLOYER.test(c.n)}).slice(0,6).map(function(c){return {n:c.n,s:c.c+' live posting'+(c.c===1?'':'s')+' in sample',b:'hiring',cnt:c.c}});
+  var seen={},out=[];hiring.concat(x.companies).forEach(function(c){var k=coKey(c.n);if(!k||seen[k]||out.length>=10)return;seen[k]=1;out.push(c)});
+  x.companies=out;
 }
 
 /* ===================== RENDER: RESULTS ===================== */
@@ -1219,8 +1259,9 @@ function miRun(){
   var roleKey=$('mi-role').value||'all',roleLabel=$('mi-role-input').value||'All Roles';
   var el=$('mi-results');
   el.innerHTML='<div class="loading"><div class="spin"></div>Analyzing '+esc(cityQ)+' talent market…</div>';
-  setTimeout(function(){
-    var x=build(cityQ,roleKey,roleLabel);CTX=x;
+  var _t0=Date.now();
+  fetchLive(findCity(cityQ),profile(roleKey)).then(function(live){setTimeout(function(){
+    var x=build(cityQ,roleKey,roleLabel);if(live)applyLive(x,live);CTX=x;
     var c=x.city,t=x.tier,tierLabel=t===1?"Major Tech Hub":t===2?"Growth Market":"Emerging Market",tierCol=t===1?"var(--teal)":t===2?"#7FB0FF":"var(--amber)";
     var h='';
     if(!c.known)h+='<div class="pn" style="padding:14px 18px;font-size:14px;color:var(--ink2)">&#9432; '+esc(c.label)+' isn&rsquo;t in the benchmark set yet, so figures use the regional emerging-market baseline.</div>';
@@ -1228,7 +1269,7 @@ function miRun(){
     if(x.p.I)h+='<div class="pn ind-ctx"><span class="eyebrow">'+esc(x.p.I.n)+'</span><p>'+esc(x.p.I.d)+'</p></div>';
     h+='<div class="stats">'+
       '<div class="stat"><div class="lbl">Market Type</div><div class="num" style="font-size:21px;color:'+tierCol+'">'+tierLabel+'</div><div class="sub">'+esc(c.label)+' &middot; '+c.region+'</div></div>'+
-      '<div class="stat"><div class="lbl">Open Positions</div><div class="num">'+fmt(x.openings)+'<em>+</em></div><div class="sub">Active postings in market</div><div class="bar"><i style="width:'+(t===1?90:t===2?60:35)+'%"></i></div></div>'+
+      '<div class="stat"><div class="lbl">Open Positions</div><div class="num">'+fmt(x.openings)+'<em>+</em></div><div class="sub">'+(x.live?'<span class="live-dot"></span>Live job-board postings':'Modeled estimate')+'</div><div class="bar"><i style="width:'+(t===1?90:t===2?60:35)+'%"></i></div></div>'+
       '<div class="stat"><div class="lbl">Passive Talent</div><div class="num">'+x.passive+'<em>%</em></div><div class="sub">Not actively searching</div><div class="bar"><i style="width:'+x.passive+'%"></i></div></div>'+
       '<div class="stat"><div class="lbl">Avg Days Open</div><div class="num">'+x.days+'<em>d</em></div><div class="sub">Before a role is filled</div><div class="bar"><i style="width:'+Math.min(100,x.days)+'%"></i></div></div></div>';
     h+='<div class="g2"><div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2EE6C5" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M8 8h5M8 16h3"/></svg>'+x.demandTitle+'</div>'+bars(x.roleOpen)+
@@ -1238,9 +1279,10 @@ function miRun(){
     h+='<div class="pn"><div class="pn-t">Salary Benchmarks &mdash; '+esc(c.label)+(x.role!=="all"?' &middot; '+esc(x.roleLabel):'')+'<span class="tag">USD &middot; '+c.mult.toFixed(2)+'× BASELINE</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>'+(x.p.all?'Role':'Role / Level')+'</th><th>Entry / Base</th><th>Mid-Range</th><th>Senior / Market High</th><th>Equity (VC/PE)</th></tr></thead><tbody>';
     x.sal.forEach(function(r,i){var b=i===0?'b-hi':i===1?'b-md':'b-lo';h+='<tr><td><strong>'+esc(r.lvl)+'</strong></td><td>'+money(r.entry)+'</td><td><span class="badge '+b+'">'+money(r.mid)+'</span></td><td><strong>'+money(r.high)+'+</strong></td><td style="font-family:var(--mono);font-size:12px">'+r.eq+'</td></tr>'});
     h+='</tbody></table></div><div class="foot">Adjusted to '+esc(c.label)+' at '+c.mult.toFixed(2)+'× the US national baseline. Total cash = base + target bonus. Equity ranges apply to venture- and PE-backed companies.'+(x.p.type==='f'?' Frontline pay shown as annualized full-time equivalent.':'')+(x.p.all?' Senior-level P50 shown for representative roles in this industry.':'')+'</div></div>';
-    h+='<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38D6F5" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>Competitive Landscape &mdash; '+(x.p.I?esc(x.p.I.s)+' &middot; ':'')+esc(c.label)+'<span class="tag">LOCAL &middot; GLOBAL</span></div><div class="cos">';
-    x.companies.forEach(function(co){h+='<div class="co"><b>'+esc(co.n)+'</b><small>'+esc(co.s)+'</small><span class="cb '+co.b+'">'+(co.b==='local'?'LOCAL':'GLOBAL')+'</span></div>'});
-    h+='</div><div class="foot">'+(function(){var n=x.companies.filter(function(z){return z.b==='local'}).length;return n?'<b>Local</b> = headquartered or major operations in '+esc(c.label)+' ('+n+' shown). <b>Global</b> = national and global employers competing for the same talent across markets. ':'No major local employers on file for this '+(x.p.I?'industry in ':'')+esc(c.label)+', so national and global employers competing for this talent are shown. '})()+'Based on public company information, not live job counts.'+'</div></div>';
+    h+='<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38D6F5" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>Competitive Landscape &mdash; '+(x.p.I?esc(x.p.I.s)+' &middot; ':'')+esc(c.label)+'<span class="tag">'+(x.live?'LIVE + VERIFIED':'VERIFIED IN MARKET')+'</span></div>';
+    if(x.companies.length){h+='<div class="cos">';x.companies.forEach(function(co){h+='<div class="co"><b>'+esc(co.n)+'</b><small>'+esc(co.s)+'</small><span class="cb '+co.b+'">'+(co.b==='hiring'?'HIRING NOW':co.b==='local'?'LOCAL':'NATIONAL')+'</span></div>'});h+='</div>'}
+    else h+='<div class="rv-empty" style="padding:22px">No verified employer list for '+(x.p.I?esc(x.p.I.s)+' in ':'')+esc(c.label)+' yet. We only show companies confirmed to operate in this market.</div>';
+    h+='<div class="foot">'+(x.live?'<b>Hiring now</b> = employers with the most live postings for this search (sample of '+x.live.sample+' listings via the Adzuna job-board API; staffing agencies excluded). ':'')+'<b>Local</b> = headquartered or with major operations in '+esc(c.label)+', from public company information.'+(x.live?'':' Connect live job-board data to see who is posting right now.')+'</div></div>';
     h+='<div class="g2"><div class="pn"><div class="pn-t">Work Mode Preferences</div><div class="wm">'+donut(x.wm)+'<div>'+
       '<div class="lg"><i style="background:#38D6F5"></i>Fully remote<b>'+x.wm.remote+'%</b></div>'+
       '<div class="lg"><i style="background:#3B82F6"></i>Hybrid (2–3 days)<b>'+x.wm.hybrid+'%</b></div>'+
@@ -1254,7 +1296,7 @@ function miRun(){
     el.innerHTML=h;
     tmcRender();
     $('fb-ctx').textContent=c.label+' · '+x.roleLabel;
-  },650);
+  },Math.max(0,650-(Date.now()-_t0)))});
 }
 function bars(rows){return rows.map(function(r){return '<div class="row"><div class="row-l">'+esc(r.n)+'</div><div class="row-b"><i style="width:'+r.p+'%;background:'+r.c+'"></i></div><div class="row-v">'+r.p+'%</div></div>'}).join('')}
 function donut(w){
@@ -1288,7 +1330,7 @@ function pOverview(x){
   var compK=x.medRow.mid;
   return '<div class="kpis">'+
     kpi('Talent Pool',fmt(x.pool),'Qualified professionals in market')+
-    kpi('Open Roles',fmt(x.openings),'Active demand','+'+x.growth+'%')+
+    kpi('Open Roles',fmt(x.openings),x.live?'Live job-board postings':'Modeled estimate','+'+x.growth+'%')+
     kpi('Median Comp (P50)',money(compK),esc(x.medRow.lvl))+
     kpi('Hiring Difficulty',x.difficulty+'<em style="font-size:16px">/100</em>',x.difficulty>70?'High — move fast':x.difficulty>50?'Moderate':'Manageable')+
     kpi('Availability',x.availability+'<em style="font-size:16px">/100</em>','Share of pool reachable now')+
@@ -1313,17 +1355,17 @@ function pComp(x){
 var RADAR_AX=["Comp","Brand","Growth","Flexibility","Hiring velocity","AI focus"];
 var RADAR_COL=["#38D6F5","#2EE6C5","#8B7CFF","#F5B544","#FF6B6B"];
 function coScores(co,seed){
-  var base={hot:[88,84,92,62,90,88],active:[78,80,70,58,72,64],scale:[74,68,84,70,78,70],local:[78,76,74,62,82,66],global:[82,86,76,64,74,74]}[co.b]||[76,76,74,62,74,68];
+  var base={hot:[88,84,92,62,90,88],active:[78,80,70,58,72,64],scale:[74,68,84,70,78,70],local:[78,76,74,62,82,66],global:[82,86,76,64,74,74],national:[82,86,76,64,74,74],hiring:[80,78,80,64,88,70]}[co.b]||[76,76,74,62,74,68];
   return base.map(function(v,i){return clamp(Math.round(v*jit(hash(co.n)+seed,i,.13)),30,99)});
 }
 function pRadar(x){
-  var cos=x.companies.slice(0,5);
+  var cos=x.companies.slice(0,5);if(!cos.length)return '<div class="pn"><div class="rv-empty">No verified employers on file for this market yet, so there is nothing to compare.</div></div>';
   return '<div class="pn"><div class="radar-wrap"><div id="radarSvg"></div><div><div class="pn-t" style="margin-bottom:10px">Competing employers for this talent<span class="tag">CLICK TO HIGHLIGHT</span></div>'+
     cos.map(function(co,i){var s=coScores(co,x.seed);return '<div class="cmp-row" data-i="'+i+'"><i style="background:'+RADAR_COL[i]+'"></i><b>'+esc(co.n)+'</b><span>'+Math.round(s.reduce(function(a,b){return a+b})/s.length)+' avg</span></div>'}).join('')+
     '<div class="foot">Employer-attractiveness model: scores blend observed hiring velocity, pay position and flexibility signals for the market tier.</div></div></div></div>';
 }
 function radarWire(x){
-  var cos=x.companies.slice(0,5),sel=-1;
+  var cos=x.companies.slice(0,5),sel=-1;if(!cos.length||!$('radarSvg'))return;
   function draw(){
     var cx=170,cy=160,R=120,n=RADAR_AX.length,s='<svg viewBox="0 0 340 320">';
     for(var g=1;g<=4;g++){var pts=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;pts.push((cx+R*g/4*Math.cos(a)).toFixed(1)+','+(cy+R*g/4*Math.sin(a)).toFixed(1))}s+='<polygon points="'+pts.join(' ')+'" fill="none" stroke="rgba(120,170,255,.15)"/>'}
@@ -1418,13 +1460,13 @@ function reportData(x){
     city:plain(x.city.label),role:plain(x.roleLabel),region:x.city.region,tierLabel:tl,
     industry:x.p.I?plain(x.p.I.n):(x.p.id==='all'?'All industries':'Executive leadership (cross-industry)'),indDesc:x.p.I?plain(x.p.I.d):'',
     date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),
-    kpis:[['Market type',tl,plain(x.city.label)+' | '+x.city.region],['Open positions',fmt(x.openings)+'+','Active postings in market'],['Passive talent',x.passive+'%','Not actively searching'],['Avg days open',x.days+' days','Average time to fill'],
+    kpis:[['Market type',tl,plain(x.city.label)+' | '+x.city.region],['Open positions',fmt(x.openings)+'+',x.live?'Live job-board postings':'Modeled estimate'],['Passive talent',x.passive+'%','Not actively searching'],['Avg days open',x.days+' days','Average time to fill'],
           ['Talent pool',fmt(x.pool),'Qualified professionals'],['Median comp (P50)',money(x.medRow.mid),plain(x.medRow.lvl)],['Opportunity score',x.oppScore+'/100',x.oppScore>=70?'Strong market':x.oppScore>=55?'Balanced market':'Contested market'],['Hiring difficulty',x.difficulty+'/100',x.difficulty>70?'High - move fast':x.difficulty>50?'Moderate':'Manageable']],
     sal:x.sal.map(function(r){return {lvl:plain(r.lvl),entry:r.entry,p25:Math.round((r.entry+r.mid)/2/5)*5,mid:r.mid,p75:Math.round((r.mid+r.high)/2/5)*5,high:r.high,eq:plain(r.eq)}}),
-    natDiff:diff,bonus:plain(x.p.bonus),mult:x.city.mult,
+    live:!!x.live,natDiff:diff,bonus:plain(x.p.bonus),mult:x.city.mult,
     demandTitle:plain(x.demandTitle),demand:x.roleOpen.map(function(r){return [plain(r.n),r.p,r.c]}),growth:x.growth,
     talent:x.talentRows.map(function(r){return [plain(r.n),r.p,r.c]}),talentScore:x.talentScore,wm:x.wm,
-    cos:x.companies.map(function(co){var s=coScores(co,x.seed);return {n:plain(co.n),s:plain(co.s),b:co.b==='local'?'Local':'Global',sc:s,avg:Math.round(s.reduce(function(a,b){return a+b})/s.length)}}),
+    cos:x.companies.map(function(co){var s=coScores(co,x.seed);return {n:plain(co.n),s:plain(co.s),b:co.b==='local'?'Local':co.b==='hiring'?'Hiring':'National',cnt:co.cnt||'',sc:s,avg:Math.round(s.reduce(function(a,b){return a+b})/s.length)}}),
     skills:x.skills.map(function(s,i){return [plain(s[0]),clamp(Math.round(s[1]*jit(x.seed,i+20,.05)),20,99),s[2]==='h'?'High scarcity':s[2]==='m'?'Moderate':'Available']}),
     perks:x.perks.map(function(p){return [plain(p[1]),p[2]]}),
     geo:geoList(x).map(function(g){return {city:plain(g.c.label),tier:g.c.tier,region:g.c.region,pool:g.pool,op:g.op,comp:g.comp,opp:g.opp}}),
@@ -1437,6 +1479,7 @@ var SOURCES=[
   ['Glassdoor','Salary ranges by role and location; benefits and perks candidates value','https://www.glassdoor.com'],
   ['LinkedIn Salary Insights','Pay ranges by title and location; talent mobility and relocation signals','https://www.linkedin.com/salary/'],
   ['Radford / Aon (public releases only)','Executive pay and salary-increase trends from published press releases; no licensed survey data','https://www.aon.com'],
+  ['Adzuna job-board API','Live open-position counts and companies hiring now, aggregated from job boards (used when connected; otherwise modeled)','https://developer.adzuna.com'],
   ['Public company information','Competitive landscape: headquarters and major operating locations from company websites, annual reports and public filings','https://www.sec.gov/edgar'],
   ['Global Workforce Grid model (estimates)','Open roles, talent pool, work mode, skills demand, competitor and opportunity scores, and non-US pay where public data is limited','']
 ];
@@ -1520,11 +1563,11 @@ function exportPDF(){
     tl2.forEach(function(k,i){var xx=40+i*297,hh=498-ty;panel(xx,ty,286,hh);txt(k[0],xx+18,ty+22,7,C.mu,'normal',{charSpace:.8});txt(k[1],xx+18,ty+hh/2+12,k[1].length>14?14:22,C.te,'bold');txt(wrap(k[2],250,8)[0],xx+18,ty+hh-16,8,C.ink2)});
     /* PAGE 4 — COMPETITORS & SKILLS */
     frame(4,'Competitor Analysis & Skills','Who is hiring the same talent, the skills in demand, and what candidates value.');
-    panel(40,150,430,348,'Competitive Landscape - '+R.city);
+    panel(40,150,430,348,'Competitive Landscape - '+R.city);if(!R.cos.length)wrap('No verified employers on file for this market yet. Only companies confirmed to operate in '+R.city+' are shown.',380,9).forEach(function(l,j){txt(l,58,196+j*13,9,C.ink2)});
     R.cos.slice(0,10).forEach(function(c,i){var y2=194+i*29.5;txt(c.n,58,y2,9.5,C.ink,'bold');txt(c.s,58,y2+11,7.5,C.mu);
-      var bc=c.b==='Local'?C.te:C.bl;dc(bc);doc.setLineWidth(.6);doc.roundedRect(230,y2-9,48,14,3,3,'S');txt(c.b.toUpperCase(),254,y2+1,6.5,bc,'bold',{align:'center'});
+      var bc=c.b==='Local'?C.te:c.b==='Hiring'?C.am:C.bl;dc(bc);doc.setLineWidth(.6);doc.roundedRect(230,y2-9,48,14,3,3,'S');txt(c.b.toUpperCase(),254,y2+1,6.5,bc,'bold',{align:'center'});
       bar(292,y2-4,130,c.avg,C.cy);txt(String(c.avg),452,y2+2,9,C.ink,'bold',{align:'right'})});
-    txt('Local = HQ or major operations in '+R.city+'. Global = national/global players. Score is modeled.',58,488,7,C.mu);
+    txt((R.live?'Hiring = most live postings (Adzuna sample). ':'')+'Local = HQ or major operations in '+R.city+'. Score is modeled.',58,488,7,C.mu);
     panel(490,150,430,206,'In-Demand Skills');
     R.skills.slice(0,6).forEach(function(s,i){var y2=190+i*26;txt(wrap(s[0],170,8.5)[0],508,y2+5,8.5,C.ink2);var col=s[2]==='High scarcity'?C.rd:s[2]==='Moderate'?C.am:C.te;bar(688,y2,130,s[1],col);txt(String(s[1]),842,y2+6,8.5,C.ink,'bold',{align:'right'});txt(s[2],902,y2+6,7,col,'bold',{align:'right'})});
     panel(490,370,430,128,'What Candidates Value');
@@ -1579,7 +1622,7 @@ function exportXLSX(){
     add('Demand',[[R.demandTitle,'Demand index (%)']].concat(R.demand.map(function(d){return [d[0],d[1]]})).concat([[],['YoY demand growth (%)',R.growth],['Open positions',x.openings],['Avg days open',x.days]]),[44,18]);
     add('Talent Supply',[['Measure','Value (%)']].concat(R.talent.map(function(d){return [d[0],d[1]]})).concat([[],['Talent pool',x.pool],['Talent availability score',R.talentScore],['Competition score',x.competition],['Hiring difficulty',x.difficulty],['Opportunity score',x.oppScore]]),[30,14]);
     add('Work Mode',[['Work mode','Share (%)'],['Fully remote',R.wm.remote],['Hybrid (2-3 days)',R.wm.hybrid],['5 days on-site',R.wm.office]],[22,12]);
-    add('Competitors',[['Company','Sector','Presence','Pay','Brand','Growth','Flexibility','Hiring speed','AI focus','Average']].concat(R.cos.map(function(c){return [c.n,c.s,c.b].concat(c.sc).concat([c.avg])})),[24,22,10,8,8,8,11,12,9,9]);
+    add('Competitors',[['Company','Sector / live postings','Presence','Pay','Brand','Growth','Flexibility','Hiring speed','AI focus','Average']].concat(R.cos.map(function(c){return [c.n,c.s,c.b].concat(c.sc).concat([c.avg])})),[24,22,10,8,8,8,11,12,9,9]);
     add('Skills',[['Skill','Demand index','Scarcity']].concat(R.skills),[44,14,16]);
     add('Candidate Priorities',[['Benefit','% rating very important']].concat(R.perks),[34,22]);
     add('Locations',[['City','Tier','Region','Talent pool','Open roles','P50 (USD)','Opportunity score']].concat(R.geo.map(function(g){return [g.city,g.tier,g.region,g.pool,g.op,g.comp*1000,g.opp]})),[22,6,10,12,11,12,17],[5]);
