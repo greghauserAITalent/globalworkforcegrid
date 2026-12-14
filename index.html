@@ -534,10 +534,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
 
 <div class="strip">
   <div class="wrap strip-in">
-    <div><b class="cc">80+</b><span>cities benchmarked across 6 continents</span></div>
+    <div><b class="cc">80+</b><span>cities benchmarked across six continents</span></div>
     <div><b class="rc">190+</b><span>roles modeled across 15 industries</span></div>
-    <div><b>48h</b><span>to a ranked, calibrated shortlist</span></div>
-    <div><b>73%</b><span>of senior talent is passive &mdash; we reach them</span></div>
+    <div><b class="combo">17,000+</b><span>city-and-role market benchmarks, ready on demand</span></div>
+    <div><b>100+</b><span>data points per search across active jobs, talent supply, compensation &amp; competitors</span></div>
   </div>
 </div>
 
@@ -1431,6 +1431,7 @@ var FEEDBACK_ENDPOINT='';
 (function(){
   var rc=Math.floor(ROLE_COUNT/10)*10+'+';document.querySelectorAll('.rc').forEach(function(s){s.textContent=rc});
   var cu={};Object.keys(MI_DATA.cities).forEach(function(k){if(k!=='remote'&&k!=='national')cu[MI_DATA.cities[k][2]]=1});var cc=Math.floor(Object.keys(cu).length/10)*10+'+';document.querySelectorAll('.cc').forEach(function(s){s.textContent=cc});
+  var cb=(Math.floor(Object.keys(cu).length*ROLE_COUNT/1000)*1000).toLocaleString()+'+';document.querySelectorAll('.combo').forEach(function(s){s.textContent=cb});
   $('inds').innerHTML=Object.keys(IND).map(function(k,i){var I=IND[k];return '<button class="indc" data-k="'+k+'"><span class="k">'+(i<9?'0':'')+(i+1)+'</span><h3>'+esc(I.n)+'</h3><p>'+esc(I.d)+'</p><span class="go">Explore market &rarr;<small>'+I.roles.length+' roles</small></span></button>'}).join('');
   document.querySelectorAll('.indc').forEach(function(b){b.onclick=function(){var I=IND[b.dataset.k],lbl='All '+I.s+' roles';
     if(!$('mi-city').value.trim())$('mi-city').value='New York';setSearch($('mi-city').value,lbl);$('platform').scrollIntoView({behavior:'smooth'});miRun()}});
