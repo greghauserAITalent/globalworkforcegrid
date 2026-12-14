@@ -1227,10 +1227,6 @@ function miRun(){
       '<div class="pn"><div class="pn-t">What Employees Want<span class="tag">2026 SURVEY</span></div><div class="perks">';
     x.perks.forEach(function(p){h+='<div class="perk"><span>'+p[0]+'</span><span>'+esc(p[1])+'</span><b>'+p[2]+'%</b></div>'});
     h+='</div><div class="foot">% of candidates rating the benefit &ldquo;very important&rdquo; in offer decisions.</div></div></div>';
-    h+='<div class="insights">'+
-      '<div class="ins"><div class="lbl">Hiring Difficulty</div><p>'+(t===1?'Extremely competitive. Top candidates hold 3–5 offers at once; speed and package decide outcomes.':t===2?'Moderately competitive. Strong candidates are active but selective; culture and equity matter.':'Less competitive, but a thinner senior bench. Relocation support widens the funnel.')+'</p></div>'+
-      '<div class="ins"><div class="lbl">Grid Advantage</div><p>The grid&rsquo;s passive network reaches the '+x.passive+'% of '+(x.p.type==='f'?'qualified workers':'professionals')+' who never respond to postings.</p></div>'+
-      '<div class="ins"><div class="lbl">Time to Hire</div><p>Roles here average '+x.days+' days to fill. A 48-hour ranked shortlist cuts the search by about '+Math.max(0,Math.round((1-2/x.days)*100))+'%.</p></div></div>';
     h+=tmcShell();
     h+='<div class="src">Modeled from public labor-market and compensation sources (BLS, Levels.fyi, Glassdoor, LinkedIn Salary Insights, Radford/Aon public releases) &middot; Global Workforce Grid Market Intelligence Engine &middot; Updated Q4 2026<br>Built from open-source public data; some figures are estimated where public data is limited. For informational use only &mdash; not compensation, legal or employment advice. <a href="#" onclick="openModal(\'m-disclaimer\');return false" style="color:var(--cyan)">Disclaimer</a></div>';
     el.innerHTML=h;
