@@ -383,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     </ul>
     <div class="nav-cta">
       <button class="btn btn-ghost" onclick="toast('Client portal access is set up during onboarding — talk to our team to get started.')">Sign In</button>
-      <a class="btn btn-primary" href="#contact">Get Started</a>
+      <a class="btn btn-primary" href="#platform">Get Started</a>
     </div>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('open')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -392,7 +392,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
   <nav class="mnav" id="mnav">
     <a href="#solutions">Solutions</a><a href="#platform">Platform</a><a href="#enterprise">Enterprise</a>
     <a href="#global">Global Talent</a><a href="#company">Company</a><a href="#resources">Resources</a>
-    <a href="#contact" style="color:var(--cyan)">Get Started &rarr;</a>
+    <a href="#platform" style="color:var(--cyan)">Get Started &rarr;</a>
   </nav>
 </header>
 
@@ -530,38 +530,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="sec" id="contact" style="padding-top:0">
-  <div class="wrap">
-    <div class="cta" id="company">
-      <div>
-        <div class="eyebrow">Get Started</div>
-        <h2 class="sh">Let&rsquo;s map your <em>next hire.</em></h2>
-        <p class="lead">Tell us the role or market you&rsquo;re working on. We&rsquo;ll come back with a market view and a plan.</p>
-      </div>
-      <form class="form" onsubmit="return sendForm(event)">
-        <div class="two"><input required placeholder="Full name"><input required type="email" placeholder="Work email"></div>
-        <div class="two"><input placeholder="Company"><input placeholder="Role or services you're looking for"></div>
-        <textarea rows="4" placeholder="Tell us about your search or the scope you need"></textarea>
-        <button class="btn btn-primary" type="submit">Request a Market Briefing &rarr;</button>
-        <div class="ok" id="ok">Thanks &mdash; your request is in. Our team will be in touch within one business day.</div>
-      </form>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="resources">
   <div class="wrap">
     <div class="ft">
-      <div>
+      <div id="company">
         <a href="#top" class="brand"><img src="data:image/webp;base64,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" alt=""><span class="brand-txt"><small>DYNAMIC NETWORK</small><b>GLOBAL</b><span>WORKFORCE GRID</span></span></a>
         <p>The world&rsquo;s most connected talent grid for executive and technology hiring.</p>
       </div>
       <div><h5>Solutions</h5><a href="#solutions">Executive Search</a><a href="#solutions">Technology Talent</a><a href="#solutions">Location Strategy</a></div>
       <div><h5>Platform</h5><a href="#platform">Market Intelligence</a><a href="#platform">Command Center</a><a href="#platform">Strategy Simulator</a></div>
       <div><h5>Resources</h5><a href="#platform">Salary Benchmarks</a><a href="#platform">Hiring Trends</a><a href="#global">Talent Mobility</a></div>
-      <div><h5>Company</h5><a href="#company">About</a><a href="#contact">Contact</a><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a><a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a><a href="#" onclick="openModal('m-disclaimer');return false">Disclaimer</a></div>
+      <div><h5>Company</h5><a href="#company">About</a><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a><a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a><a href="#" onclick="openModal('m-disclaimer');return false">Disclaimer</a></div>
     </div>
     <div class="disc"><b>Informational use only.</b> The Global Workforce Grid compiles open-source, publicly available labor-market and compensation data and does not use proprietary or confidential information. Where public data is incomplete, figures are estimated or modeled and may differ from actual market conditions. All content is provided &ldquo;as is&rdquo; for general informational purposes, without warranties of any kind, and does not constitute legal, financial, tax, compensation or employment advice. Do not rely on it as the sole basis for hiring, pay or business decisions; validate against your own sources and qualified advisors. Global Workforce Grid is not liable for any loss arising from use of this information. Company names are shown for illustration and do not imply endorsement or affiliation. <a href="#" onclick="openModal('m-disclaimer');return false">Full disclaimer</a></div>
     <div class="legal"><span>&copy; <span id="yr"></span> Global Workforce Grid. All rights reserved.</span><span><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a> &middot; <a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a> &middot; <a href="#" onclick="openCookiePrefs();return false">Do Not Sell or Share My Personal Information</a></span></div>
@@ -605,9 +586,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     <h3 id="pvt">Privacy &amp; Cookie Policy</h3>
     <p>This summary explains how the Global Workforce Grid website handles information.</p>
     <h5>What we collect</h5>
-    <ul><li>Details you choose to submit in the contact form (name, work email, company, request).</li><li>With your consent, cookie and usage data such as pages visited and device type.</li></ul>
+    <ul><li>With your consent, cookie and usage data such as pages visited and device type.</li></ul>
     <h5>How we use it</h5>
-    <ul><li>To respond to your enquiries and provide requested services.</li><li>To operate, secure and improve the site.</li><li>For analytics and marketing only if you have opted in.</li></ul>
+    <ul><li>To operate, secure and improve the site.</li><li>For analytics and marketing only if you have opted in.</li></ul>
     <h5>Cookies we use</h5>
     <ul><li><b>Strictly necessary</b> &mdash; always active; stores your consent choice.</li><li><b>Functional</b> &mdash; remembers preferences (optional).</li><li><b>Analytics</b> &mdash; aggregated usage measurement (optional).</li><li><b>Marketing</b> &mdash; campaign measurement and advertising (optional).</li></ul>
     <h5>Your choices and rights</h5>
@@ -639,7 +620,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
 /* ===================== UTIL ===================== */
 function $(id){return document.getElementById(id)}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
-function sendForm(e){e.preventDefault();$('ok').style.display='block';e.target.reset();return false}
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)}
 function jit(seed,k,amp){var x=Math.sin(seed*0.0001+k*12.9898)*43758.5453;x=x-Math.floor(x);return 1+(x*2-1)*amp}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
