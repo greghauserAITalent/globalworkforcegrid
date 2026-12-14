@@ -17,6 +17,7 @@ The entire site is one self-contained file, `index.html`. The logo and globe art
 | Industries | `#industries` | 15 industry cards with workforce profiles. Clicking one runs a market analysis for that whole industry. |
 | Platform | `#platform` | Interactive Talent Market Intelligence search and Command Center (see below). |
 | Enterprise | `#enterprise` | Enterprise, security and reporting cards. |
+| Feedback | `#feedback` | Overall rating, review form and public review wall. |
 | Footer | `#resources` / `#company` | About text, links, full informational-use disclaimer, privacy and cookie links. |
 
 ---
@@ -94,7 +95,7 @@ The source list and legal text live in the `SOURCES` and `LEGAL` arrays in `inde
 Files are named `Global Workforce Grid - <City> - <Role>`. Both are built in the visitor's browser; nothing is sent to a server. The PDF and Excel libraries (jsPDF and SheetJS) load from cdnjs only when a download button is clicked, so the page itself stays fast.
 
 ### Ratings and public reviews
-The **Was this information helpful?** section sits under the platform search and is always visible.
+The **Was this information helpful?** section sits at the bottom of the page, just above the footer (anchor `#feedback`), and is always visible. If a visitor has run a search, their review is tagged with that market and role.
 
 - **Overall rating:** the average score, a star display, the total number of reviews and a 5-to-1 star breakdown. When reviews exist, a compact rating badge also appears next to *Explore the Platform* in the hero.
 - **Leave a review:** 1 to 5 stars plus first name, last name, company and a written review (all required). Each review records the market and role being rated.
