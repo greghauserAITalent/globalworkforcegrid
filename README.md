@@ -10,13 +10,12 @@ The entire site is one self-contained file, `index.html`. The logo and globe art
 
 | Section | Anchor | Description |
 |---|---|---|
-| Navigation | — | Logo, section links, Sign In, Get Started (jumps to the Platform). Collapses to a menu on mobile. |
+| Navigation | — | Logo and section links. Collapses to a menu on mobile. |
 | Hero | `#top` | Headline, "Explore the Platform" button, open-data value statement with disclaimer link, and an animated dashboard preview. |
 | Stats strip | — | Headline figures (cities, roles, shortlist time, passive talent share). |
 | Solutions | `#solutions` | Six service cards. |
 | Industries | `#industries` | 15 industry cards with workforce profiles. Clicking one runs a market analysis for that whole industry. |
 | Platform | `#platform` | Interactive Talent Market Intelligence search and Command Center (see below). |
-| Global Talent | `#global` | Passive-talent network overview. |
 | Enterprise | `#enterprise` | Enterprise, security and reporting cards. |
 | Footer | `#resources` / `#company` | About text, links, full informational-use disclaimer, privacy and cookie links. |
 
@@ -60,7 +59,7 @@ Roles come in three types, which change how results are shown:
 - **Job demand** bar chart: by role within the selected industry, by industry for All Roles, or by function for executive roles. Shown next to a **Talent Availability** chart.
 - **Industry context** card describing the selected industry's workforce model.
 - **Salary Benchmarks:** entry, mid, senior/high and equity ranges per level, in USD, adjusted by city multiplier.
-- **Top Hiring Companies** for the selected industry (or the market tier for technology and executive roles).
+- **Competitive Landscape:** up to 10 employers competing for the talent. **Local** employers (headquartered or with major operations in that city, in the selected industry) are listed first, then **Global** national and global players. US-only employers are left out of non-US markets.
 - **Work Mode Preferences** donut (remote / hybrid / in-office).
 - **What Employees Want:** top perks by importance.
 - **Insights strip:** Hiring Difficulty, Grid Advantage, Time to Hire.
@@ -77,6 +76,42 @@ Roles come in three types, which change how results are shown:
 | Recommendations | Prioritized hiring actions generated from the market data. |
 
 ---
+
+### Export the analysis
+After a search, an **Analysis ready** bar appears at the top of the results with two downloads:
+
+- **Download PDF report:** a 5-page, 16:9 deck with the Global Workforce Grid logo and dark theme.
+  1. Talent Market Summary: KPI tiles, key takeaways, opportunity score
+  2. Job Demand & Talent Supply: demand bars, talent availability, work-mode split, market signals
+  3. Compensation Benchmarks: P25/P50/P75 table, pay-range chart, bonus and city multiplier
+  4. Competitor Analysis & Skills: top hiring companies with scores, in-demand skills, candidate priorities
+  5. Location Comparison & Recommendations: comparison markets, prioritized actions, disclaimer
+- **Download Excel:** an .xlsx workbook with 11 sheets: Summary, Compensation (USD-formatted), Demand, Talent Supply, Work Mode, Competitors, Skills, Candidate Priorities, Locations, Recommendations and Notes.
+
+Files are named `Global Workforce Grid - <City> - <Role>`. Both are built in the visitor's browser; nothing is sent to a server. The PDF and Excel libraries (jsPDF and SheetJS) load from cdnjs only when a download button is clicked, so the page itself stays fast.
+
+### Ratings and public reviews
+The **Was this information helpful?** section sits under the platform search and is always visible.
+
+- **Overall rating:** the average score, a star display, the total number of reviews and a 5-to-1 star breakdown. When reviews exist, a compact rating badge also appears next to *Explore the Platform* in the hero.
+- **Leave a review:** 1 to 5 stars plus first name, last name, company and a written review (all required). Each review records the market and role being rated.
+- **What people are saying:** a public wall of reviews, sortable by newest, highest or lowest rating, six at a time with *Show more*.
+- **Privacy:** reviews show first name and last initial only (e.g. "Jane D."), with company, rating, review, the market rated and the date. Full last names are never sent to the website. The form says this before submitting, and the Privacy Policy covers it.
+- **Spam:** a hidden spam trap field, a 2,000-character limit, and all review text displayed as plain text.
+
+#### Setting up shared reviews (required for others to see them)
+A static site can't store shared data on its own, so reviews are kept in a Google Sheet you own, through `reviews-apps-script.gs`:
+
+1. Create a Google Sheet, then open **Extensions → Apps Script**. Replace the sample code with the contents of `reviews-apps-script.gs` and save.
+2. **Deploy → New deployment → Web app**, with *Execute as: Me* and *Who has access: Anyone*. Authorize it when asked.
+3. Copy the Web app URL (it ends in `/exec`) and paste it into `index.html`:
+   ```js
+   var REVIEWS_API='https://script.google.com/macros/s/XXXX/exec';
+   ```
+
+**Moderation:** each review is a row in the sheet's *Reviews* tab. Set **Approved** to `FALSE` to hide a review; hidden reviews also stop counting toward the overall rating. To approve reviews before they go live, set `AUTO_APPROVE = false` in the script and redeploy. Set `NOTIFY_EMAIL` to get an email for every new review.
+
+While `REVIEWS_API` is blank, reviews are saved only in each visitor's own browser, so nobody else sees them.
 
 ## Data and disclaimer
 
@@ -96,6 +131,8 @@ All market data lives in the `MI_DATA` object inside the `<script>` block of `in
 | `workMode` | Remote / hybrid / office split by tier |
 | `perks` | Top employee perks by tier |
 | `skills` | In-demand skills by role family (`h` = high, `m` = moderate, `l` = low scarcity) |
+
+City employers live in the `CITY_COS` object: one line per city in the form `"Company|industry,industry;Company|industry"`, using the industry keys `tech, fin, health, mfg, aero, retail, logi, hosp, mktg, cons, edu, energy, agri, constr, care`. Edit a city's line to add or remove employers. `CITY_ALIAS` maps alternate names (for example Santa Monica to Los Angeles), and `US_ONLY` lists employers kept out of non-US markets. Employer lists reflect public information about headquarters and major sites (current as of December 2026), not live job postings, so review them periodically.
 
 Industries and their roles live in the `IND` object, just after `MI_DATA`. Each industry has:
 
@@ -131,7 +168,7 @@ function activateMarketing(){ /* marketing / ad tags here */ }
 
 ## Before going live
 
-- [ ] **Sign In:** it currently shows a short message. Point it to the client portal once one exists.
+- [ ] **Shared reviews:** deploy `reviews-apps-script.gs` and set `REVIEWS_API` so reviews and the overall rating are public (see above).
 - [ ] **Analytics and marketing tags:** add them to the consent functions above if needed.
 - [ ] **Legal review:** have counsel review the disclaimer and the Privacy & Cookie Policy wording.
 - [ ] **Data refresh:** review the `MI_DATA` figures periodically. The source note on the page says "Updated Q4 2026."
