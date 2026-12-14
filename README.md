@@ -160,20 +160,30 @@ To add a role, add a line to that industry's `roles` list. It appears in the sea
 - **Where choices are stored:** in the visitor's browser (`localStorage` key `gwg_cookie_consent_v1`). Visitors can change them any time via **Cookie Settings** in the footer.
 - **US privacy opt-out:** turning off Marketing also opts the visitor out of the "sale" or "sharing" of personal information under US state privacy laws such as the CCPA/CPRA. Browsers that send a Global Privacy Control (GPC) signal are opted out of marketing automatically.
 
-### Adding analytics or marketing tags
-Put tag code inside these two functions in `index.html` so it loads only after the visitor consents:
+### Google Tag Manager / Google Analytics
+The site uses Google Tag Manager container **GTM-K36JNN39** with **Google Consent Mode v2**:
 
-```js
-function activateAnalytics(){ /* analytics tag here */ }
-function activateMarketing(){ /* marketing / ad tags here */ }
-```
+- **Before any choice:** `dataLayer` and `gtag()` are defined in the `<head>` with every consent type set to *denied*. Google's tag does **not** load, so nothing is tracked.
+- **Accept all, or Analytics or Marketing switched on:** consent is updated to *granted* for the chosen categories and the GTM container loads. The choice is remembered on later visits.
+- **Reject non-essential:** consent stays *denied* and GTM never loads. Turning a category off later in Cookie Settings sends a *denied* update.
+- **Global Privacy Control:** browsers sending a GPC signal always keep advertising consent denied.
+
+**Site events** are pushed to the data layer for use as GTM triggers (Custom Event):
+
+| Event | When | Parameters |
+|---|---|---|
+| `market_search` | A market analysis is run | `search_city`, `search_role` |
+| `report_download` | PDF or Excel download | `file_type` (`pdf`/`xlsx`), `search_city`, `search_role` |
+| `review_submitted` | A review is submitted | `rating` |
+
+In GTM, make sure your Google Analytics 4 tag is published in the container and set up to respect consent (the built-in consent checks for Google tags handle this). The standard GTM `<noscript>` iframe is intentionally not included, because it would track visitors who can't give consent.
 
 ---
 
 ## Before going live
 
 - [ ] **Shared reviews:** deploy `reviews-apps-script.gs` and set `REVIEWS_API` so reviews and the overall rating are public (see above).
-- [ ] **Analytics and marketing tags:** add them to the consent functions above if needed.
+- [ ] **Google Tag Manager:** publish your GA4 tag in container GTM-K36JNN39 and, if you want them, add Custom Event triggers for the site events above.
 - [ ] **Legal review:** have counsel review the disclaimer and the Privacy & Cookie Policy wording.
 - [ ] **Data refresh:** review the `MI_DATA` figures periodically. The source note on the page says "Updated Q4 2026."
 
