@@ -358,6 +358,13 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:4px}
 .ex-btns .btn{padding:11px 18px;font-size:14px}
 .btn:disabled{opacity:.7;cursor:wait;transform:none}
 .spin.sm{width:14px;height:14px;border-width:2px;margin:0;border-color:rgba(5,33,58,.3);border-top-color:currentColor}
+.ct{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:30px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(500px 240px at 0% 0%,rgba(56,214,245,.10),transparent 60%),var(--panel)}
+.ct h3{font-size:26px;margin:8px 0 8px}
+.ct p{color:var(--ink2);font-size:15px}
+.form select{width:100%;padding:13px 36px 13px 14px;background:rgba(10,17,36,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C8BB0' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1.5px solid var(--line2);border-radius:10px;outline:none;font:inherit;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
+.form select:focus{border-color:var(--cyan)}
+.form select option{background:#0F1A38;color:#EEF4FF}
+@media(max-width:860px){.ct{grid-template-columns:1fr;padding:22px;gap:18px}}
 .fb-wrap{margin-top:22px;display:grid;gap:18px}
 .fb{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:30px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(500px 240px at 0% 0%,rgba(46,230,197,.09),transparent 60%),var(--panel)}
 .fb-ok[hidden],.form[hidden],.hero-rt[hidden],#rv-more[hidden]{display:none}
@@ -689,6 +696,35 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     </div>
   </div>
 </section>
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h3>Got a question or comment?</h3>
+        <p>Send us a note about the data, a market or role you&rsquo;d like added, or how your team could use the grid. We read every message and reply by email.</p>
+      </div>
+      <div>
+        <form class="form" id="ct-form" novalidate>
+          <div class="two"><input name="name" placeholder="Name" autocomplete="name" maxlength="100" aria-label="Name"><input name="email" type="email" placeholder="Email" autocomplete="email" maxlength="120" aria-label="Email"></div>
+          <div class="two"><input name="company" placeholder="Company (optional)" autocomplete="organization" maxlength="120" aria-label="Company">
+            <select name="topic" aria-label="Topic"><option>General question</option><option>Data or methodology</option><option>Partnership or enterprise</option><option>Report an issue</option><option>Other</option></select></div>
+          <textarea name="message" rows="5" placeholder="Your question or comment" maxlength="4000" aria-label="Message"></textarea>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fb-err" id="ct-err" role="alert"></div>
+          <div class="fb-foot"><button class="btn btn-primary" type="submit">Send message</button><small>Your details are used only to reply to you. <a href="#" onclick="openModal('m-privacy');return false">Privacy Policy</a></small></div>
+        </form>
+        <div class="fb-ok" id="ct-ok" hidden>
+          <h4>Message sent!</h4>
+          <p id="ct-ok-body"></p>
+          <button class="btn btn-ghost" id="ct-again" type="button">Send another message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FEEDBACK -->
 <section class="sec" id="feedback" style="padding-top:0">
   <div class="wrap">
@@ -753,7 +789,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
       <div><h5>Solutions</h5><a href="#industries">Industries</a><a href="#solutions">Workforce Strategy</a><a href="#solutions">Competitor Analysis</a><a href="#solutions">Location Strategy</a></div>
       <div><h5>Platform</h5><a href="#platform">Market Intelligence</a><a href="#platform">Command Center</a><a href="#platform">Strategy Simulator</a></div>
       <div><h5>Resources</h5><a href="#platform">Salary Benchmarks</a><a href="#platform">Hiring Trends</a><a href="#industries">Industry Profiles</a></div>
-      <div><h5>Company</h5><a href="#company">About</a><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a><a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a><a href="#" onclick="openModal('m-disclaimer');return false">Disclaimer</a></div>
+      <div><h5>Company</h5><a href="#company">About</a><a href="#contact">Contact us</a><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a><a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a><a href="#" onclick="openModal('m-disclaimer');return false">Disclaimer</a></div>
     </div>
     <div class="disc"><b>Informational use only.</b> The Global Workforce Grid compiles open-source, publicly available labor-market and compensation data and does not use proprietary or confidential information. Where public data is incomplete, figures are estimated or modeled and may differ from actual market conditions. All content is provided &ldquo;as is&rdquo; for general informational purposes, without warranties of any kind, and does not constitute legal, financial, tax, compensation or employment advice. Do not rely on it as the sole basis for hiring, pay or business decisions; validate against your own sources and qualified advisors. Global Workforce Grid is not liable for any loss arising from use of this information. Company names are shown for illustration and do not imply endorsement or affiliation. <a href="#" onclick="openModal('m-disclaimer');return false">Full disclaimer</a></div>
     <div class="legal"><span>&copy; <span id="yr"></span> Global Workforce Grid. All rights reserved.</span><span><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a> &middot; <a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a> &middot; <a href="#" onclick="openCookiePrefs();return false">Do Not Sell or Share My Personal Information</a></span></div>
@@ -797,9 +833,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     <h3 id="pvt">Privacy &amp; Cookie Policy</h3>
     <p>This summary explains how the Global Workforce Grid website handles information.</p>
     <h5>What we collect</h5>
-    <ul><li>Reviews you choose to submit: your rating, review, first and last name and company. Your rating, review, first name, last initial and company are published on the site; your full last name is not.</li><li>With your consent, cookie and usage data such as pages visited and device type.</li></ul>
+    <ul><li>Messages you send through the contact form: your name, email, optional company and message. These are used only to reply to you and are never published.</li><li>Reviews you choose to submit: your rating, review, first and last name and company. Your rating, review, first name, last initial and company are published on the site; your full last name is not.</li><li>With your consent, cookie and usage data such as pages visited and device type.</li></ul>
     <h5>How we use it</h5>
-    <ul><li>To review feedback and improve the site and its data.</li><li>To operate, secure and improve the site.</li><li>For analytics and marketing only if you have opted in.</li></ul>
+    <ul><li>To reply to your questions and comments.</li><li>To review feedback and improve the site and its data.</li><li>To operate, secure and improve the site.</li><li>For analytics and marketing only if you have opted in.</li></ul>
     <h5>Cookies we use</h5>
     <ul><li><b>Strictly necessary</b> &mdash; always active; stores your consent choice.</li><li><b>Functional</b> &mdash; remembers preferences (optional).</li><li><b>Analytics</b> &mdash; aggregated usage measurement through Google Tag Manager and Google Analytics (optional; loaded only after you opt in).</li><li><b>Marketing</b> &mdash; campaign measurement and advertising through Google tags (optional; loaded only after you opt in).</li></ul>
     <h5>Your choices and rights</h5>
@@ -1752,7 +1788,7 @@ function exportXLSX(){
 /* ===================== FEEDBACK & PUBLIC REVIEWS ===================== */
 /* REVIEWS_API: paste your Google Apps Script web-app URL here (see README) so reviews are shared with every visitor.
    Left blank, reviews are stored only in the visitor's own browser. */
-var REVIEWS_API='https://script.google.com/macros/s/AKfycbz1BYNVW53rc38KDwA5PCPkfH1MmAj0J7bQLW-hyJ133iz2m5m8w-hv7f2aDVlwDnIl/exec';
+var REVIEWS_API='https://script.google.com/macros/s/AKfycbwIeDFNiWLNX7hVLXO2-LZEF2MDBkwOQsKtvmSIHbeu8o4Lk2N86pgO8DF7KSAQejGu/exec';
 var RV={list:[],summary:null,sort:'new',shown:6};
 function rvName(f,l){l=String(l||'').trim();return String(f||'').trim()+(l?' '+l.charAt(0).toUpperCase()+'.':'')}
 function rvLocal(){try{return JSON.parse(localStorage.getItem('gwg_feedback')||'[]')}catch(e){return []}}
@@ -1819,6 +1855,29 @@ function rvRender(failed){
   };
   $('fb-again').onclick=function(){var f=$('fb-form');f.reset();rating=0;paint(0);stars.forEach(function(z){z.setAttribute('aria-checked','false')});f.hidden=false;$('fb-ok').hidden=true};
   rvLoad();
+})();
+
+/* ===================== CONTACT FORM ===================== */
+/* Messages go to the Apps Script (REVIEWS_API), which emails them privately. The recipient address is never in this page. */
+(function(){
+  var f=$('ct-form');if(!f)return;var el=function(n){return f.elements.namedItem(n)};
+  f.onsubmit=function(e){e.preventDefault();
+    var v={action:'contact',name:el('name').value.trim(),email:el('email').value.trim(),company:el('company').value.trim(),topic:el('topic').value,message:el('message').value.trim(),website:el('website').value,
+      market:CTX?plain(CTX.city.label):'',role:CTX?plain(CTX.roleLabel):''};
+    var miss=[['name','name'],['email','email'],['message','message']].filter(function(k){return !v[k[0]]}).map(function(k){return k[1]});
+    if(miss.length){$('ct-err').textContent='Please add your '+miss.join(', ')+'.';return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.email)){$('ct-err').textContent='Please enter a valid email address so we can reply.';el('email').focus();return}
+    if(!REVIEWS_API){$('ct-err').textContent='Messaging isn’t available right now. Please try again later.';return}
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;$('ct-err').textContent='';
+    fetch(REVIEWS_API,{method:'POST',body:JSON.stringify(v)}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)throw (j&&j.error)||'server';
+      track('contact_submitted',{topic:v.topic});
+      f.hidden=true;$('ct-ok').hidden=false;$('ct-ok-body').innerHTML='Thanks, '+esc(v.name.split(' ')[0])+'. We&rsquo;ll reply to <b>'+esc(v.email)+'</b>.';
+    }).catch(function(err){
+      $('ct-err').textContent=err==='rate'?'You’ve sent several messages recently. Please try again in about an hour.':err==='invalid'?'Please check your name, email and message, then try again.':'We couldn’t send your message. Please try again in a moment.';
+    }).then(function(){btn.disabled=false});
+  };
+  $('ct-again').onclick=function(){f.reset();f.hidden=false;$('ct-ok').hidden=true};
 })();
 
 /* ===================== SEARCH CONTROLS ===================== */
