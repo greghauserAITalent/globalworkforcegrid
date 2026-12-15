@@ -476,6 +476,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:4px}
 .disc{margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--mute);line-height:1.65;background:rgba(255,255,255,.02)}
 .disc b{color:var(--ink2)}
 
+.row.sel .row-l{color:var(--ink);font-weight:600}.row .you{font:600 9px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(56,214,245,.4);border-radius:4px;padding:1px 4px;margin-left:4px;white-space:nowrap}
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
 .ft{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
@@ -1132,11 +1133,52 @@ var GEO=["san francisco","new york","seattle","london","austin","toronto","benga
 
 function levelRows(label,type,mid,mix){
   var L=type==='x'?[[label+" — large enterprise",1.3,"0.3–1.5%"],[label+" — mid-market",1.0,"0.2–1%"],[label+" — growth / PE-backed",0.82,"0.5–2%"]]
+    :(type==='p'||type==='i')&&/\b(Senior|Lead|Principal|Staff|Head|Chief|VP|Director)\b/.test(label)?[[label+" — top of band",1.22,"0–0.2%"],[label+" — experienced",1.0,"0–0.1%"],[label+" — newly in role",0.84,"—"]]
     :type==='p'||type==='i'?[["Lead "+label,1.3,"0–0.2%"],["Senior "+label,1.0,"0–0.1%"],[label+" (mid-level)",0.78,"—"]]
     :type==='s'?[[label+" — senior / top performer",1.25,"—"],[label+" — experienced",1.0,"—"],[label+" — early career",0.8,"—"]]
     :[[label+" — supervisor / lead",1.22,"—"],[label+" — experienced",1.0,"—"],[label+" — entry level",0.8,"—"]];
   return L.map(function(l){var m=mid*l[1],o={lvl:l[0],entry:Math.round(m*.78),mid:Math.round(m),high:Math.round(m*1.38),eq:l[2]};
     if(type==='s'&&mix){o.ote=Math.round(m/(mix/100));o.mix=mix+'/'+(100-mix)}return o});
+}
+/* Specialist roles that share a demand family get their own pay level: [type, US national base P50 $K].
+   Roles whose title is the head of their family (e.g. CIO / VP of IT) keep the family ladder. */
+var ROLE_PAY={"Staff ML Engineer":['p',230],"Applied AI Scientist":['p',205],"Principal / Staff Engineer":['p',230],"Senior Software Engineer":['p',175],
+  "Platform / Infrastructure Engineer":['p',170],"Security Architect":['p',190],"Red Team / Penetration Tester":['p',145],"Cloud Security Engineer":['p',165],
+  "CISO / Chief Security Officer":['x',290],"VP Security Engineering":['x',250],"IT Director / Head of Infrastructure":['x',170],"DevOps / SRE Lead":['p',175],
+  "Cloud Architect (AWS / Azure / GCP)":['p',185],"VP Silicon / Hardware Engineering":['x',265],"ASIC / VLSI Design Engineer":['p',170],"Firmware Engineer":['p',150],
+  "Physical Design Engineer":['p',170],"VP / Director of Systems Engineering":['x',230],"Satellite Systems Engineer":['p',145],"Avionics / Flight Software Engineer":['p',150],
+  "GNC / Propulsion Engineer":['p',150],"Mission Systems Architect":['p',175],"Reactor / Core Design Engineer":['p',150],"Nuclear / Plasma Physicist":['p',160],
+  "I&C Systems Engineer":['p',130],"Chief Nuclear Officer / VP Reactor Design":['x',300],"Process Integration Engineer":['p',150]};
+/* Industry pay factor for cross-industry roles (executive, sales, professional services) when an industry is selected.
+   Relative to the all-industry baseline; reflects typical sector pay differentials in public salary surveys. */
+var IND_PAY={tech:1.08,fin:1.06,energy:1.02,aero:0.98,cons:1.0,health:0.96,care:0.97,mfg:0.92,constr:0.94,mktg:0.93,logi:0.9,retail:0.88,agri:0.88,edu:0.82,hosp:0.82};
+/* Role groups used for "Job Demand by Role": demand is shown for roles of the same type as the one searched. */
+var TECH_GROUPS=[["AI & Data",["Head of AI / Principal AI Engineer","Staff ML Engineer","Applied AI Scientist","Data Engineer","Data Scientist"]],
+  ["Software Engineering",["Principal / Staff Engineer","Senior Software Engineer","Platform / Infrastructure Engineer","Solutions Architect","DevOps / SRE Lead"]],
+  ["Product, Design & Customer",["Product Manager / Director of Product","UX / Product Designer","Customer Success Manager","Technical Support Engineer"]],
+  ["Cybersecurity",["CISO / Chief Security Officer","VP Security Engineering","Security Architect","Red Team / Penetration Tester","Cloud Security Engineer","SOC Analyst"]],
+  ["IT & Cloud Infrastructure",["CIO / VP of IT","IT Director / Head of Infrastructure","DevOps / SRE Lead","Cloud Architect (AWS / Azure / GCP)","Cloud Security Engineer"]],
+  ["Silicon & Hardware",["VP Silicon / Hardware Engineering","ASIC / VLSI Design Engineer","Firmware Engineer","Physical Design Engineer"]]];
+var EXEC_W={ceo:.15,cto:.3,cfo:.25,cro:.3,chro:.2,legal:.15};
+function roleClass(z){return z[4]?(ROLE_PAY[z[0]]?ROLE_PAY[z[0]][0]:(['swe','ai'].indexOf(z[4])>-1?'p':'x')):(z[1]||'p')}
+function peerRoles(P,t){
+  var r=RDEF[+P.id],ei=P.ind,pool,grp;
+  function sub(list,cls){return list.filter(function(z){return roleClass(z)===cls}).map(function(z){return [z[0],z[3]||.5]})}
+  if(r.all&&r.fn){pool=FUNCS[r.fn].roles.map(function(z){return [z[0],z[3]||.5]});grp=FUNCS[r.fn].s}
+  else if(r.all){return null}
+  else if(r.type==='s'||r.fn==='sales'){pool=sub(FUNCS.sales.roles,'s').concat(ei&&IND_SALES_PS[ei]?sub(IND_SALES_PS[ei],'s').map(function(z){return [z[0],z[1]*1.6]}):[]);grp='Sales'+(ei?' · '+IND[ei].s:'')}
+  else if(r.type==='i'||r.fn==='ps'){pool=sub(FUNCS.ps.roles,'i').concat(ei&&IND_SALES_PS[ei]?sub(IND_SALES_PS[ei],'i').map(function(z){return [z[0],z[1]*1.6]}):[]);grp='Professional Services'+(ei?' · '+IND[ei].s:'')}
+  else if(!r.ind&&r.fam){pool=EXECS.map(function(e){return [e[0],EXEC_W[e[1]]||.15]}).concat(ei?sub(IND[ei].roles,'x').map(function(z){return [z[0],z[1]*4]}):[]);grp='Executive Leadership'+(ei?' · '+IND[ei].s:'')}
+  else if(r.ind==='tech'){var g=TECH_GROUPS.filter(function(G){return G[1].indexOf(r.label)>-1})[0]||TECH_GROUPS[1],W={};
+    IND.tech.roles.forEach(function(z){W[z[0]]=z[3]||.5});pool=g[1].map(function(n){return [n,W[n]||.3]});grp=g[0]}
+  else{var I=IND[r.ind],cls=roleClass([r.label,r.type,r.mid,r.w,r.fam]),base=I.roles.filter(function(z){return roleClass(z)!=='s'&&roleClass(z)!=='i'});
+    pool=sub(base,cls);if(cls==='x'&&!r.fam)pool=pool.concat(base.filter(function(z){return z[4]&&roleClass(z)==='x'}).map(function(z){return [z[0],z[3]||.3]}));
+    grp=I.s+' · '+(cls==='x'?'Leadership':cls==='f'?'Frontline & Operations':'Professional & Technical');
+    if(pool.length<4){grp=I.s+' · Related roles';pool=pool.concat(base.filter(function(z){return !pool.some(function(q){return q[0]===z[0]})}).sort(function(a,b){return (b[3]||.5)-(a[3]||.5)}).slice(0,4-pool.length).map(function(z){return [z[0],(z[3]||.5)]}))}}
+  var seen={};pool=pool.filter(function(q){if(seen[q[0]])return false;seen[q[0]]=1;return true}).sort(function(a,b){return b[1]-a[1]});
+  var top=pool.slice(0,6);
+  if(!r.all&&!top.some(function(q){return q[0]===r.label})){var me=pool.filter(function(q){return q[0]===r.label})[0]||[r.label,r.w||.3];top[top.length>=6?5:top.length]=me;top.sort(function(a,b){return b[1]-a[1]})}
+  return {grp:grp,rows:top,sel:r.all?null:r.label};
 }
 var IND_TOT=[0,1,2].map(function(i){var s=0;for(var k in IND)s+=IND[k].share[i];return s});
 function allIdFor(ind){for(var i=0;i<RDEF.length;i++)if(RDEF[i].all&&RDEF[i].ind===ind)return i;return -1}
@@ -1152,6 +1194,11 @@ function profile(id,io){
     p.salNat=SRC.roles.filter(function(z){return !z[4]}).slice(0,8).map(function(z){var m=z[2],o={lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
       if(z[1]==='s'&&z[5]){o.ote=Math.round(m/(z[5]/100));o.mix=z[5]+'/'+(100-z[5])}return o});
     p.openings=function(t){return D[t].openings.all*SRC.share[t-1]*2.5};p.bonus='Varies by role';p.type=r.fn==='sales'?'s':'p';
+  }else if(r.fam&&ROLE_PAY[r.label]){
+    var rp=ROLE_PAY[r.label];p.type=rp[0];
+    p.salNat=levelRows(r.label,rp[0],rp[1]);
+    p.openings=function(t){return (D[t].openings[r.fam]||D[t].openings.all)*(r.ind&&r.ind!=='tech'?0.12:1)*(r.ind==='tech'?Math.min(1,r.w*1.4):1)};
+    p.bonus=rp[0]==='x'?'30–60%':'10–20%';
   }else if(r.fam){
     p.salNat=MI_DATA.salaries[r.fam];
     p.openings=function(t){return (D[t].openings[r.fam]||D[t].openings.all)*(r.ind&&r.ind!=='tech'?0.12:1)*(r.ind==='tech'?Math.min(1,r.w*1.4):1)};
@@ -1162,6 +1209,8 @@ function profile(id,io){
     p.bonus=rt==='x'?'30–60%':rt==='s'?('Pay mix '+r.mix+'/'+(100-r.mix)):rt==='i'?'10–15%':rt==='p'?'10–20%':'Shift / OT premiums';
   }
   if(ov){var base=p.openings;p.openings=function(t){return base(t)*I.share[t-1]/IND_TOT[t-1]}}
+  p.payF=ov&&IND_PAY[ei]?IND_PAY[ei]:1;
+  if(p.payF!==1)p.salNat=p.salNat.map(function(o){var f=p.payF,n={lvl:o.lvl,entry:Math.round(o.entry*f),mid:Math.round(o.mid*f),high:Math.round(o.high*f),eq:o.eq};if(o.ote){n.ote=Math.round(o.ote*f);n.mix=o.mix}return n});
   p.skills=(r.fam&&(!SRC||r.ind==='tech'||r.ind==='aero'||r.ind==='energy'||r.ind==='mfg')&&MI_DATA.skills[r.fam]&&!SRC)?MI_DATA.skills[r.fam]:(SRC?SRC.skills:MI_DATA.skills[r.fam]||MI_DATA.skills.all);
   if(r.fam&&r.ind==='tech')p.skills=MI_DATA.skills[r.fam];
   var dm=ei&&DOMAIN[ei]?DOMAIN[ei]:null,txn=p.type==='s'&&r.mid&&r.mid<70;
@@ -1212,7 +1261,12 @@ function build(cityQ,roleKey,roleLabel,io){
   else if(I){var W=P.wm||I.wm,tb=t===1?4:t===3?-4:0;wm={remote:clamp(W[0]+tb+Math.round(wj/2),2,75),office:clamp(W[2]-tb-Math.round(wj/3),5,90)};wm.hybrid=100-wm.remote-wm.office;if(wm.hybrid<2){wm.hybrid=2;wm.office=100-wm.remote-2}}
   else{var wmB=MI_DATA.workMode[t];wm={remote:clamp(wmB.remote+wj,5,70),office:clamp(wmB.office-Math.round(wj/2),5,70)};wm.hybrid=100-wm.remote-wm.office}
   var demandTitle,roleOpen,pal=["#2EE6C5","#3B82F6","#8B7CFF","#FF6B6B","#F5B544","#38D6F5","#34D399","#7FB0FF"];
-  if(I){
+  var PR=roleKey!=='all'?peerRoles(P,t):null;
+  if(PR){
+    var pal2=["#3B82F6","#8B7CFF","#2EE6C5","#F5B544","#FF6B6B","#34D399","#7FB0FF"],mxp=PR.rows[0][1],k2=0;
+    demandTitle='Job Demand by Role &mdash; '+esc(PR.grp);
+    roleOpen=PR.rows.map(function(q,i){var s=q[0]===PR.sel;return {n:q[0],p:clamp(Math.round(q[1]/mxp*92*jit(seed,i+40,.06)),8,99),c:s?'#38D6F5':pal2[(k2++)%7],sel:s}}).sort(function(a,b){return b.p-a.p});
+  }else if(I){
     var rs=I.roles.slice().sort(function(a,b){return (b[3]||.5)-(a[3]||.5)}).slice(0,6),mx=rs[0][3]||.5;
     demandTitle='Job Demand by Role &mdash; '+esc(I.s);
     roleOpen=rs.map(function(r,i){return {n:r[0],p:clamp(Math.round((r[3]||.5)/mx*92*jit(seed,i+40,.06)),8,99),c:pal[i%8]}});
@@ -1417,7 +1471,7 @@ function miRun(){
       (hasOte?'<th>Base (entry)</th><th>Base P50</th><th>Base high</th><th>OTE (P50)</th><th>Pay mix</th>':'<th>Entry / Base</th><th>Mid-Range</th><th>Senior / Market High</th><th>Equity (VC/PE)</th>')+'</tr></thead><tbody>';
     x.sal.forEach(function(r,i){var b=i===0?'b-hi':i===1?'b-md':'b-lo';h+='<tr><td><strong>'+esc(r.lvl)+'</strong></td><td>'+money(r.entry)+'</td><td><span class="badge '+b+'">'+money(r.mid)+'</span></td><td><strong>'+money(r.high)+'+</strong></td>'+
       (hasOte?'<td><strong style="color:var(--amber)">'+(r.ote?money(r.ote):'—')+'</strong></td><td style="font-family:var(--mono);font-size:12px">'+(r.mix||'—')+'</td>':'<td style="font-family:var(--mono);font-size:12px">'+r.eq+'</td>')+'</tr>'});
-    h+='</tbody></table></div><div class="foot">Adjusted to '+esc(c.label)+' at '+c.mult.toFixed(2)+'× the US national baseline. '+(hasOte?'<b>OTE</b> = on-target earnings: base plus commission or incentive at 100% of quota. <b>Pay mix</b> = base / variable split at target.':'Total cash = base + target bonus. Equity ranges apply to venture- and PE-backed companies.')+(x.p.type==='f'?' Frontline pay shown as annualized full-time equivalent.':'')+(x.p.all?' Senior-level P50 shown for representative roles in this group.':'')+'</div></div>';
+    h+='</tbody></table></div><div class="foot">Adjusted to '+esc(c.label)+' at '+c.mult.toFixed(2)+'× the US national baseline. '+(hasOte?'<b>OTE</b> = on-target earnings: base plus commission or incentive at 100% of quota. <b>Pay mix</b> = base / variable split at target.':'Total cash = base + target bonus. Equity ranges apply to venture- and PE-backed companies.')+(x.p.payF&&x.p.payF!==1?' Pay reflects '+esc(x.p.I.s)+' sector levels ('+(x.p.payF>1?'+':'')+Math.round((x.p.payF-1)*100)+'% vs. the all-industry baseline).':'')+(x.p.type==='f'?' Frontline pay shown as annualized full-time equivalent.':'')+(x.p.all?' Senior-level P50 shown for representative roles in this group.':'')+'</div></div>';
     h+='<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38D6F5" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>Competitive Landscape &mdash; '+(x.p.I?esc(x.p.I.s)+' &middot; ':'')+esc(c.label)+'<span class="tag">'+(x.companies.some(function(z){return z.b==='hiring'})?'LIVE + VERIFIED':'VERIFIED IN MARKET')+'</span></div>';
     if(x.companies.length){h+='<div class="cos">';x.companies.forEach(function(co){h+='<div class="co"><b>'+esc(co.n)+'</b><small>'+esc(co.s)+'</small><span class="cb '+co.b+'">'+(co.b==='hiring'?'HIRING NOW':co.b==='local'?'LOCAL':'NATIONAL')+'</span></div>'});h+='</div>'}
     else h+='<div class="rv-empty" style="padding:22px">No verified employer list for '+(x.p.I?esc(x.p.I.s)+' in ':'')+esc(c.label)+' yet. We only show companies confirmed to operate in this market.</div>';
@@ -1437,7 +1491,7 @@ function miRun(){
     $('fb-ctx').textContent=c.label+' · '+x.roleLabel;
   },Math.max(0,650-(Date.now()-_t0)))});
 }
-function bars(rows){return rows.map(function(r){return '<div class="row"><div class="row-l">'+esc(r.n)+'</div><div class="row-b"><i style="width:'+r.p+'%;background:'+r.c+'"></i></div><div class="row-v">'+r.p+'%</div></div>'}).join('')}
+function bars(rows){return rows.map(function(r){return '<div class="row'+(r.sel?' sel':'')+'"><div class="row-l">'+esc(r.n)+(r.sel?' <span class="you">your search</span>':'')+'</div><div class="row-b"><i style="width:'+r.p+'%;background:'+r.c+'"></i></div><div class="row-v">'+r.p+'%</div></div>'}).join('')}
 function donut(w){
   var R=48,C=2*Math.PI*R,o=0,s='';
   [[w.remote,'#38D6F5'],[w.hybrid,'#3B82F6'],[w.office,'#3A4670']].forEach(function(p){var L=C*p[0]/100;s+='<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="'+p[1]+'" stroke-width="18" stroke-dasharray="'+L+' '+(C-L)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 65 65)"/>';o+=L});
