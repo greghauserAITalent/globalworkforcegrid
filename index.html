@@ -477,6 +477,29 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:4px}
 .disc b{color:var(--ink2)}
 
 .row.sel .row-l{color:var(--ink);font-weight:600}.row .you{font:600 9px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(56,214,245,.4);border-radius:4px;padding:1px 4px;margin-left:4px;white-space:nowrap}
+/* DATA SOURCES SECTION */
+.ds{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:44px;align-items:start}
+.ds-box{background:linear-gradient(180deg,var(--panel),rgba(17,28,58,.6));border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.ds-box h3{font-size:18px;margin-bottom:4px}.ds-box>p{color:var(--ink2);font-size:14px;margin-bottom:14px}
+.ds-src{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.ds-src .n{font:600 11px var(--mono);color:var(--cyan);background:rgba(56,214,245,.1);border:1px solid rgba(56,214,245,.25);border-radius:6px;height:22px;display:flex;align-items:center;justify-content:center}
+.ds-src b{font-size:14.5px;color:var(--ink)}.ds-src b a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line2)}.ds-src b a:hover{color:var(--cyan)}
+.ds-src span{grid-column:2;color:var(--ink2);font-size:13.5px;line-height:1.5}
+.ds-steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.ds-steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;color:var(--ink2);font-size:14px;line-height:1.5}
+.ds-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid rgba(46,230,197,.45);color:var(--teal);font:600 12px var(--mono);display:flex;align-items:center;justify-content:center}
+.ds-steps b{color:var(--ink);display:block;font-size:14.5px}
+.ds-no{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ds-no li{color:var(--ink2);font-size:14px;padding-left:24px;position:relative}
+.ds-no li::before{content:"";position:absolute;left:2px;top:7px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--amber)}
+.ds-no li::after{content:"";position:absolute;left:3px;top:12px;width:9px;height:1.5px;background:var(--amber);transform:rotate(-45deg)}
+.ds-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ds-tags span{font:600 10.5px var(--mono);letter-spacing:.06em;padding:4px 8px;border-radius:5px;border:1px solid var(--line2);color:var(--ink2)}
+.ds-tags span b{color:var(--cyan);font-weight:600}
+.ds-side{display:grid;gap:20px}
+.ds-asof{margin-top:16px;font:12px var(--mono);color:var(--mute);letter-spacing:.04em}
+@media(max-width:960px){.ds{grid-template-columns:1fr}}
+@media(max-width:560px){.ds-box{padding:20px}}
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
 .ft{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
@@ -542,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
       <li><a href="#solutions">Solutions</a></li>
       <li><a href="#platform">Platform</a></li>
       <li><a href="#enterprise">Enterprise</a></li>
-      <li><a href="#industries">Global Talent</a></li>
+      <li><a href="#data">Data Sources</a></li>
       <li><a href="#resources">Resources</a></li>
     </ul>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('open')">
@@ -551,7 +574,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
   </div>
   <nav class="mnav" id="mnav">
     <a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#platform">Platform</a><a href="#enterprise">Enterprise</a>
-    <a href="#industries">Global Talent</a><a href="#resources">Resources</a>
+    <a href="#data">Data Sources</a><a href="#resources">Resources</a>
   </nav>
 </header>
 
@@ -697,6 +720,45 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     </div>
   </div>
 </section>
+<!-- DATA SOURCES -->
+<section class="sec" id="data" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Data &amp; Methodology</div>
+    <h2 class="sh">Where the data <em>comes from.</em></h2>
+    <p class="lead">Every figure on the Global Workforce Grid traces back to public information that anyone can look up and check. We don&rsquo;t use proprietary, licensed-survey or confidential data, and we hold no personal data about candidates or employees.</p>
+    <div class="ds">
+      <div class="ds-box">
+        <h3>Our public sources</h3>
+        <p>These are the sources behind the benchmarks. Each exported report lists the ones used for that search.</p>
+        <div id="ds-list"></div>
+      </div>
+      <div class="ds-side">
+        <div class="ds-box">
+          <h3>How a market view is built</h3>
+          <p>From public baselines to the answer for your city, role and industry.</p>
+          <ol class="ds-steps">
+            <li><b>Public baselines</b>Government wage statistics and published salary data set national pay levels for each role.</li>
+            <li><b>Calibrated model</b>City pay differences, demand by market tier, work-mode patterns and skills demand are modeled from those public sources.</li>
+            <li><b>Live market signals</b>Open-position counts and companies hiring now come from public job-board listings, refreshed every few hours when available.</li>
+            <li><b>Employer map</b>Competitors come from public company information: headquarters and major operating locations, tagged by industry.</li>
+          </ol>
+        </div>
+        <div class="ds-box">
+          <h3>What we never use</h3>
+          <ul class="ds-no">
+            <li>Proprietary or licensed salary surveys</li>
+            <li>Confidential employer or client data</li>
+            <li>Personal data about individual candidates or employees</li>
+            <li>Information behind logins or paywalls</li>
+          </ul>
+          <h3 style="margin-top:18px">How to read the labels</h3>
+          <div class="ds-tags"><span><b>LIVE</b> from job boards</span><span><b>MODELED</b> estimate</span><span><b>LOCAL</b> employer in the city</span><span><b>NATIONAL</b> employer nationwide</span><span><b>HIRING NOW</b> live postings</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="ds-asof">Reference data as of Q4 2026 &middot; Live postings refreshed every 6 hours when connected &middot; Where public data is limited, figures are estimated. For informational use only. <a href="#" onclick="openModal('m-disclaimer');return false" style="color:var(--cyan)">Read the disclaimer</a></p>
+  </div>
+</section>
 <!-- CONTACT -->
 <section class="sec" id="contact" style="padding-top:0">
   <div class="wrap">
@@ -789,7 +851,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
       </div>
       <div><h5>Solutions</h5><a href="#industries">Industries</a><a href="#solutions">Workforce Strategy</a><a href="#solutions">Competitor Analysis</a><a href="#solutions">Location Strategy</a></div>
       <div><h5>Platform</h5><a href="#platform">Market Intelligence</a><a href="#platform">Command Center</a><a href="#platform">Strategy Simulator</a></div>
-      <div><h5>Resources</h5><a href="#platform">Salary Benchmarks</a><a href="#platform">Hiring Trends</a><a href="#industries">Industry Profiles</a></div>
+      <div><h5>Resources</h5><a href="#data">Data Sources &amp; Methodology</a><a href="#platform">Salary Benchmarks</a><a href="#platform">Hiring Trends</a><a href="#industries">Industry Profiles</a></div>
       <div><h5>Company</h5><a href="#company">About</a><a href="#contact">Contact us</a><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a><a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a><a href="#" onclick="openModal('m-disclaimer');return false">Disclaimer</a></div>
     </div>
     <div class="disc"><b>Informational use only.</b> The Global Workforce Grid compiles open-source, publicly available labor-market and compensation data and does not use proprietary or confidential information. Where public data is incomplete, figures are estimated or modeled and may differ from actual market conditions. All content is provided &ldquo;as is&rdquo; for general informational purposes, without warranties of any kind, and does not constitute legal, financial, tax, compensation or employment advice. Do not rely on it as the sole basis for hiring, pay or business decisions; validate against your own sources and qualified advisors. Global Workforce Grid is not liable for any loss arising from use of this information. Company names are shown for illustration and do not imply endorsement or affiliation. <a href="#" onclick="openModal('m-disclaimer');return false">Full disclaimer</a></div>
@@ -1082,6 +1144,31 @@ var DOMAIN={tech:[["Domain: cloud, security & SaaS solutions",80,"h"],["Domain: 
   agri:[["Domain: agronomy & food-industry buyers",72,"m"],["Domain: precision-ag & farm-management platforms",76,"h"]],
   constr:[["Domain: construction bidding & specification",74,"m"],["Domain: BIM & building-systems integration",78,"h"]],
   care:[["Domain: telecom & connectivity solutions",76,"m"],["Domain: network deployment (fiber, 5G, UC)",82,"h"]]};
+/* ===================== HUMAN RESOURCES ROLES =====================
+   Cross-industry HR roles, grouped by HR discipline. [title,type,US national base P50 $K,demand weight]; type 'x' = leadership.
+   Calibrated to public 2025-26 sources (BLS OEWS 13-1071, 13-1141, 13-1151, 11-3121, 11-3111, 43-3051; SHRM and WorldatWork published salary data; LinkedIn and Glassdoor ranges). */
+var HR_GROUPS=[
+  ["Talent Acquisition",[["Recruiting Coordinator","p",55,.6],["Talent Sourcer","p",80,.5],["Recruiter","p",85,1],["Senior Recruiter","p",105,.7],["Technical Recruiter","p",105,.6],
+    ["High-Volume / Hourly Recruiter","p",62,.5],["Healthcare Recruiter","p",78,.45],["Campus / University Recruiter","p",72,.25],["Executive Recruiter","p",140,.2],["Talent Acquisition Partner","p",110,.55],
+    ["Recruitment Marketing / Employer Brand Manager","p",115,.15],["Recruiting Operations Manager","p",120,.15],["Talent Acquisition Manager","p",135,.3],["Director of Talent Acquisition","x",180,.1],["VP Talent Acquisition","x",235,.03]],
+    [["Full-cycle recruiting & candidate assessment",88,"m"],["Sourcing & Boolean / AI search (LinkedIn Recruiter)",84,"m"],["ATS platforms (Workday, Greenhouse, iCIMS)",80,"l"],["Hiring-manager partnership & intake",78,"m"],["Offer negotiation & closing",74,"m"],["Recruiting analytics & AI screening tools",72,"h"]]],
+  ["HR Business Partners & Generalists",[["HR Coordinator","p",55,.7],["HR Generalist","p",75,.9],["HR Manager","p",110,.6],["HR Business Partner (HRBP)","p",120,.7],["Senior HR Business Partner","p",145,.45],
+    ["Employee Relations Specialist","p",95,.35],["Employee Relations Manager","p",130,.2],["HR Operations / Shared Services Manager","p",115,.2],["HRIS Analyst (Workday / SAP SuccessFactors)","p",95,.35],
+    ["People Analytics Manager","p",150,.15],["Director of HR / HR Business Partner Lead","x",180,.15],["VP Human Resources","x",240,.05]],
+    [["Business partnering & org consulting",88,"m"],["Employee relations & investigations",84,"m"],["Employment law & compliance",82,"m"],["HRIS platforms (Workday, SuccessFactors)",78,"h"],["People analytics & workforce planning",76,"h"],["Change management",72,"m"]]],
+  ["Compensation & Total Rewards",[["Compensation Analyst","p",90,.4],["Senior Compensation Analyst","p",115,.3],["Compensation Manager","p",145,.25],["Benefits Specialist","p",72,.35],["Benefits Manager","p",120,.2],
+    ["Total Rewards Manager","p",150,.15],["Executive / Equity Compensation Manager","p",170,.08],["Director of Total Rewards","x",205,.06],["VP Total Rewards","x",265,.02]],
+    [["Market pricing & salary benchmarking",88,"m"],["Job architecture & pay-band design",84,"h"],["Pay transparency & pay-equity analysis",82,"h"],["Benefits design & vendor management",76,"m"],["Incentive & equity plan design",74,"h"],["Advanced Excel / comp modeling",72,"m"]]],
+  ["Payroll",[["Payroll Specialist / Administrator","p",62,.8],["Senior Payroll Specialist","p",75,.4],["Global Payroll Specialist","p",85,.25],["Payroll Systems Analyst","p",95,.15],["Payroll Manager","p",110,.3],
+    ["Global Payroll Manager","p",145,.1],["Director of Payroll","x",165,.04]],
+    [["Payroll processing & reconciliation",90,"m"],["Payroll tax & statutory compliance",86,"m"],["Payroll platforms (ADP, Workday, UKG)",80,"l"],["Multi-country / global payroll",76,"h"],["Year-end & audit controls",72,"m"],["Benefits & deductions administration",68,"l"]]],
+  ["Leadership & Talent Development",[["Learning & Development Specialist","p",78,.5],["Instructional Designer","p",85,.45],["Learning & Development Manager","p",120,.35],["Leadership Development Manager","p",140,.2],
+    ["Talent Development / Talent Management Manager","p",140,.2],["Organizational Development Consultant","p",125,.2],["Succession Planning & Talent Review Lead","p",145,.08],["Performance Management Program Manager","p",125,.1],
+    ["Executive Coach (Internal)","p",160,.06],["Director of Leadership Development","x",195,.05],["Head of Learning / Chief Learning Officer","x",235,.03]],
+    [["Leadership program design & facilitation",86,"m"],["Competency frameworks & capability models",84,"m"],["Succession planning & talent reviews",80,"h"],["Learning platforms (LXP / LMS)",76,"l"],["Coaching & assessments (360, psychometrics)",74,"m"],["Measuring learning impact & ROI",72,"h"]]]
+];
+var HR_PERKS=[["🏠","Hybrid or remote flexibility",86],["🧭","Seat at the table with leadership",80],["🎓","Certification support (SHRM, CIPD, WorldatWork)",74],["⚖️","Sustainable workload",72],["📈","Career path to HR leadership",66],["💼","Strong benefits package",62]];
+var HR_GROUP_OF={};HR_GROUPS.forEach(function(G){G[1].forEach(function(r){HR_GROUP_OF[r[0]]=G})});
 var FUNCS={
   sales:{n:"Sales · All Industries",s:"Sales",d:"Quota-carrying and pre-sales roles, from inside sales and SDR teams to enterprise, strategic and client executives.",share:[.16,.15,.14],wm:[28,47,25],skills:SALES_SKILLS,cos:null,
     roles:[["Sales Development Representative (SDR)","s",58,.9,null,65],["Business Development Representative (BDR)","s",60,.6,null,65],["Inside Sales Representative","s",55,1,null,70],["Inside Sales Manager","s",105,.2,null,70],
@@ -1089,6 +1176,10 @@ var FUNCS={
       ["Client Executive / Client Partner","s",150,.25,null,60],["Account Manager (Expansion & Renewals)","s",95,.6,null,60],["Key Account Manager","s",110,.4,null,70],["Field / Outside Sales Representative","s",68,.9,null,60],
       ["Channel / Partner Sales Manager","s",135,.3,null,60],["Sales Engineer / Solutions Consultant","s",142,.5,null,72],["Solutions Consulting Engineer / Pre-Sales Architect","s",175,.25,null,75],
       ["Sales Manager / Regional Sales Director","s",140,.35,null,55],["Area Vice President (AVP) of Sales","s",210,.08,null,50],["Sales Operations / RevOps Manager","s",125,.25,null,85],["Sales Enablement Manager","s",128,.15,null,85],["Renewals Manager","s",80,.3,null,70]]},
+  hr:{n:"Human Resources · All Industries",s:"Human Resources",d:"People teams in every industry: talent acquisition, HR business partners, compensation and total rewards, payroll, and leadership and talent development.",share:[.06,.06,.06],wm:[18,58,24],
+    skills:[["Business partnering & org consulting",86,"m"],["Full-cycle recruiting & sourcing",84,"m"],["Compensation & pay-equity analysis",80,"h"],["HRIS & people analytics",78,"h"],["Employment law & compliance",76,"m"],["Leadership & talent development",72,"m"]],cos:null,
+    roles:HR_GROUPS.reduce(function(a,G){return a.concat(G[1])},[]),
+    rep:["Recruiter","Talent Acquisition Manager","HR Business Partner (HRBP)","HR Manager","Compensation Manager","Benefits Manager","Payroll Manager","Leadership Development Manager"]},
   ps:{n:"Professional Services & Implementation · All Industries",s:"Professional Services & Implementation",d:"Post-sale delivery teams that implement software, hardware, services and projects, from onboarding and integration to go-live.",share:[.07,.06,.05],wm:[34,46,20],skills:PS_SKILLS,cos:null,
     roles:[["Implementation Consultant (Software / SaaS)","i",95,.8],["Implementation Project Manager","i",115,.6],["Technical Implementation / Onboarding Engineer","i",118,.5],["Engagement Manager (Professional Services)","i",145,.3],
       ["Post-Sales Solutions Architect","i",160,.3],["Integration Engineer (APIs / Middleware)","i",135,.4],["Data Migration Specialist","i",100,.3],["ERP Implementation Consultant (SAP / Oracle / Workday)","i",130,.5],
@@ -1149,7 +1240,7 @@ var ROLE_PAY={"Staff ML Engineer":['p',230],"Applied AI Scientist":['p',205],"Pr
   "Physical Design Engineer":['p',170],"VP / Director of Systems Engineering":['x',230],"Satellite Systems Engineer":['p',145],"Avionics / Flight Software Engineer":['p',150],
   "GNC / Propulsion Engineer":['p',150],"Mission Systems Architect":['p',175],"Reactor / Core Design Engineer":['p',150],"Nuclear / Plasma Physicist":['p',160],
   "I&C Systems Engineer":['p',130],"Chief Nuclear Officer / VP Reactor Design":['x',300],"Process Integration Engineer":['p',150]};
-/* Industry pay factor for cross-industry roles (executive, sales, professional services) when an industry is selected.
+/* Industry pay factor for cross-industry roles (executive, sales, HR, professional services) when an industry is selected.
    Relative to the all-industry baseline; reflects typical sector pay differentials in public salary surveys. */
 var IND_PAY={tech:1.08,fin:1.06,energy:1.02,aero:0.98,cons:1.0,health:0.96,care:0.97,mfg:0.92,constr:0.94,mktg:0.93,logi:0.9,retail:0.88,agri:0.88,edu:0.82,hosp:0.82};
 /* Role groups used for "Job Demand by Role": demand is shown for roles of the same type as the one searched. */
@@ -1166,6 +1257,7 @@ function peerRoles(P,t){
   function sub(list,cls){return list.filter(function(z){return roleClass(z)===cls}).map(function(z){return [z[0],z[3]||.5]})}
   if(r.all&&r.fn){pool=FUNCS[r.fn].roles.map(function(z){return [z[0],z[3]||.5]});grp=FUNCS[r.fn].s}
   else if(r.all){return null}
+  else if(r.fn==='hr'){var G=HR_GROUP_OF[r.label];pool=G[1].map(function(z){return [z[0],z[3]||.3]});grp='Human Resources · '+G[0]+(ei?' · '+IND[ei].s:'')}
   else if(r.type==='s'||r.fn==='sales'){pool=sub(FUNCS.sales.roles,'s').concat(ei&&IND_SALES_PS[ei]?sub(IND_SALES_PS[ei],'s').map(function(z){return [z[0],z[1]*1.6]}):[]);grp='Sales'+(ei?' · '+IND[ei].s:'')}
   else if(r.type==='i'||r.fn==='ps'){pool=sub(FUNCS.ps.roles,'i').concat(ei&&IND_SALES_PS[ei]?sub(IND_SALES_PS[ei],'i').map(function(z){return [z[0],z[1]*1.6]}):[]);grp='Professional Services'+(ei?' · '+IND[ei].s:'')}
   else if(!r.ind&&r.fam){pool=EXECS.map(function(e){return [e[0],EXEC_W[e[1]]||.15]}).concat(ei?sub(IND[ei].roles,'x').map(function(z){return [z[0],z[1]*4]}):[]);grp='Executive Leadership'+(ei?' · '+IND[ei].s:'')}
@@ -1191,7 +1283,7 @@ function profile(id,io){
   var r=RDEF[+id],ov=!!(io&&IND[io]&&!r.ind),ei=r.ind||(ov?io:null),SRC=r.ind?IND[r.ind]:r.fn?FUNCS[r.fn]:null,I=ei?IND[ei]:SRC,rt=r.type||'p';
   var p={id:String(id),label:r.label,ind:ei,fn:r.fn||null,ov:ov,I:I,type:r.fam?(['swe','ai'].indexOf(r.fam)>-1?'p':'x'):(rt==='i'?'p':rt),ps:rt==='i'||(!!r.all&&r.fn==='ps'),fam:r.fam,all:!!r.all,mix:r.mix||null};
   if(r.all){
-    p.salNat=SRC.roles.filter(function(z){return !z[4]}).slice(0,8).map(function(z){var m=z[2],o={lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
+    p.salNat=(SRC.rep?SRC.rep.map(function(n){return SRC.roles.filter(function(z){return z[0]===n})[0]}):SRC.roles.filter(function(z){return !z[4]}).slice(0,8)).map(function(z){var m=z[2],o={lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
       if(z[1]==='s'&&z[5]){o.ote=Math.round(m/(z[5]/100));o.mix=z[5]+'/'+(100-z[5])}return o});
     p.openings=function(t){return D[t].openings.all*SRC.share[t-1]*2.5};p.bonus='Varies by role';p.type=r.fn==='sales'?'s':'p';
   }else if(r.fam&&ROLE_PAY[r.label]){
@@ -1217,11 +1309,12 @@ function profile(id,io){
   var ss=SALES_SKILLS.map(function(s){return txn&&s[0].indexOf('MEDDICC')>-1?["Product demos & objection handling",80,"m"]:s});
   if(p.type==='s')p.skills=dm?ss.slice(0,5).concat([dm[0]]):ss;
   else if(p.ps)p.skills=dm?PS_SKILLS.slice(0,5).concat([dm[1]]):PS_SKILLS;
+  if(r.fn==='hr'){p.skills=r.all?FUNCS.hr.skills:HR_GROUP_OF[r.label][2];if(r.type==='x')p.bonus='20–40%'}
   p.cos=I&&I.cos?I.cos:null;
-  var fw=p.type==='s'?FUNCS.sales.wm:p.ps?FUNCS.ps.wm:null;
+  var fw=p.type==='s'?FUNCS.sales.wm:p.ps?FUNCS.ps.wm:r.fn==='hr'?FUNCS.hr.wm:null;
   p.wm=I?((fw&&ei&&!(p.type==='s'&&r.mid<60))?[Math.round((I.wm[0]+fw[0])/2),Math.round((I.wm[1]+fw[1])/2),0]:I.wm.slice()):null;
   if(p.wm)p.wm[2]=100-p.wm[0]-p.wm[1];
-  p.perks=p.type==='s'?SALES_PERKS:p.ps?PS_PERKS:null;
+  p.perks=p.type==='s'?SALES_PERKS:p.ps?PS_PERKS:r.fn==='hr'?HR_PERKS:null;
   p.remote=p.type==='f'?10:p.wm?(p.wm[0]+p.wm[1]):88;
   return p;
 }
@@ -1546,11 +1639,12 @@ var ADZ_CC={"Toronto":"ca","Vancouver":"ca","Montreal":"ca","Ottawa":"ca","Water
   "London":"gb","Reading":"gb","Manchester":"gb","Edinburgh":"gb","Amsterdam":"nl","Berlin":"de","Munich":"de","Paris":"fr","Zurich":"ch","Madrid":"es","Barcelona":"es","Warsaw":"pl",
   "Johannesburg":"za","Bengaluru":"in","Hyderabad":"in","Pune":"in","Chennai":"in","Gurugram":"in","Mumbai":"in","Singapore":"sg","Sydney":"au","Melbourne":"au"};
 var ADZ_WHERE={"San Francisco Bay Area":"San Francisco","Silicon Valley":"San Jose","Washington, DC":"Washington, DC","Gurugram":"Gurgaon","Bengaluru":"Bangalore","Orange County":"Irvine"};
-var ADZ_CAT={sales:'sales-jobs',ps:'consultancy-jobs',tech:'it-jobs',fin:'accounting-finance-jobs',health:'healthcare-nursing-jobs',mfg:'manufacturing-jobs',aero:'engineering-jobs',retail:'retail-jobs',logi:'logistics-warehouse-jobs',
+var ADZ_CAT={sales:'sales-jobs',hr:'hr-jobs',ps:'consultancy-jobs',tech:'it-jobs',fin:'accounting-finance-jobs',health:'healthcare-nursing-jobs',mfg:'manufacturing-jobs',aero:'engineering-jobs',retail:'retail-jobs',logi:'logistics-warehouse-jobs',
   hosp:'hospitality-catering-jobs',mktg:'pr-advertising-marketing-jobs',cons:'consultancy-jobs',edu:'teaching-jobs',energy:'energy-oil-gas-jobs',constr:'trade-construction-jobs',care:'social-work-jobs'};
 var ADZ_TITLE={"Head of AI / Principal AI Engineer":"AI Engineer","Staff ML Engineer":"Machine Learning Engineer","Applied AI Scientist":"AI Scientist","Principal / Staff Engineer":"Staff Engineer",
   "Platform / Infrastructure Engineer":"Platform Engineer","CEO / President":"Chief Executive Officer","CTO / VP Engineering":"VP Engineering","CFO / VP Finance":"VP Finance","CRO / VP Sales":"VP Sales",
-  "CHRO / Chief People Officer":"HR Director","General Counsel / CLO":"General Counsel","Product Manager / Director of Product":"Product Manager","Physician (Internal Medicine)":"Physician",
+  "CHRO / Chief People Officer":"Chief People Officer","HR Business Partner (HRBP)":"HR Business Partner","HRIS Analyst (Workday / SAP SuccessFactors)":"HRIS Analyst","Payroll Specialist / Administrator":"Payroll Specialist",
+  "High-Volume / Hourly Recruiter":"High Volume Recruiter","Campus / University Recruiter":"Campus Recruiter","Executive / Equity Compensation Manager":"Executive Compensation Manager","Head of Learning / Chief Learning Officer":"Head of Learning","General Counsel / CLO":"General Counsel","Product Manager / Director of Product":"Product Manager","Physician (Internal Medicine)":"Physician",
   "Financial Analyst (FP&A)":"Financial Analyst","Accountant / CPA":"Accountant","Aircraft Maintenance Technician (A&P)":"Aircraft Maintenance Technician","Cleared Systems Engineer (TS/SCI)":"Systems Engineer",
   "Cloud Architect (AWS / Azure / GCP)":"Cloud Architect","Project Manager (PMP)":"Project Manager","Network Engineer (Telecom)":"Network Engineer","Technology Implementation Consultant (SAP / Salesforce)":"Implementation Consultant"};
 var NOT_EMPLOYER=/^(jobot|robert half|cybercoders|insight global|teksystems|randstad|adecco|kforce|aya healthcare|amn healthcare|cross country|vivian|trusted health|medical solutions|kelly|manpower|hays|michael page|apex systems|motion recruitment|dice|confidential|unknown|private|staffing|recruit|talent|hireright|clearancejobs|lensa|jobs via|nurse first|ingenovis|fusion medical|host healthcare)/i;
@@ -1638,7 +1732,7 @@ function miRun(){
     x.perks.forEach(function(p){h+='<div class="perk"><span>'+p[0]+'</span><span>'+esc(p[1])+'</span><b>'+p[2]+'%</b></div>'});
     h+='</div><div class="foot">% of candidates rating the benefit &ldquo;very important&rdquo; in offer decisions.</div></div></div>';
     h+=tmcShell();
-    h+='<div class="src">Modeled from public labor-market and compensation sources (BLS, Levels.fyi, Glassdoor, LinkedIn Salary Insights, Radford/Aon public releases) &middot; Global Workforce Grid Market Intelligence Engine &middot; Updated Q4 2026<br>Built from open-source public data; some figures are estimated where public data is limited. For informational use only &mdash; not compensation, legal or employment advice. <a href="#" onclick="openModal(\'m-disclaimer\');return false" style="color:var(--cyan)">Disclaimer</a></div>';
+    h+='<div class="src">Built from public sources: '+curSources().filter(function(s){return s[2]}).map(function(s){return esc(s[0].replace(/\s*\(.*?\)/g,''))}).join(', ')+' &middot; Updated Q4 2026 &middot; <a href="#data" style="color:var(--cyan)">How the data is built</a><br>Built from open-source public data; some figures are estimated where public data is limited. For informational use only &mdash; not compensation, legal or employment advice. <a href="#" onclick="openModal(\'m-disclaimer\');return false" style="color:var(--cyan)">Disclaimer</a></div>';
     el.innerHTML=h;
     tmcRender();
     $('fb-ctx').textContent=c.label+' · '+x.roleLabel;
@@ -1832,11 +1926,20 @@ var SOURCES=[
   ['Glassdoor','Salary ranges by role and location; benefits and perks candidates value','https://www.glassdoor.com'],
   ['LinkedIn Salary Insights','Pay ranges by title and location; talent mobility and relocation signals','https://www.linkedin.com/salary/'],
   ['Radford / Aon (public releases only)','Executive pay and salary-increase trends from published press releases; no licensed survey data','https://www.aon.com'],
+  ['HR pay benchmarks','Human resources pay: BLS occupational wages for HR, compensation, training and payroll roles; SHRM and WorldatWork published salary data','https://www.shrm.org'],
   ['Sales & services pay benchmarks','Sales base pay, OTE and pay mix (RepVue, Kore1); implementation and professional services pay (Payscale)','https://repvue.com/blog/sales-salary-guide'],
   ['Adzuna job-board API','Live open-position counts and companies hiring now, aggregated from job boards (used when connected; otherwise modeled)','https://developer.adzuna.com'],
   ['Public company information','Competitive landscape: headquarters and major operating locations from company websites, annual reports and public filings','https://www.sec.gov/edgar'],
   ['Global Workforce Grid model (estimates)','Open roles, talent pool, work mode, skills demand, competitor and opportunity scores, and non-US pay where public data is limited','']
 ];
+/* Only the sources that apply to the current search are listed in exports. */
+function curSources(){var P=CTX&&CTX.p;if(!P)return SOURCES;
+  var tech=P.id==='all'||P.ind==='tech'||['swe','ai','cto','it'].indexOf(P.fam)>-1;
+  return SOURCES.filter(function(s){
+    if(s[0]==='Levels.fyi')return tech;
+    if(s[0]==='HR pay benchmarks')return P.fn==='hr'||P.fam==='chro';
+    if(s[0]==='Sales & services pay benchmarks')return P.type==='s'||P.ps;
+    return true})}
 var LEGAL=['This report was generated by the Global Workforce Grid for general informational purposes only.',
   'The Global Workforce Grid does not use proprietary, licensed-survey or confidential information. Insights are compiled from open-source, publicly available data that anyone can review. Where public data is limited or unavailable, figures are estimated or modeled from comparable market data and may differ from actual market conditions, specific employers or individual circumstances.',
   'All content is provided "as is" without warranties of any kind, express or implied, including accuracy, completeness, timeliness or fitness for a particular purpose. Nothing in this report constitutes legal, financial, tax, compensation, investment or employment advice, and no advisory relationship is created by its use.',
@@ -1942,7 +2045,7 @@ function exportPDF(){
     panel(40,150,880,348);
     var sx=[58,96,330,700];['#','SOURCE','USED IN THIS REPORT FOR','LINK'].forEach(function(h,i){txt(h,sx[i],176,7,C.mu,'normal',{charSpace:.8})});
     dc(C.ln);doc.line(58,186,902,186);
-    var sy=204;SOURCES.forEach(function(s,i){var ls=wrap(s[1],352,8).slice(0,2),rh2=Math.max(22,10+ls.length*10);
+    var sy=204;curSources().forEach(function(s,i){var ls=wrap(s[1],352,8).slice(0,2),rh2=Math.max(22,10+ls.length*10);
       if(i%2===0){fc([23,37,74]);doc.rect(50,sy-14,860,rh2,'F')}
       fc([24,44,80]);doc.roundedRect(58,sy-10,24,16,4,4,'F');txt(String(i+1),70,sy+1,8.5,C.cy,'bold',{align:'center'});
       txt(wrap(s[0],222,9.5)[0],96,sy,9.5,C.ink,'bold');ls.forEach(function(l,j){txt(l,330,sy+j*10,8,C.ink2)});
@@ -1984,8 +2087,8 @@ function exportXLSX(){
     add('Candidate Priorities',[['Benefit','% rating very important']].concat(R.perks),[34,22]);
     add('Locations',[['City','Tier','Region','Talent pool','Open roles','P50 (USD)','Opportunity score']].concat(R.geo.map(function(g){return [g.city,g.tier,g.region,g.pool,g.op,g.comp*1000,g.opp]})),[22,6,10,12,11,12,17],[5]);
     add('Recommendations',[['#','Recommendation','Detail','Priority']].concat(R.recs.map(function(r,i){return [i+1,r[0],r[1],r[2]]})),[4,40,90,10]);
-    add('Data Sources',[['#','Source','Used in this report for','Link']].concat(SOURCES.map(function(s,i){return [i+1,s[0],s[1],s[2]||'Internal model']})).concat([[],['','Data as of Q4 2026. Figures are modeled estimates calibrated to these public sources.'],['','Generated '+R.date+' for '+R.city+' | '+R.role]]),[4,38,90,32]);
-    var wsS=wb.Sheets['Data Sources'];SOURCES.forEach(function(s,i){var c=wsS[X.utils.encode_cell({r:i+1,c:3})];if(c&&s[2])c.l={Target:s[2]}});
+    add('Data Sources',[['#','Source','Used in this report for','Link']].concat(curSources().map(function(s,i){return [i+1,s[0],s[1],s[2]||'Internal model']})).concat([[],['','Data as of Q4 2026. Figures are modeled estimates calibrated to these public sources.'],['','Generated '+R.date+' for '+R.city+' | '+R.role]]),[4,38,90,32]);
+    var wsS=wb.Sheets['Data Sources'];curSources().forEach(function(s,i){var c=wsS[X.utils.encode_cell({r:i+1,c:3})];if(c&&s[2])c.l={Target:s[2]}});
     add('Legal',[['Global Workforce Grid - Legal Statement'],[]].concat(LEGAL.map(function(p){return [p]})).concat([[],['(c) '+new Date().getFullYear()+' Global Workforce Grid. All rights reserved.'],['Prepared '+R.date+' | '+R.city+' | '+R.role]]),[140]);
     X.writeFile(wb,'Global Workforce Grid - '+fileSafe(R.city)+' - '+fileSafe(R.role)+'.xlsx');
     toast('Excel workbook downloaded.');
@@ -2128,6 +2231,7 @@ function rvRender(failed){
 })();
 (function(){
   var rc=Math.floor(ROLE_COUNT/10)*10+'+';document.querySelectorAll('.rc').forEach(function(s){s.textContent=rc});
+  try{$('ds-list').innerHTML=SOURCES.map(function(s,i){return '<div class="ds-src"><div class="n">'+(i+1)+'</div><b>'+(s[2]?'<a href="'+esc(s[2])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>':esc(s[0]))+'</b><span>'+esc(s[1])+'</span></div>'}).join('')}catch(e){}
   /* Platform stats, counted from the data on this page. Alias spellings of a metro (e.g. Brooklyn -> New York) count once. */
   function setAll(sel,v){document.querySelectorAll(sel).forEach(function(s){s.textContent=v})}
   var cu={},ctry={};Object.keys(MI_DATA.cities).forEach(function(k){if(k==='remote'||k==='national')return;var l=MI_DATA.cities[k][2];if(CITY_ALIAS[l])return;cu[l]=1;ctry[CITY_COUNTRY[l]||'US']=1});
