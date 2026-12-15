@@ -162,7 +162,13 @@ section{position:relative}
 
 /* MARKET INTELLIGENCE */
 .mi-sec{background:var(--bg2);border-top:1px solid var(--line)}
-.mi-search{display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:10px;margin:36px 0 14px;max-width:980px}
+.mi-search{display:grid;grid-template-columns:1.1fr 1fr 1.25fr auto;gap:10px;margin:36px 0 14px;max-width:1180px}
+.field select{width:100%;padding:15px 38px 15px 42px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C8BB0' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1.5px solid var(--line2);border-radius:10px;outline:none;font-size:15px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .2s,box-shadow .2s;text-overflow:ellipsis}
+.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,214,245,.14)}
+.field select.on{border-color:rgba(56,214,245,.55);color:var(--cyan)}
+.field select option{background:#0F1A38;color:#EEF4FF}
+.ind-ctx .flt{margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.ind-ctx .flt b{color:var(--cyan);font-weight:600}
 .field{position:relative}
 .field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
 .field input{width:100%;padding:15px 14px 15px 42px;background:var(--panel);border:1.5px solid var(--line2);border-radius:10px;outline:none;font-size:15px;transition:border-color .2s,box-shadow .2s}
@@ -641,6 +647,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
         <div class="dd" id="city-dd"></div>
       </div>
       <div class="field">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C8BB0" stroke-width="1.8"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg>
+        <select id="mi-ind" aria-label="Industry"><option value="">All industries</option></select>
+      </div>
+      <div class="field">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C8BB0" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="mi-role-input" placeholder="Search or select a role…" value="All Roles" autocomplete="off">
         <input type="hidden" id="mi-role" value="all">
@@ -1092,34 +1102,39 @@ function levelRows(label,type,mid,mix){
   return L.map(function(l){var m=mid*l[1],o={lvl:l[0],entry:Math.round(m*.78),mid:Math.round(m),high:Math.round(m*1.38),eq:l[2]};
     if(type==='s'&&mix){o.ote=Math.round(m/(mix/100));o.mix=mix+'/'+(100-mix)}return o});
 }
-function profile(id){
+var IND_TOT=[0,1,2].map(function(i){var s=0;for(var k in IND)s+=IND[k].share[i];return s});
+function allIdFor(ind){for(var i=0;i<RDEF.length;i++)if(RDEF[i].all&&RDEF[i].ind===ind)return i;return -1}
+/* io = industry filter. Applies to cross-industry roles (executive, sales, professional services):
+   competitors, demand, work mode, domain skills and opening share become industry-specific; pay stays role-based. */
+function profile(id,io){
   var D=MI_DATA.demand;
   if(id==='all'||!RDEF[+id])return {id:'all',label:'All Roles',ind:null,I:null,type:'x',fam:'all',all:false,salNat:MI_DATA.salaries.all,skills:MI_DATA.skills.all,cos:null,remote:88,
     openings:function(t){return D[t].openings.all},bonus:'15–30%'};
-  var r=RDEF[+id],I=r.ind?IND[r.ind]:r.fn?FUNCS[r.fn]:null,rt=r.type||'p';
-  var p={id:String(id),label:r.label,ind:r.ind,fn:r.fn||null,I:I,type:r.fam?(['swe','ai'].indexOf(r.fam)>-1?'p':'x'):(rt==='i'?'p':rt),ps:rt==='i'||(!!r.all&&r.fn==='ps'),fam:r.fam,all:!!r.all,mix:r.mix||null};
+  var r=RDEF[+id],ov=!!(io&&IND[io]&&!r.ind),ei=r.ind||(ov?io:null),SRC=r.ind?IND[r.ind]:r.fn?FUNCS[r.fn]:null,I=ei?IND[ei]:SRC,rt=r.type||'p';
+  var p={id:String(id),label:r.label,ind:ei,fn:r.fn||null,ov:ov,I:I,type:r.fam?(['swe','ai'].indexOf(r.fam)>-1?'p':'x'):(rt==='i'?'p':rt),ps:rt==='i'||(!!r.all&&r.fn==='ps'),fam:r.fam,all:!!r.all,mix:r.mix||null};
   if(r.all){
-    p.salNat=I.roles.filter(function(z){return !z[4]}).slice(0,8).map(function(z){var m=z[2],o={lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
+    p.salNat=SRC.roles.filter(function(z){return !z[4]}).slice(0,8).map(function(z){var m=z[2],o={lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
       if(z[1]==='s'&&z[5]){o.ote=Math.round(m/(z[5]/100));o.mix=z[5]+'/'+(100-z[5])}return o});
-    p.openings=function(t){return D[t].openings.all*I.share[t-1]*2.5};p.bonus='Varies by role';p.type=r.fn==='sales'?'s':'p';
+    p.openings=function(t){return D[t].openings.all*SRC.share[t-1]*2.5};p.bonus='Varies by role';p.type=r.fn==='sales'?'s':'p';
   }else if(r.fam){
     p.salNat=MI_DATA.salaries[r.fam];
     p.openings=function(t){return (D[t].openings[r.fam]||D[t].openings.all)*(r.ind&&r.ind!=='tech'?0.12:1)*(r.ind==='tech'?Math.min(1,r.w*1.4):1)};
     p.bonus={ceo:'50–100%',cfo:'50–100%',cro:'40–60%'}[r.fam]||'15–30%';
   }else{
     p.salNat=levelRows(r.label,rt,r.mid,r.mix);
-    p.openings=function(t){return D[t].openings.all*I.share[t-1]*r.w};
+    p.openings=function(t){return D[t].openings.all*SRC.share[t-1]*r.w};
     p.bonus=rt==='x'?'30–60%':rt==='s'?('Pay mix '+r.mix+'/'+(100-r.mix)):rt==='i'?'10–15%':rt==='p'?'10–20%':'Shift / OT premiums';
   }
-  p.skills=(r.fam&&(!I||r.ind==='tech'||r.ind==='aero'||r.ind==='energy'||r.ind==='mfg')&&MI_DATA.skills[r.fam]&&!I)?MI_DATA.skills[r.fam]:(I?I.skills:MI_DATA.skills[r.fam]||MI_DATA.skills.all);
+  if(ov){var base=p.openings;p.openings=function(t){return base(t)*I.share[t-1]/IND_TOT[t-1]}}
+  p.skills=(r.fam&&(!SRC||r.ind==='tech'||r.ind==='aero'||r.ind==='energy'||r.ind==='mfg')&&MI_DATA.skills[r.fam]&&!SRC)?MI_DATA.skills[r.fam]:(SRC?SRC.skills:MI_DATA.skills[r.fam]||MI_DATA.skills.all);
   if(r.fam&&r.ind==='tech')p.skills=MI_DATA.skills[r.fam];
-  var dm=r.ind&&DOMAIN[r.ind]?DOMAIN[r.ind]:null,txn=p.type==='s'&&r.mid&&r.mid<70;
+  var dm=ei&&DOMAIN[ei]?DOMAIN[ei]:null,txn=p.type==='s'&&r.mid&&r.mid<70;
   var ss=SALES_SKILLS.map(function(s){return txn&&s[0].indexOf('MEDDICC')>-1?["Product demos & objection handling",80,"m"]:s});
   if(p.type==='s')p.skills=dm?ss.slice(0,5).concat([dm[0]]):ss;
   else if(p.ps)p.skills=dm?PS_SKILLS.slice(0,5).concat([dm[1]]):PS_SKILLS;
   p.cos=I&&I.cos?I.cos:null;
   var fw=p.type==='s'?FUNCS.sales.wm:p.ps?FUNCS.ps.wm:null;
-  p.wm=I?((fw&&r.ind&&!(p.type==='s'&&r.mid<60))?[Math.round((I.wm[0]+fw[0])/2),Math.round((I.wm[1]+fw[1])/2),0]:I.wm.slice()):null;
+  p.wm=I?((fw&&ei&&!(p.type==='s'&&r.mid<60))?[Math.round((I.wm[0]+fw[0])/2),Math.round((I.wm[1]+fw[1])/2),0]:I.wm.slice()):null;
   if(p.wm)p.wm[2]=100-p.wm[0]-p.wm[1];
   p.perks=p.type==='s'?SALES_PERKS:p.ps?PS_PERKS:null;
   p.remote=p.type==='f'?10:p.wm?(p.wm[0]+p.wm[1]):88;
@@ -1141,9 +1156,9 @@ function adj(k,m){return Math.round(k*m/5)*5}
 
 /* ===================== ENGINE ===================== */
 var CTX=null;
-function build(cityQ,roleKey,roleLabel){
-  var P=profile(roleKey);roleKey=P.id;
-  var c=findCity(cityQ),t=c.tier,d=MI_DATA.demand[t],seed=hash(c.key+roleKey),I=P.I;
+function build(cityQ,roleKey,roleLabel,io){
+  var P=profile(roleKey,io);roleKey=P.id;
+  var c=findCity(cityQ),t=c.tier,d=MI_DATA.demand[t],seed=hash(c.key+roleKey+(P.ov?P.ind:'')),I=P.I;
   var regionScale=c.region==="Americas"?1:c.region==="EMEA"?0.72:0.85;
   var openings=Math.max(12,Math.round(P.openings(t)*jit(seed,1,.12)*(c.known?regionScale:0.6)));
   var passive=clamp(Math.round(d.passive*jit(seed,2,.04)*(P.type==='f'?0.72:1)),35,90);
@@ -1180,7 +1195,7 @@ function build(cityQ,roleKey,roleLabel){
     {n:"Remote-First Talent",p:Math.min(t===1?45:t===2?52:61,wm.remote+Math.round(wm.hybrid/3)),c:"#F5B544"}
   ];
   var penBase=t===1?12.4:t===2?9.6:6.8,pen=Math.round(penBase*clamp(P.remote/88,.1,1.1)*10)/10;
-  return {p:P,city:c,tier:t,role:roleKey,roleLabel:P.label,seed:seed,openings:openings,passive:passive,talentScore:talentScore,competition:competition,
+  return {p:P,city:c,tier:t,role:roleKey,roleLabel:P.label+(P.ov?' · '+P.I.s:''),seed:seed,openings:openings,passive:passive,talentScore:talentScore,competition:competition,
     growth:growth,days:days,pool:pool,sal:sal,medRow:medRow,topRow:topRow,oppScore:oppScore,wm:wm,roleOpen:roleOpen,demandTitle:demandTitle,talentRows:talentRows,pen:pen,
     companies:marketCompanies(c,P,t),perks:P.perks||((P.type==='f'||(P.all&&I&&I.wm[2]>=60))?FRONTLINE_PERKS:MI_DATA.perks[t]),skills:P.skills,
     difficulty:Math.round(competition*.85),availability:Math.min(99,Math.round(100-competition*.6))};
@@ -1310,7 +1325,7 @@ function liveQuery(city,P){
   if(!REVIEWS_API||!LIVE_JOBS||!city.known||/Remote|National/.test(city.label))return null;
   var lbl=city.label,cc=ADZ_CC[lbl]||(isUS(city)?'us':null);if(!cc)return null;
   var q={action:'jobs',country:cc,where:ADZ_WHERE[lbl]||lbl};
-  if(P.all){var ck=P.ind||P.fn;if(!ADZ_CAT[ck])return null;q.category=ADZ_CAT[ck]}
+  if(P.all){var ck=P.ov?P.fn:(P.ind||P.fn);if(!ADZ_CAT[ck])return null;q.category=ADZ_CAT[ck]}
   else if(P.id!=='all')q.title=ADZ_TITLE[P.label]||P.label.replace(/\s*\([^)]*\)/g,'').split(' / ')[0].trim();
   return q;
 }
@@ -1323,34 +1338,38 @@ function fetchLive(city,P){
   return Promise.race([req,new Promise(function(res){setTimeout(function(){res(null)},6000)})]);
 }
 function coKey(n){return String(n).toLowerCase().replace(/\.com\b/g,'').replace(/\b(inc|llc|ltd|corp|corporation|company|plc|limited|group|holdings)\b\.?/g,'').replace(/[^a-z0-9]/g,'')}
+function liveLbl(x){return x.live?(x.p.ov?'Live postings for this role (all industries)':'Live job-board postings'):'Modeled estimate'}
 function applyLive(x,live){
   x.live={count:live.count,fetched:live.fetched||new Date().toISOString(),sample:live.sample||0};
   x.openings=live.count;
   var poolDiv=x.tier===1?0.28:x.tier===2?0.22:0.18;x.pool=Math.round(x.openings/poolDiv*(x.role==='all'?1:1.15));
-  var hiring=(live.companies||[]).filter(function(c){return c.n&&!NOT_EMPLOYER.test(c.n)}).slice(0,6).map(function(c){return {n:c.n,s:c.c+' live posting'+(c.c===1?'':'s')+' in sample',b:'hiring',cnt:c.c}});
+  var hiring=x.p.ov?[]:(live.companies||[]).filter(function(c){return c.n&&!NOT_EMPLOYER.test(c.n)}).slice(0,6).map(function(c){return {n:c.n,s:c.c+' live posting'+(c.c===1?'':'s')+' in sample',b:'hiring',cnt:c.c}});
   var seen={},out=[];hiring.concat(x.companies).forEach(function(c){var k=coKey(c.n);if(!k||seen[k]||out.length>=10)return;seen[k]=1;out.push(c)});
   x.companies=out;
 }
 
 /* ===================== RENDER: RESULTS ===================== */
 function miRun(){
-  track('market_search',{search_city:$('mi-city').value.trim(),search_role:$('mi-role-input').value});
+  var ind=$('mi-ind').value||'';
+  track('market_search',{search_city:$('mi-city').value.trim(),search_role:$('mi-role-input').value,search_industry:ind?IND[ind].s:'All industries'});
   var cityQ=$('mi-city').value.trim();
   if(!cityQ){$('mi-city').focus();toast('Enter a city or metro area to analyze.');return}
   var roleKey=$('mi-role').value||'all',roleLabel=$('mi-role-input').value||'All Roles';
+  if(ind&&roleKey==='all'){roleKey=String(allIdFor(ind));roleLabel=RDEF[+roleKey].label}
+  var r0=RDEF[+roleKey],io=(ind&&r0&&!r0.ind)?ind:'';
   var el=$('mi-results');
   el.innerHTML='<div class="loading"><div class="spin"></div>Analyzing '+esc(cityQ)+' talent market…</div>';
   var _t0=Date.now();
-  fetchLive(findCity(cityQ),profile(roleKey)).then(function(live){setTimeout(function(){
-    var x=build(cityQ,roleKey,roleLabel);if(live)applyLive(x,live);CTX=x;
+  fetchLive(findCity(cityQ),profile(roleKey,io)).then(function(live){setTimeout(function(){
+    var x=build(cityQ,roleKey,roleLabel,io);if(live)applyLive(x,live);CTX=x;
     var c=x.city,t=x.tier,tierLabel=t===1?"Major Tech Hub":t===2?"Growth Market":"Emerging Market",tierCol=t===1?"var(--teal)":t===2?"#7FB0FF":"var(--amber)";
     var h='';
     if(!c.known)h+='<div class="pn" style="padding:14px 18px;font-size:14px;color:var(--ink2)">&#9432; '+esc(c.label)+' isn&rsquo;t in the benchmark set yet, so figures use the regional emerging-market baseline.</div>';
     h+='<div class="pn export"><div><div class="lbl" style="margin-bottom:4px">Analysis ready</div><b>'+esc(c.label)+' &middot; '+esc(x.roleLabel)+'</b></div><div class="ex-btns"><button class="btn btn-primary" id="btn-pdf" onclick="exportPDF()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>Download PDF report</button><button class="btn btn-ghost" id="btn-xlsx" onclick="exportXLSX()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Download Excel</button></div></div>';
-    if(x.p.I)h+='<div class="pn ind-ctx"><span class="eyebrow">'+esc(x.p.I.n)+'</span><p>'+esc(x.p.I.d)+'</p></div>';
+    if(x.p.I)h+='<div class="pn ind-ctx"><span class="eyebrow">'+esc(x.p.I.n)+'</span><p>'+esc(x.p.I.d)+'</p>'+(x.p.ov?'<div class="flt"><b>Industry filter on:</b> '+esc(x.p.label)+' within '+esc(x.p.I.s)+'. Competitors, demand, work mode and skills reflect this industry; pay reflects the role.</div>':'')+'</div>';
     h+='<div class="stats">'+
       '<div class="stat"><div class="lbl">Market Type</div><div class="num" style="font-size:21px;color:'+tierCol+'">'+tierLabel+'</div><div class="sub">'+esc(c.label)+' &middot; '+c.region+'</div></div>'+
-      '<div class="stat"><div class="lbl">Open Positions</div><div class="num">'+fmt(x.openings)+'<em>+</em></div><div class="sub">'+(x.live?'<span class="live-dot"></span>Live job-board postings':'Modeled estimate')+'</div><div class="bar"><i style="width:'+(t===1?90:t===2?60:35)+'%"></i></div></div>'+
+      '<div class="stat"><div class="lbl">Open Positions</div><div class="num">'+fmt(x.openings)+'<em>+</em></div><div class="sub">'+(x.live?'<span class="live-dot"></span>':'')+liveLbl(x)+'</div><div class="bar"><i style="width:'+(t===1?90:t===2?60:35)+'%"></i></div></div>'+
       '<div class="stat"><div class="lbl">Passive Talent</div><div class="num">'+x.passive+'<em>%</em></div><div class="sub">Not actively searching</div><div class="bar"><i style="width:'+x.passive+'%"></i></div></div>'+
       '<div class="stat"><div class="lbl">Avg Days Open</div><div class="num">'+x.days+'<em>d</em></div><div class="sub">Before a role is filled</div><div class="bar"><i style="width:'+Math.min(100,x.days)+'%"></i></div></div></div>';
     h+='<div class="g2"><div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2EE6C5" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M8 8h5M8 16h3"/></svg>'+x.demandTitle+'</div>'+bars(x.roleOpen)+
@@ -1363,10 +1382,10 @@ function miRun(){
     x.sal.forEach(function(r,i){var b=i===0?'b-hi':i===1?'b-md':'b-lo';h+='<tr><td><strong>'+esc(r.lvl)+'</strong></td><td>'+money(r.entry)+'</td><td><span class="badge '+b+'">'+money(r.mid)+'</span></td><td><strong>'+money(r.high)+'+</strong></td>'+
       (hasOte?'<td><strong style="color:var(--amber)">'+(r.ote?money(r.ote):'—')+'</strong></td><td style="font-family:var(--mono);font-size:12px">'+(r.mix||'—')+'</td>':'<td style="font-family:var(--mono);font-size:12px">'+r.eq+'</td>')+'</tr>'});
     h+='</tbody></table></div><div class="foot">Adjusted to '+esc(c.label)+' at '+c.mult.toFixed(2)+'× the US national baseline. '+(hasOte?'<b>OTE</b> = on-target earnings: base plus commission or incentive at 100% of quota. <b>Pay mix</b> = base / variable split at target.':'Total cash = base + target bonus. Equity ranges apply to venture- and PE-backed companies.')+(x.p.type==='f'?' Frontline pay shown as annualized full-time equivalent.':'')+(x.p.all?' Senior-level P50 shown for representative roles in this group.':'')+'</div></div>';
-    h+='<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38D6F5" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>Competitive Landscape &mdash; '+(x.p.I?esc(x.p.I.s)+' &middot; ':'')+esc(c.label)+'<span class="tag">'+(x.live?'LIVE + VERIFIED':'VERIFIED IN MARKET')+'</span></div>';
+    h+='<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38D6F5" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>Competitive Landscape &mdash; '+(x.p.I?esc(x.p.I.s)+' &middot; ':'')+esc(c.label)+'<span class="tag">'+(x.companies.some(function(z){return z.b==='hiring'})?'LIVE + VERIFIED':'VERIFIED IN MARKET')+'</span></div>';
     if(x.companies.length){h+='<div class="cos">';x.companies.forEach(function(co){h+='<div class="co"><b>'+esc(co.n)+'</b><small>'+esc(co.s)+'</small><span class="cb '+co.b+'">'+(co.b==='hiring'?'HIRING NOW':co.b==='local'?'LOCAL':'NATIONAL')+'</span></div>'});h+='</div>'}
     else h+='<div class="rv-empty" style="padding:22px">No verified employer list for '+(x.p.I?esc(x.p.I.s)+' in ':'')+esc(c.label)+' yet. We only show companies confirmed to operate in this market.</div>';
-    h+='<div class="foot">'+(x.live?'<b>Hiring now</b> = employers with the most live postings for this search (sample of '+x.live.sample+' listings via the Adzuna job-board API; staffing agencies excluded). ':'')+'<b>Local</b> = headquartered or with major operations in '+esc(c.label)+', from public company information.'+(x.live?'':' Connect live job-board data to see who is posting right now.')+'</div></div>';
+    h+='<div class="foot">'+(x.companies.some(function(z){return z.b==='hiring'})?'<b>Hiring now</b> = employers with the most live postings for this search (sample of '+x.live.sample+' listings via the Adzuna job-board API; staffing agencies excluded). ':'')+'<b>Local</b> = headquartered or with major operations in '+esc(c.label)+', from public company information.'+(x.live?(x.p.ov?' Live &ldquo;hiring now&rdquo; companies are hidden while an industry filter is on, because job-board postings can&rsquo;t be reliably tagged by industry.':''):' Connect live job-board data to see who is posting right now.')+'</div></div>';
     h+='<div class="g2"><div class="pn"><div class="pn-t">Work Mode Preferences</div><div class="wm">'+donut(x.wm)+'<div>'+
       '<div class="lg"><i style="background:#38D6F5"></i>Fully remote<b>'+x.wm.remote+'%</b></div>'+
       '<div class="lg"><i style="background:#3B82F6"></i>Hybrid (2–3 days)<b>'+x.wm.hybrid+'%</b></div>'+
@@ -1414,7 +1433,7 @@ function pOverview(x){
   var compK=x.medRow.mid;
   return '<div class="kpis">'+
     kpi('Talent Pool',fmt(x.pool),'Qualified professionals in market')+
-    kpi('Open Roles',fmt(x.openings),x.live?'Live job-board postings':'Modeled estimate','+'+x.growth+'%')+
+    kpi('Open Roles',fmt(x.openings),liveLbl(x),'+'+x.growth+'%')+
     kpi(x.medRow.ote?'Median OTE (P50)':'Median Comp (P50)',money(x.medRow.ote||compK),esc(x.medRow.lvl)+(x.medRow.ote?' · base '+money(compK):''))+
     kpi('Hiring Difficulty',x.difficulty+'<em style="font-size:16px">/100</em>',x.difficulty>70?'High — move fast':x.difficulty>50?'Moderate':'Manageable')+
     kpi('Availability',x.availability+'<em style="font-size:16px">/100</em>','Share of pool reachable now')+
@@ -1550,7 +1569,7 @@ function reportData(x){
     city:plain(x.city.label),role:plain(x.roleLabel),region:x.city.region,tierLabel:tl,
     industry:x.p.I?plain(x.p.I.n):(x.p.id==='all'?'All industries':'Executive leadership (cross-industry)'),indDesc:x.p.I?plain(x.p.I.d):'',
     date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),
-    kpis:[['Market type',tl,plain(x.city.label)+' | '+x.city.region],['Open positions',fmt(x.openings)+'+',x.live?'Live job-board postings':'Modeled estimate'],['Passive talent',x.passive+'%','Not actively searching'],['Avg days open',x.days+' days','Average time to fill'],
+    kpis:[['Market type',tl,plain(x.city.label)+' | '+x.city.region],['Open positions',fmt(x.openings)+'+',liveLbl(x)],['Passive talent',x.passive+'%','Not actively searching'],['Avg days open',x.days+' days','Average time to fill'],
           ['Talent pool',fmt(x.pool),'Qualified professionals'],[x.medRow.ote?'Median OTE (P50)':'Median comp (P50)',money(x.medRow.ote||x.medRow.mid),plain(x.medRow.lvl)],['Opportunity score',x.oppScore+'/100',x.oppScore>=70?'Strong market':x.oppScore>=55?'Balanced market':'Contested market'],['Hiring difficulty',x.difficulty+'/100',x.difficulty>70?'High - move fast':x.difficulty>50?'Moderate':'Manageable']],
     sal:x.sal.map(function(r){return {lvl:plain(r.lvl),entry:r.entry,p25:Math.round((r.entry+r.mid)/2/5)*5,mid:r.mid,p75:Math.round((r.mid+r.high)/2/5)*5,high:r.high,eq:plain(r.eq),ote:r.ote||0,oteHigh:r.ote?Math.round(r.ote*r.high/r.mid/5)*5:0,mix:r.mix||''}}),
     hasOte:x.sal.some(function(r){return r.ote}),medOte:x.medRow.ote||0,medMix:x.medRow.mix||'',medLvl:plain(x.medRow.lvl),
@@ -1804,18 +1823,29 @@ function rvRender(failed){
 
 /* ===================== SEARCH CONTROLS ===================== */
 (function(){
-  var rIn=$('mi-role-input'),rHid=$('mi-role'),rDd=$('role-dd'),cIn=$('mi-city'),cDd=$('city-dd');
+  var rIn=$('mi-role-input'),rHid=$('mi-role'),rDd=$('role-dd'),cIn=$('mi-city'),cDd=$('city-dd'),iSel=$('mi-ind');
+  iSel.innerHTML='<option value="">All industries</option>'+Object.keys(IND).map(function(k){return '<option value="'+k+'" title="'+esc(IND[k].n)+'">'+esc(IND[k].s)+'</option>'}).join('');
+  function groupsFor(ind){
+    if(!ind)return ROLES;var out=[],I=IND[ind];
+    ROLES.forEach(function(g){var v=g[1][0][1];if(v==='all')return;var r0=RDEF[+v];if(!r0)return;
+      if(r0.ind===ind)out.unshift(g);else if(!r0.ind)out.push([g[0].replace(' · All Industries','')+' · in '+I.s,g[1]])});
+    return out;
+  }
+  function syncInd(v){var r=RDEF[+v];if(r&&r.ind){iSel.value=r.ind}iSel.classList.toggle('on',!!iSel.value)}
+  iSel.addEventListener('change',function(){var ind=iSel.value,cur=RDEF[+rHid.value];iSel.classList.toggle('on',!!ind);
+    if(!ind){if(cur&&cur.all&&cur.ind){rIn.value='All Roles';rHid.value='all'}}
+    else if(rHid.value==='all'||(cur&&cur.ind&&cur.ind!==ind)){var id=allIdFor(ind);rIn.value=RDEF[id].label;rHid.value=String(id)}});
   function drawRoles(q){
     q=(q||'').toLowerCase();var h='';
-    ROLES.forEach(function(g){var opts=g[1].filter(function(o){return !q||o[0].toLowerCase().indexOf(q)>-1||g[0].toLowerCase().indexOf(q)>-1});
+    groupsFor(iSel.value).forEach(function(g){var opts=g[1].filter(function(o){return !q||o[0].toLowerCase().indexOf(q)>-1||g[0].toLowerCase().indexOf(q)>-1});
       if(opts.length){h+='<div class="dd-g">'+esc(g[0])+'</div>';opts.forEach(function(o){h+='<div class="dd-o" data-v="'+o[1]+'" data-l="'+esc(o[0])+'">'+esc(o[0])+'</div>'})}});
     rDd.innerHTML=h||'<div class="dd-o" style="cursor:default;color:var(--mute)">No matching role</div>';
   }
   rIn.addEventListener('focus',function(){rIn.select();drawRoles('');rDd.classList.add('open')});
   rIn.addEventListener('input',function(){drawRoles(rIn.value);rDd.classList.add('open')});
-  rDd.addEventListener('mousedown',function(e){var o=e.target.closest('.dd-o[data-v]');if(!o)return;e.preventDefault();rIn.value=o.dataset.l;rHid.value=o.dataset.v;rDd.classList.remove('open')});
-  rIn.addEventListener('blur',function(){setTimeout(function(){rDd.classList.remove('open');var m=null;ROLES.forEach(function(g){g[1].forEach(function(o){if(o[0].toLowerCase()===rIn.value.trim().toLowerCase())m=o})});if(m){rIn.value=m[0];rHid.value=m[1]}else if(!rIn.value.trim()){rIn.value='All Roles';rHid.value='all'}},150)});
-  rIn.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=rDd.querySelector('.dd-o[data-v]');if(f){rIn.value=f.dataset.l;rHid.value=f.dataset.v}rDd.classList.remove('open');miRun()}});
+  rDd.addEventListener('mousedown',function(e){var o=e.target.closest('.dd-o[data-v]');if(!o)return;e.preventDefault();rIn.value=o.dataset.l;rHid.value=o.dataset.v;syncInd(o.dataset.v);rDd.classList.remove('open')});
+  rIn.addEventListener('blur',function(){setTimeout(function(){rDd.classList.remove('open');var m=null;ROLES.forEach(function(g){g[1].forEach(function(o){if(o[0].toLowerCase()===rIn.value.trim().toLowerCase())m=o})});if(m){rIn.value=m[0];rHid.value=m[1];syncInd(m[1])}else if(!rIn.value.trim()){var ai=iSel.value?allIdFor(iSel.value):-1;rIn.value=ai>-1?RDEF[ai].label:'All Roles';rHid.value=ai>-1?String(ai):'all'}},150)});
+  rIn.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=rDd.querySelector('.dd-o[data-v]');if(f){rIn.value=f.dataset.l;rHid.value=f.dataset.v;syncInd(f.dataset.v)}rDd.classList.remove('open');miRun()}});
   var names=[],seen={};Object.keys(MI_DATA.cities).forEach(function(k){var c=MI_DATA.cities[k];if(!seen[c[2]]){seen[c[2]]=1;names.push([c[2],c[3]])}});
   function drawCities(q){q=q.toLowerCase().trim();if(q.length<1){cDd.classList.remove('open');return}
     var m=names.filter(function(n){return n[0].toLowerCase().indexOf(q)>-1}).slice(0,8);
@@ -1860,10 +1890,11 @@ function rvRender(failed){
   function open(){setSearch(cur[0],cur[1]);$('platform').scrollIntoView({behavior:'smooth'});miRun()}
   $('hd').onclick=open;$('hd').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
 })();
-function setSearch(city,roleLabel){
+function setSearch(city,roleLabel,ind){
   $('mi-city').value=city;var m=['All Roles','all'];
   ROLES.forEach(function(g){g[1].forEach(function(o){if(o[0]===roleLabel)m=o})});
   $('mi-role-input').value=m[0];$('mi-role').value=m[1];
+  var r=RDEF[+m[1]],s=$('mi-ind');s.value=(r&&r.ind)||ind||'';s.classList.toggle('on',!!s.value);
 }
 </script>
 </body>
