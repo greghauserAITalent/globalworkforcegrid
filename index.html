@@ -599,10 +599,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
 
 <div class="strip">
   <div class="wrap strip-in">
-    <div><b class="cc">80+</b><span>cities benchmarked across six continents</span></div>
-    <div><b class="rc">190+</b><span>roles modeled across 15 industries</span></div>
-    <div><b class="combo">17,000+</b><span>city-and-role market benchmarks, ready on demand</span></div>
-    <div><b>100+</b><span>data points per search across active jobs, talent supply, compensation &amp; competitors</span></div>
+    <div><b class="cc">80+</b><span>cities benchmarked in <span class="ctry">32</span> countries and territories across six continents</span></div>
+    <div><b class="rc">300+</b><span>roles modeled across 15 industries, including sales and professional services</span></div>
+    <div><b class="combo">24,000+</b><span>city-and-role market benchmarks, with <span class="empc">2,000+</span> employers mapped by industry</span></div>
+    <div><b class="dpc">300+</b><span>data points per search across active jobs, talent supply, compensation &amp; competitors</span></div>
   </div>
 </div>
 
@@ -1515,6 +1515,10 @@ DE:"Deutsche Bank|fin;Commerzbank|fin;Allianz|fin;Deutsche Telekom|care;Vodafone
 ES:"Banco Santander|fin;BBVA|fin;CaixaBank|fin;Telefónica|care;Inditex|retail;Mercadona|retail;El Corte Inglés|retail;Iberia|aero;Iberdrola|energy;Repsol|energy;Meliá Hotels International|hosp;NH Hotel Group|hosp;Correos|logi;Ferrovial|constr;ACS|constr;Quirónsalud|health"
 };
 var GLOBAL_COS="Deloitte|cons|m;PwC|cons|m;EY|cons|m;KPMG|cons|m;Accenture|cons|m;Marriott International|hosp|m;Hilton|hosp|m;IHG Hotels & Resorts|hosp|m;Accor|hosp|m;DHL|logi;FedEx|logi|m;UPS|logi|m";
+var CITY_COUNTRY={"Toronto":"CA","Vancouver":"CA","Montreal":"CA","Ottawa":"CA","Waterloo":"CA","Mexico City":"MX","Guadalajara":"MX","São Paulo":"BR","Bogotá":"CO","Buenos Aires":"AR",
+  "London":"GB","Reading":"GB","Manchester":"GB","Edinburgh":"GB","Dublin":"IE","Amsterdam":"NL","Berlin":"DE","Munich":"DE","Paris":"FR","Zurich":"CH","Stockholm":"SE","Tel Aviv":"IL",
+  "Madrid":"ES","Barcelona":"ES","Warsaw":"PL","Prague":"CZ","Bucharest":"RO","Lisbon":"PT","Dubai":"AE","Cairo":"EG","Johannesburg":"ZA","Bengaluru":"IN","Hyderabad":"IN","Pune":"IN",
+  "Chennai":"IN","Gurugram":"IN","Mumbai":"IN","Singapore":"SG","Tokyo":"JP","Seoul":"KR","Sydney":"AU","Melbourne":"AU","Hong Kong":"HK","Shanghai":"CN","Manila":"PH","Kuala Lumpur":"MY","Taipei":"TW","Hsinchu":"TW"};
 var CITY_CC={"Toronto":"CA","Vancouver":"CA","Montreal":"CA","Ottawa":"CA","Waterloo":"CA","Mexico City":"MX","Guadalajara":"MX","London":"GB","Reading":"GB","Manchester":"GB","Edinburgh":"GB","Dublin":"IE",
   "Berlin":"DE","Munich":"DE","Madrid":"ES","Barcelona":"ES","Bengaluru":"IN","Hyderabad":"IN","Pune":"IN","Chennai":"IN","Gurugram":"IN","Mumbai":"IN","Sydney":"AU","Melbourne":"AU"};
 var COUNTRY_NAME={US:"the US",CA:"Canada",GB:"the UK",IE:"Ireland",IN:"India",AU:"Australia",MX:"Mexico",DE:"Germany",ES:"Spain"};
@@ -2124,8 +2128,15 @@ function rvRender(failed){
 })();
 (function(){
   var rc=Math.floor(ROLE_COUNT/10)*10+'+';document.querySelectorAll('.rc').forEach(function(s){s.textContent=rc});
-  var cu={};Object.keys(MI_DATA.cities).forEach(function(k){if(k!=='remote'&&k!=='national')cu[MI_DATA.cities[k][2]]=1});var cc=Math.floor(Object.keys(cu).length/10)*10+'+';document.querySelectorAll('.cc').forEach(function(s){s.textContent=cc});
-  var cb=(Math.floor(Object.keys(cu).length*ROLE_COUNT/1000)*1000).toLocaleString()+'+';document.querySelectorAll('.combo').forEach(function(s){s.textContent=cb});
+  /* Platform stats, counted from the data on this page. Alias spellings of a metro (e.g. Brooklyn -> New York) count once. */
+  function setAll(sel,v){document.querySelectorAll(sel).forEach(function(s){s.textContent=v})}
+  var cu={},ctry={};Object.keys(MI_DATA.cities).forEach(function(k){if(k==='remote'||k==='national')return;var l=MI_DATA.cities[k][2];if(CITY_ALIAS[l])return;cu[l]=1;ctry[CITY_COUNTRY[l]||'US']=1});
+  var nc=Object.keys(cu).length;setAll('.cc',Math.floor(nc/10)*10+'+');setAll('.ctry',Object.keys(ctry).length);
+  setAll('.combo',(Math.floor(nc*ROLE_COUNT/1000)*1000).toLocaleString()+'+');
+  try{var emp={};Object.keys(CITY_COS).forEach(function(l){(cityCos(l)||[]).forEach(function(c){emp[coKey(c.n)]=1})});Object.keys(NAT_COS).map(function(k){return NAT_COS[k]}).concat([GLOBAL_COS]).forEach(function(s){parseNat(s).forEach(function(e){emp[coKey(e.n)]=1})});
+    setAll('.empc',(Math.floor(Object.keys(emp).length/100)*100).toLocaleString()+'+')}catch(e){}
+  try{var leaves=function(o){if(o==null)return 0;if(typeof o!=='object')return 1;return Object.keys(o).reduce(function(a,k){return a+leaves(o[k])},0)};
+    var dp=leaves(reportData(build('Toronto',String(RDEF.findIndex(function(r){return !r.all})),'',null)));if(dp>=100)setAll('.dpc',Math.floor(dp/50)*50+'+')}catch(e){}
   $('inds').innerHTML=Object.keys(IND).map(function(k,i){var I=IND[k];return '<button class="indc" data-k="'+k+'"><span class="k">'+(i<9?'0':'')+(i+1)+'</span><h3>'+esc(I.n)+'</h3><p>'+esc(I.d)+'</p><span class="go">Explore market &rarr;<small>'+I.roles.length+' roles</small></span></button>'}).join('');
   document.querySelectorAll('.indc').forEach(function(b){b.onclick=function(){var I=IND[b.dataset.k],lbl='All '+I.s+' roles';
     if(!$('mi-city').value.trim())$('mi-city').value='New York';setSearch($('mi-city').value,lbl);$('platform').scrollIntoView({behavior:'smooth'});miRun()}});
