@@ -180,6 +180,33 @@ section{position:relative}
 .dd-o{padding:9px 14px;font-size:14px;color:var(--ink2);cursor:pointer}
 .dd-o:hover,.dd-o.hl{background:rgba(56,214,245,.1);color:var(--ink)}
 .dd::-webkit-scrollbar{width:6px}.dd::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+.cmp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;max-width:1180px}
+.cmp-l{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.cmp-tags{display:contents}
+.cmp-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(56,214,245,.1);border:1px solid rgba(56,214,245,.4);color:var(--ink);font-size:13px}
+.cmp-tag button{width:20px;height:20px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink2);cursor:pointer;font-size:14px;line-height:1}
+.cmp-tag button:hover{background:rgba(255,107,107,.25);color:#fff}
+.cmp-add{position:relative}
+.cmp-add input{width:210px;padding:8px 12px;border-radius:999px;border:1px dashed var(--line2);background:transparent;color:var(--ink);font-size:13px;outline:none}
+.cmp-add input:focus{border-color:var(--cyan);border-style:solid}
+.cmp-add input:disabled{opacity:.5}
+.cmp-add .dd{min-width:240px}
+.cmp-h{font-size:12.5px;color:var(--mute)}
+.chip-cmp{border-color:rgba(56,214,245,.45);color:var(--cyan)}
+.cmp-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cmp-head small{color:var(--ink2);font-size:13px;margin-left:6px}
+.cmp-wins{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.cmp-wins div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cmp-wins span{display:block;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.cmp-wins b{color:var(--teal);font-size:15px}
+.cmp-t th{vertical-align:top;min-width:150px}.cmp-t th b{display:block;color:var(--ink);font-size:14px}.cmp-t th small{display:block;color:var(--mute);font-size:11px;font-weight:400;margin:2px 0 6px}
+.cmp-t td:first-child{color:var(--ink2);white-space:nowrap}
+.cmp-t td.best{background:rgba(46,230,197,.1);box-shadow:inset 3px 0 0 var(--teal);color:var(--ink)}
+.cmp-full{font:600 11px var(--mono);color:var(--cyan);background:none;border:1px solid var(--line2);border-radius:6px;padding:4px 8px;cursor:pointer}
+.cmp-back{margin-bottom:12px}.cmp-back button{background:none;border:0;color:var(--cyan);font-size:14px;cursor:pointer;padding:0}
+@media(max-width:900px){.cmp-wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cmp-add input{width:100%}.cmp-add{flex:1 1 100%}}
+@media(max-width:700px){.cmp-t th:first-child,.cmp-t td:first-child{position:sticky;left:0;z-index:1;background:#111C3D;white-space:normal;min-width:112px;max-width:120px;font-size:12.5px}.cmp-t th{min-width:118px}.cmp-wins div:last-child{grid-column:span 2}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--ink2);transition:all .15s}
 .chip:hover{border-color:var(--cyan);color:var(--ink)}
@@ -476,7 +503,52 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:4px}
 .disc{margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--mute);line-height:1.65;background:rgba(255,255,255,.02)}
 .disc b{color:var(--ink2)}
 
+.t .lc{display:block;font:500 11px var(--mono);color:var(--mute);margin-top:2px}
 .row.sel .row-l{color:var(--ink);font-weight:600}.row .you{font:600 9px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(56,214,245,.4);border-radius:4px;padding:1px 4px;margin-left:4px;white-space:nowrap}
+/* TOOLKIT */
+.tk-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.tk-flow span{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:6px 12px}
+.tk-flow i{color:var(--mute);font-style:normal}
+.tk-ctx{margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(56,214,245,.06);border:1px solid rgba(56,214,245,.25);border-radius:12px;padding:12px 16px;color:var(--ink2);font-size:14px}
+.tk-ctx b{color:var(--ink)}.tk-ctx a{color:var(--cyan);margin-left:4px}
+.tk-dot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:0 0 auto}.tk-dot.on{background:var(--teal);box-shadow:0 0 0 4px rgba(46,230,197,.15)}
+.tk-brand{margin-top:14px;background:linear-gradient(180deg,var(--panel),rgba(17,28,58,.6));border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.tk-brand summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;list-style:none;color:var(--ink2);font-size:14px}
+.tk-brand summary::-webkit-details-marker{display:none}.tk-brand summary b{color:var(--ink);font-size:15px}
+.tk-brand summary::before{content:"\25B8";color:var(--cyan);transition:transform .2s}.tk-brand[open] summary::before{transform:rotate(90deg)}
+.tkb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;margin-top:14px}
+.tkb-grid label,.tkb-logo{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink2)}
+.tkb-grid input,.tkb-grid select{background:rgba(8,14,32,.6);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;color:var(--ink);font:inherit;font-size:14px;min-width:0}
+.tkb-grid input:focus,.tkb-grid select:focus{outline:none;border-color:var(--cyan)}
+.tkb-row{display:flex;gap:10px;align-items:center}
+.tkb-prev{width:120px;height:40px;border:1px dashed var(--line2);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:#fff1;position:relative}
+.tkb-prev span{font:600 10px var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.tkb-prev img{max-width:100%;max-height:100%;object-fit:contain}
+.tkb-prev button{position:absolute;inset:auto 2px 2px auto;font-size:10px;padding:1px 5px;border-radius:4px;border:0;background:#000a;color:#fff;cursor:pointer}
+.tkb-up{cursor:pointer;color:var(--cyan)!important;font-weight:600;font-size:13px!important;border:1px solid var(--line2);border-radius:9px;padding:9px 12px}
+.tkb-up input{display:none}.tkb-logo small{color:var(--mute);font-size:11.5px}
+@media(max-width:860px){.tkb-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tkb-grid{grid-template-columns:1fr}}
+.tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.tk{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),rgba(17,28,58,.6));border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.tk.core{border-color:rgba(56,214,245,.35)}
+.tk.wide{grid-column:span 2}.tk.wide ul{grid-template-columns:1fr 1fr;column-gap:24px}.tk.wide .tk-btns{max-width:420px}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.tk-step{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.tk-fmt{font:600 10px var(--mono);letter-spacing:.06em;padding:3px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--ink2)}
+.tk-fmt.x{color:#34D399;border-color:rgba(52,211,153,.4)}.tk-fmt.p{color:var(--amber);border-color:rgba(245,181,68,.4)}
+.tk h3{font-size:18px;margin-bottom:6px}.tk .q{color:var(--ink2);font-size:14px;margin-bottom:12px}
+.tk ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+.tk li{color:var(--ink2);font-size:13px;padding-left:16px;position:relative;line-height:1.45}
+.tk li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:2px;background:var(--teal)}
+.tk-btns{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tk-btns button{flex:1 1 auto;font:600 13px var(--sans,inherit);border-radius:10px;padding:10px 12px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink);white-space:nowrap}
+.tk-btns .tk-pre{background:linear-gradient(90deg,var(--cyan),var(--teal));border:0;color:#04111f}
+.tk-btns button:disabled{opacity:.45;cursor:not-allowed}
+.tk-btns button:not(:disabled):hover{filter:brightness(1.08)}
+.tk-note{margin-top:16px;font:12px var(--mono);color:var(--mute);letter-spacing:.03em}
+@media(max-width:1080px){.tk-grid{grid-template-columns:1fr 1fr}.tk.wide{grid-column:span 2}}
+@media(max-width:640px){.tk-grid{grid-template-columns:1fr}.tk.wide{grid-column:auto}.tk.wide ul{grid-template-columns:1fr}}
 /* DATA SOURCES SECTION */
 .ds{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:44px;align-items:start}
 .ds-box{background:linear-gradient(180deg,var(--panel),rgba(17,28,58,.6));border:1px solid var(--line);border-radius:var(--r);padding:26px}
@@ -564,6 +636,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     <ul class="nav-links">
       <li><a href="#solutions">Solutions</a></li>
       <li><a href="#platform">Platform</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
       <li><a href="#enterprise">Enterprise</a></li>
       <li><a href="#data">Data Sources</a></li>
       <li><a href="#resources">Resources</a></li>
@@ -573,7 +646,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
     </button>
   </div>
   <nav class="mnav" id="mnav">
-    <a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#platform">Platform</a><a href="#enterprise">Enterprise</a>
+    <a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#platform">Platform</a><a href="#toolkit">Toolkit</a><a href="#enterprise">Enterprise</a>
     <a href="#data">Data Sources</a><a href="#resources">Resources</a>
   </nav>
 </header>
@@ -689,7 +762,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
       </div>
       <button class="btn btn-primary" id="mi-btn" style="padding:15px 26px">Analyze Market &rarr;</button>
     </div>
+    <div class="cmp-bar">
+      <span class="cmp-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h16M4 18h7"/></svg>Compare cities</span>
+      <div class="cmp-tags" id="cmp-tags"></div>
+      <div class="cmp-add"><input id="cmp-in" placeholder="+ Add a city to compare" autocomplete="off" aria-label="Add a city to compare"><div class="dd" id="cmp-dd"></div></div>
+      <span class="cmp-h" id="cmp-h">Add up to 4 cities to compare side by side.</span>
+    </div>
     <div class="chips">
+      <button class="chip chip-cmp" data-c="Bengaluru" data-cmp="Hyderabad|Pune|Chennai|Noida" data-r="Senior Software Engineer">Compare India tech hubs &middot; Senior SWE</button>
+      <button class="chip chip-cmp" data-c="New York" data-cmp="Chicago|Dallas|Atlanta" data-r="Enterprise Account Executive">Compare US sales hubs &middot; Enterprise AE</button>
       <button class="chip" data-c="San Francisco" data-r="Head of AI / Principal AI Engineer">San Francisco &middot; Head of AI</button>
       <button class="chip" data-c="Chicago" data-r="Registered Nurse">Chicago &middot; Registered Nurse</button>
       <button class="chip" data-c="Houston" data-r="Power Systems / Grid Engineer">Houston &middot; Grid Engineer</button>
@@ -706,6 +787,37 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
   </div>
 </section>
 
+<!-- TOOLKIT -->
+<section class="sec" id="toolkit" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Workforce Strategy Toolkit</div>
+    <h2 class="sh">Turn market data into a <em>workforce plan.</em></h2>
+    <p class="lead">Free, fully editable templates for each step of a workforce strategy, ready for your company name and logo. Run a search first and they come pre-filled with that market&rsquo;s pay, talent supply, time to fill and competitors, so you only add your own numbers.</p>
+    <div class="tk-flow"><span>1 Demand</span><i>&rarr;</i><span>2 Supply</span><i>&rarr;</i><span>3 Gap</span><i>&rarr;</i><span>4 Build &middot; Buy &middot; Borrow &middot; Automate</span><i>&rarr;</i><span>5 Location &amp; pay</span><i>&rarr;</i><span>6 Roadmap &amp; tracking</span></div>
+    <div class="tk-ctx" id="tk-ctx"></div>
+    <details class="tk-brand" open>
+      <summary><b>Make them yours</b><span>Add your company details and logo. They&rsquo;re applied to every template you download and saved only in this browser.</span></summary>
+      <div class="tkb-grid">
+        <label>Company name<input id="tkb-company" maxlength="80" placeholder="e.g. Acme Corporation" autocomplete="organization"></label>
+        <label>Business unit / scope<input id="tkb-unit" maxlength="80" placeholder="e.g. Global Engineering"></label>
+        <label>Plan period<input id="tkb-period" maxlength="40" placeholder="e.g. FY2027 - FY2029"></label>
+        <label>Prepared by<input id="tkb-by" maxlength="80" placeholder="e.g. Jane Smith, VP People"></label>
+        <label>Confidentiality<select id="tkb-conf"><option value="">None</option><option>Internal</option><option>Confidential</option><option>Restricted</option></select></label>
+        <div class="tkb-logo"><span class="lbl2">Company logo</span><div class="tkb-row"><div class="tkb-prev" id="tkb-prev"></div><label class="tkb-up">Upload logo<input type="file" id="tkb-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label></div><small>Added to the PDF. Spreadsheets include a marked spot to paste it.</small></div>
+      </div>
+    </details>
+    <div class="tk-grid">
+      <div class="tk core wide"><div class="tk-top"><span class="tk-step">Steps 1-4 · Core model</span><span class="tk-fmt x">EXCEL</span></div><h3>Workforce Plan Builder</h3><p class="q">How many people, with which skills, do we need, and how do we close the gap?</p><ul><li>Demand vs. supply vs. gap by role for three years</li><li>Attrition, growth and loaded cost built in</li><li>Build / buy / borrow / automate split with cost and time to productivity</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-plan-p" onclick="tkDownload('plan',true)" disabled>Download pre-filled</button><button id="tk-plan-b" onclick="tkDownload('plan',false)">Blank template</button></div></div>
+      <div class="tk"><div class="tk-top"><span class="tk-step">Steps 2-3 · Supply &amp; risk</span><span class="tk-fmt x">EXCEL</span></div><h3>Skills &amp; Succession Matrix</h3><p class="q">Where are we exposed, and who is ready to step up?</p><ul><li>Critical-role risk score and bench strength</li><li>Skills inventory with market scarcity and build-or-buy lever</li><li>Talent 9-box placement</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-skills-p" onclick="tkDownload('skills',true)" disabled>Download pre-filled</button><button id="tk-skills-b" onclick="tkDownload('skills',false)">Blank template</button></div></div>
+      <div class="tk"><div class="tk-top"><span class="tk-step">Step 4 · Buy capacity</span><span class="tk-fmt x">EXCEL</span></div><h3>Hiring Capacity &amp; Cost Model</h3><p class="q">Can our recruiting team deliver the plan, and what will it cost?</p><ul><li>Recruiters needed and roles open at once</li><li>Hiring funnel: applicants, screens, interviews, offers</li><li>Total cost and cost per hire, by quarter</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-hire-p" onclick="tkDownload('hire',true)" disabled>Download pre-filled</button><button id="tk-hire-b" onclick="tkDownload('hire',false)">Blank template</button></div></div>
+      <div class="tk core"><div class="tk-top"><span class="tk-step">Step 5 · Where to hire</span><span class="tk-fmt x">EXCEL</span></div><h3>Location Strategy Scorecard</h3><p class="q">Which cities give us the best mix of cost, talent and speed?</p><ul><li>Up to 10 cities scored side by side</li><li>Adjustable weights for cost, supply, competition, speed and growth</li><li>Pre-fills your city plus the best comparable markets</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-loc-p" onclick="tkDownload('loc',true)" disabled>Download pre-filled</button><button id="tk-loc-b" onclick="tkDownload('loc',false)">Blank template</button></div></div>
+      <div class="tk core"><div class="tk-top"><span class="tk-step">Step 5 · What to pay</span><span class="tk-fmt x">EXCEL</span></div><h3>Pay Band Builder</h3><p class="q">What should our pay ranges be, and who is outside them?</p><ul><li>Bands built from market P25 / P50 / P75</li><li>Compa-ratio and in/out-of-band status for every employee</li><li>Merit pool and cost to bring people to minimum</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-pay-p" onclick="tkDownload('pay',true)" disabled>Download pre-filled</button><button id="tk-pay-b" onclick="tkDownload('pay',false)">Blank template</button></div></div>
+      <div class="tk"><div class="tk-top"><span class="tk-step">Step 6 · Align leadership</span><span class="tk-fmt p">PDF</span></div><h3>Workforce Strategy on a Page</h3><p class="q">The whole plan on one page your leadership team can sign off.</p><ul><li>Nine-box layout from priorities to decisions</li><li>Fillable on screen or print-ready</li><li>Market snapshot and KPIs pre-filled from your search</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-page-p" onclick="tkDownload('page',true)" disabled>Download pre-filled</button><button id="tk-page-b" onclick="tkDownload('page',false)">Blank template</button></div></div>
+      <div class="tk wide"><div class="tk-top"><span class="tk-step">Step 6 · Track and adjust</span><span class="tk-fmt x">EXCEL</span></div><h3>Quarterly Workforce Review</h3><p class="q">Are we on track, and what needs to change this quarter?</p><ul><li>12 workforce KPIs with on-track / off-track status</li><li>Targets pre-set from market benchmarks</li><li>60-minute leadership review agenda</li></ul><div class="tk-btns"><button class="tk-pre" id="tk-qbr-p" onclick="tkDownload('qbr',true)" disabled>Download pre-filled</button><button id="tk-qbr-b" onclick="tkDownload('qbr',false)">Blank template</button></div></div>
+    </div>
+    <p class="tk-note">Templates are built in your browser. Nothing you type into them is sent to us. Excel files work in Microsoft Excel, Google Sheets and Numbers.</p>
+  </div>
+</section>
 <!-- ENTERPRISE -->
 <section class="sec" id="enterprise">
   <div class="wrap">
@@ -851,7 +963,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080E1F}
       </div>
       <div><h5>Solutions</h5><a href="#industries">Industries</a><a href="#solutions">Workforce Strategy</a><a href="#solutions">Competitor Analysis</a><a href="#solutions">Location Strategy</a></div>
       <div><h5>Platform</h5><a href="#platform">Market Intelligence</a><a href="#platform">Command Center</a><a href="#platform">Strategy Simulator</a></div>
-      <div><h5>Resources</h5><a href="#data">Data Sources &amp; Methodology</a><a href="#platform">Salary Benchmarks</a><a href="#platform">Hiring Trends</a><a href="#industries">Industry Profiles</a></div>
+      <div><h5>Resources</h5><a href="#toolkit">Workforce Strategy Toolkit</a><a href="#data">Data Sources &amp; Methodology</a><a href="#platform">Salary Benchmarks</a><a href="#platform">Hiring Trends</a><a href="#industries">Industry Profiles</a></div>
       <div><h5>Company</h5><a href="#company">About</a><a href="#contact">Contact us</a><a href="#" onclick="openModal('m-privacy');return false">Privacy &amp; Cookies</a><a href="#" onclick="openCookiePrefs();return false">Cookie Settings</a><a href="#" onclick="openModal('m-disclaimer');return false">Disclaimer</a></div>
     </div>
     <div class="disc"><b>Informational use only.</b> The Global Workforce Grid compiles open-source, publicly available labor-market and compensation data and does not use proprietary or confidential information. Where public data is incomplete, figures are estimated or modeled and may differ from actual market conditions. All content is provided &ldquo;as is&rdquo; for general informational purposes, without warranties of any kind, and does not constitute legal, financial, tax, compensation or employment advice. Do not rely on it as the sole basis for hiring, pay or business decisions; validate against your own sources and qualified advisors. Global Workforce Grid is not liable for any loss arising from use of this information. Company names are shown for illustration and do not imply endorsement or affiliation. <a href="#" onclick="openModal('m-disclaimer');return false">Full disclaimer</a></div>
@@ -998,7 +1110,7 @@ var MI_DATA={
     "london":[0.95,1,"London","EMEA"],"dublin":[0.88,2,"Dublin","EMEA"],"amsterdam":[0.86,2,"Amsterdam","EMEA"],"berlin":[0.78,2,"Berlin","EMEA"],"munich":[0.84,2,"Munich","EMEA"],"paris":[0.82,2,"Paris","EMEA"],
     "zurich":[1.15,1,"Zurich","EMEA"],"stockholm":[0.78,2,"Stockholm","EMEA"],"tel aviv":[0.92,2,"Tel Aviv","EMEA"],"madrid":[0.62,3,"Madrid","EMEA"],"barcelona":[0.62,3,"Barcelona","EMEA"],"warsaw":[0.55,3,"Warsaw","EMEA"],
     "prague":[0.54,3,"Prague","EMEA"],"bucharest":[0.45,3,"Bucharest","EMEA"],"lisbon":[0.55,3,"Lisbon","EMEA"],"dubai":[0.9,2,"Dubai","EMEA"],"reading":[0.82,3,"Reading","EMEA"],"manchester":[0.78,3,"Manchester","EMEA"],"edinburgh":[0.78,3,"Edinburgh","EMEA"],"cairo":[0.22,3,"Cairo","EMEA"],"johannesburg":[0.4,3,"Johannesburg","EMEA"],
-    "bengaluru":[0.32,2,"Bengaluru","APJ"],"bangalore":[0.32,2,"Bengaluru","APJ"],"hyderabad":[0.3,2,"Hyderabad","APJ"],"pune":[0.27,3,"Pune","APJ"],"chennai":[0.27,3,"Chennai","APJ"],"gurgaon":[0.3,3,"Gurugram","APJ"],"gurugram":[0.3,3,"Gurugram","APJ"],"mumbai":[0.31,3,"Mumbai","APJ"],
+    "bengaluru":[0.19,2,"Bengaluru","APJ"],"bangalore":[0.19,2,"Bengaluru","APJ"],"hyderabad":[0.18,2,"Hyderabad","APJ"],"pune":[0.165,3,"Pune","APJ"],"chennai":[0.16,3,"Chennai","APJ"],"gurgaon":[0.18,3,"Gurugram","APJ"],"gurugram":[0.18,3,"Gurugram","APJ"],"mumbai":[0.185,3,"Mumbai","APJ"],"bombay":[0.185,3,"Mumbai","APJ"],"noida":[0.17,3,"Noida","APJ"],"greater noida":[0.17,3,"Noida","APJ"],"new delhi":[0.17,3,"New Delhi","APJ"],"delhi":[0.17,3,"New Delhi","APJ"],"kolkata":[0.135,3,"Kolkata","APJ"],"calcutta":[0.135,3,"Kolkata","APJ"],"ahmedabad":[0.14,3,"Ahmedabad","APJ"],"gandhinagar":[0.14,3,"Ahmedabad","APJ"],"kochi":[0.13,3,"Kochi","APJ"],"cochin":[0.13,3,"Kochi","APJ"],"coimbatore":[0.125,3,"Coimbatore","APJ"],"thiruvananthapuram":[0.125,3,"Thiruvananthapuram","APJ"],"trivandrum":[0.125,3,"Thiruvananthapuram","APJ"],"jaipur":[0.125,3,"Jaipur","APJ"],"chandigarh":[0.13,3,"Chandigarh","APJ"],"mohali":[0.13,3,"Chandigarh","APJ"],"indore":[0.12,3,"Indore","APJ"],"mysuru":[0.125,3,"Mysuru","APJ"],"mysore":[0.125,3,"Mysuru","APJ"],"bhubaneswar":[0.12,3,"Bhubaneswar","APJ"],"vadodara":[0.125,3,"Vadodara","APJ"],"baroda":[0.125,3,"Vadodara","APJ"],"nagpur":[0.115,3,"Nagpur","APJ"],"visakhapatnam":[0.12,3,"Visakhapatnam","APJ"],"vizag":[0.12,3,"Visakhapatnam","APJ"],"lucknow":[0.115,3,"Lucknow","APJ"],
     "singapore":[0.92,1,"Singapore","APJ"],"tokyo":[0.78,1,"Tokyo","APJ"],"seoul":[0.7,2,"Seoul","APJ"],"sydney":[0.85,2,"Sydney","APJ"],"melbourne":[0.82,2,"Melbourne","APJ"],"hong kong":[0.9,2,"Hong Kong","APJ"],
     "shanghai":[0.58,2,"Shanghai","APJ"],"manila":[0.24,3,"Manila","APJ"],"kuala lumpur":[0.35,3,"Kuala Lumpur","APJ"],"taipei":[0.55,2,"Taipei","APJ"],"hsinchu":[0.55,2,"Hsinchu","APJ"],
     "remote":[1.0,2,"Remote (US)","Americas"],"national":[1.0,2,"US National","Americas"]
@@ -1283,7 +1395,7 @@ function profile(id,io){
   var r=RDEF[+id],ov=!!(io&&IND[io]&&!r.ind),ei=r.ind||(ov?io:null),SRC=r.ind?IND[r.ind]:r.fn?FUNCS[r.fn]:null,I=ei?IND[ei]:SRC,rt=r.type||'p';
   var p={id:String(id),label:r.label,ind:ei,fn:r.fn||null,ov:ov,I:I,type:r.fam?(['swe','ai'].indexOf(r.fam)>-1?'p':'x'):(rt==='i'?'p':rt),ps:rt==='i'||(!!r.all&&r.fn==='ps'),fam:r.fam,all:!!r.all,mix:r.mix||null};
   if(r.all){
-    p.salNat=(SRC.rep?SRC.rep.map(function(n){return SRC.roles.filter(function(z){return z[0]===n})[0]}):SRC.roles.filter(function(z){return !z[4]}).slice(0,8)).map(function(z){var m=z[2],o={lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
+    p.salNat=(SRC.rep?SRC.rep.map(function(n){return SRC.roles.filter(function(z){return z[0]===n})[0]}):SRC.roles.filter(function(z){return !z[4]}).slice(0,8)).map(function(z){var m=z[2],o={t:z[1]==='i'?'p':z[1],lvl:z[0],entry:Math.round(m*.78),mid:m,high:Math.round(m*1.38),eq:z[1]==='x'?'0.2–1%':(z[1]==='p'||z[1]==='i')?'0–0.1%':'—'};
       if(z[1]==='s'&&z[5]){o.ote=Math.round(m/(z[5]/100));o.mix=z[5]+'/'+(100-z[5])}return o});
     p.openings=function(t){return D[t].openings.all*SRC.share[t-1]*2.5};p.bonus='Varies by role';p.type=r.fn==='sales'?'s':'p';
   }else if(r.fam&&ROLE_PAY[r.label]){
@@ -1329,8 +1441,27 @@ function findCity(q){
   var lbl=q.split(",")[0].trim();lbl=lbl.replace(/\b\w/g,function(m){return m.toUpperCase()});
   return {key:cl,mult:0.92,tier:3,label:lbl,region:"Regional",known:false};
 }
-function money(k){return k>=1000?"$"+(k/1000).toFixed(2).replace(/0$/,"")+"M":"$"+Math.round(k)+"K"}
-function adj(k,m){return Math.round(k*m/5)*5}
+function money(k){return k>=1000?"$"+(k/1000).toFixed(2).replace(/0$/,"")+"M":k<10?"$"+(Math.round(k*10)/10)+"K":"$"+Math.round(k)+"K"}
+function adj(k,m){var v=k*m;return v>=100?Math.round(v/5)*5:v>=20?Math.round(v):Math.round(v*10)/10}
+/* India refresh (Dec 2026): city multipliers are calibrated for professional roles; executive and frontline pay sit at
+   different ratios to the US than professional pay, so each role type gets its own factor. Sources: Aon India Salary
+   Increase Survey (Oct 2026: 9.0% in 2026, 9.1% projected for 2027, 18% attrition), public salary data. */
+var TYPE_PAY={IN:{x:1.9,f:0.25}};
+var FX={INR:92.2};   /* US$1 = Rs 92.2 (Bank of England reference rate, 14 Dec 2026) */
+var CITY_SIZE={"Bengaluru":1.25,"Hyderabad":.9,"Pune":.75,"Chennai":.75,"Gurugram":.65,"Mumbai":.85,"Noida":.55,"New Delhi":.6,"Kolkata":.45,"Ahmedabad":.4,"Kochi":.22,"Coimbatore":.22,"Thiruvananthapuram":.18,"Jaipur":.22,"Chandigarh":.22,"Indore":.22,"Mysuru":.12,"Bhubaneswar":.2,"Vadodara":.14,"Nagpur":.15,"Visakhapatnam":.14,"Lucknow":.18};
+function cityCC(c){return CITY_COUNTRY[CITY_ALIAS[c.label]||c.label]||(isUS(c)?'US':'')}
+/* In India, pay for globally traded skills (technology, sales, finance) sits much closer to US levels than pay for
+   locally priced work, so professional pay is scaled by the role's US pay level; healthcare professions are lower again. */
+function payMult(c,type,usMid,ind){var cc=cityCC(c),f=TYPE_PAY[cc]&&TYPE_PAY[cc][type],m=c.mult*(f||1);
+  if(cc==='IN'&&type!=='x'&&type!=='f'&&usMid){m*=0.25+0.75*Math.max(0,Math.min(1,(usMid-45)/105));if(ind==='health')m*=0.5}
+  return m}
+function bonusMid(b,type){var m=/(\d+)\s*[–-]\s*(\d+)%/.exec(b||'');return m?(+m[1]+ +m[2])/200:type==='f'?0.05:type==='x'?0.3:0.12}
+/* Pay basis shown to users: OTE for sales, CTC in India, total comp elsewhere. */
+function compBasis(x){if(x.sal.some(function(r){return r.ote}))return {k:'ote',s:'OTE',l:'On-target earnings (OTE)',d:'base plus commission or incentive at 100% of quota'};
+  if(x.cc==='IN')return {k:'ctc',s:'CTC',l:'Cost to company (CTC)',d:'fixed pay, target variable pay and employer retirement contributions (PF, gratuity), as quoted in India'};
+  return {k:'tc',s:'Total comp',l:'Total compensation',d:'base pay plus target annual bonus'}}
+function inrP(k){return inr(k).replace('₹','INR ')}
+function inr(k){var l=k*1000*FX.INR/1e5;return '₹'+(l>=100?(l/100).toFixed(2).replace(/0$/,'')+' Cr':(l>=10?Math.round(l):l.toFixed(1))+' LPA')}
 
 /* ===================== ENGINE ===================== */
 var CTX=null;
@@ -1338,7 +1469,8 @@ function build(cityQ,roleKey,roleLabel,io){
   var P=profile(roleKey,io);roleKey=P.id;
   var c=findCity(cityQ),t=c.tier,d=MI_DATA.demand[t],seed=hash(c.key+roleKey+(P.ov?P.ind:'')),I=P.I;
   var regionScale=c.region==="Americas"?1:c.region==="EMEA"?0.72:0.85;
-  var openings=Math.max(12,Math.round(P.openings(t)*jit(seed,1,.12)*(c.known?regionScale:0.6)));
+  var cc=cityCC(c),size=CITY_SIZE[c.label]||1;
+  var openings=Math.max(12,Math.round(P.openings(t)*jit(seed,1,.12)*(c.known?regionScale:0.6)*size));
   var passive=clamp(Math.round(d.passive*jit(seed,2,.04)*(P.type==='f'?0.72:1)),35,90);
   var talentScore=clamp(Math.round((t===1?82:t===2?61:44)*jit(seed,3,.06)*(P.type==='f'?1.08:1)),20,98);
   var competition=clamp(Math.round((t===1?91:t===2?72:55)*jit(seed,4,.05)),20,99);
@@ -1346,7 +1478,9 @@ function build(cityQ,roleKey,roleLabel,io){
   var days=Math.round(d.avgDaysOpen*jit(seed,6,.08)*(P.type==='f'?0.55:P.type==='x'?1.25:1));
   var poolDiv=t===1?0.28:t===2?0.22:0.18;
   var pool=Math.round(openings/poolDiv*(roleKey==="all"?1:1.15));
-  var sal=P.salNat.map(function(r){return {lvl:r.lvl,entry:adj(r.entry,c.mult),mid:adj(r.mid,c.mult),high:adj(r.high,c.mult),eq:r.eq,ote:r.ote?adj(r.ote,c.mult):0,mix:r.mix||''}});
+  var bm=bonusMid(P.bonus,P.type);
+  var sal=P.salNat.map(function(r){var m=payMult(c,r.t||P.type,r.mid,P.ind),o={lvl:r.lvl,entry:adj(r.entry,m),mid:adj(r.mid,m),high:adj(r.high,m),eq:r.eq,ote:r.ote?adj(r.ote,m):0,mix:r.mix||''};
+    var b=r.t?bonusMid('',r.t):bm;o.tc=o.ote||adj(r.mid*(1+b+(cc==='IN'?0.07:0)),m);return o});
   var medRow=sal[Math.floor(sal.length/2)],topRow=sal[0];
   var oppScore=Math.min(100,Math.round(talentScore*.25+(100-competition)*.2+passive*.2+(t===1?80:t===2?65:50)*.2+(t===1?80:t===2?70:55)*.15));
   var wj=Math.round((jit(seed,7,.1)-1)*20),wm;
@@ -1379,7 +1513,7 @@ function build(cityQ,roleKey,roleLabel,io){
   ];
   var penBase=t===1?12.4:t===2?9.6:6.8,pen=Math.round(penBase*clamp(P.remote/88,.1,1.1)*10)/10;
   return {p:P,city:c,tier:t,role:roleKey,roleLabel:P.label+(P.ov?' · '+P.I.s:''),seed:seed,openings:openings,passive:passive,talentScore:talentScore,competition:competition,
-    growth:growth,days:days,pool:pool,sal:sal,medRow:medRow,topRow:topRow,oppScore:oppScore,wm:wm,roleOpen:roleOpen,demandTitle:demandTitle,talentRows:talentRows,pen:pen,
+    growth:growth,days:days,pool:pool,sal:sal,cc:cc,medRow:medRow,topRow:topRow,oppScore:oppScore,wm:wm,roleOpen:roleOpen,demandTitle:demandTitle,talentRows:talentRows,pen:pen,
     companies:marketCompanies(c,P,t),perks:P.perks||((P.type==='f'||(P.all&&I&&I.wm[2]>=60))?FRONTLINE_PERKS:MI_DATA.perks[t]),skills:P.skills,
     difficulty:Math.round(competition*.85),availability:Math.min(99,Math.round(100-competition*.6))};
 }
@@ -1453,6 +1587,22 @@ var CITY_COS={
 "Edinburgh":"NatWest|fin;Lloyds Banking Group|fin;abrdn|fin;Baillie Gifford|fin;Scottish Widows|fin;Skyscanner|tech;FanDuel|tech;Amazon|tech;Leonardo UK|aero;NHS Lothian|health;University of Edinburgh|edu",
 "Cairo":"Commercial International Bank|fin;National Bank of Egypt|fin;Banque Misr|fin;Fawry|fin,tech;Valeo|tech,mfg;Telecom Egypt|care;Vodafone Egypt|care;EGPC|energy;EgyptAir|aero;Orascom Construction|constr;Talaat Moustafa Group|constr;Juhayna|agri;Cleopatra Hospitals|health;Cairo University|edu",
 "Johannesburg":"Standard Bank|fin;FirstRand|fin;Absa|fin;Nedbank|fin;Discovery|fin,health;MTN|care;Vodacom|care;Anglo American|energy;Sasol|energy;Eskom|energy;Netcare|health;Life Healthcare|health;Bidvest|logi;South African Airways|aero;Deloitte|cons",
+"Noida":"HCLTech|tech,cons;Adobe|tech;Microsoft India Development Center (Noida)|tech;Samsung R&D Institute India|tech;Paytm|fin,tech;Barclays (Noida)|fin;Genpact|cons;EXL|cons;Times Internet|mktg,tech;Samsung Electronics (Noida factory)|mfg;LG Electronics India (Greater Noida)|mfg;Fortis Hospital Noida|health;Jaypee Hospital|health;Amity University|edu;Haldiram's|agri",
+"New Delhi":"NTPC|energy;Indian Oil Corporation|energy;GAIL|energy;Hero MotoCorp|mfg;AIIMS New Delhi|health;Max Healthcare|health;Indraprastha Apollo Hospital|health;Delhi Metro Rail Corporation|logi;University of Delhi|edu;IIT Delhi|edu;NDTV|mktg;HT Media (Hindustan Times)|mktg;The Leela Palace New Delhi|hosp;Taj Palace New Delhi|hosp;Punjab National Bank|fin",
+"Kolkata":"ITC Limited|agri,retail,hosp;TCS (Kolkata)|tech,cons;Cognizant (Kolkata)|tech,cons;Wipro (Kolkata)|tech,cons;PwC Acceleration Center Kolkata|cons;Britannia Industries|agri;Emami|retail,mfg;Exide Industries|mfg;Garden Reach Shipbuilders & Engineers|mfg;CESC|energy;Coal India|energy;Bandhan Bank|fin;UCO Bank|fin;Apollo Multispecialty Hospitals Kolkata|health;IIM Calcutta|edu;Jadavpur University|edu;ABP Group|mktg;The Park Hotels (Apeejay Surrendra)|hosp;Syama Prasad Mookerjee Port|logi",
+"Ahmedabad":"Adani Group|energy,logi,constr;Torrent Pharmaceuticals|health;Zydus Lifesciences|health;Intas Pharmaceuticals|health;Torrent Power|energy;Nirma|mfg,retail;Arvind Limited|mfg,retail;TCS Gandhinagar (Garima Park)|tech,cons;Tata Motors (Sanand)|mfg;Amul (GCMMF)|agri;Apollo Hospitals Ahmedabad|health;IIM Ahmedabad|edu;Ahmedabad University|edu;Divya Bhaskar|mktg",
+"Kochi":"Cochin Shipyard|mfg,logi;BPCL Kochi Refinery|energy;UST (Kochi)|tech;TCS (Kochi)|tech,cons;Cognizant (Kochi)|tech,cons;Wipro (Kochi)|tech,cons;Federal Bank|fin;Muthoot Finance|fin;Aster Medcity|health;Amrita Hospital Kochi|health;Cochin International Airport (CIAL)|aero,logi;DP World Cochin|logi;Lulu Group (Lulu Mall Kochi)|retail;Taj Malabar Resort & Spa|hosp;Cochin University of Science and Technology|edu",
+"Coimbatore":"Bosch Global Software Technologies (Coimbatore)|tech;Cognizant (Coimbatore)|tech,cons;TCS (Coimbatore)|tech,cons;Lakshmi Machine Works|mfg;ELGI Equipments|mfg;Pricol|mfg;Roots Industries|mfg;KG Hospital|health;Kovai Medical Center and Hospital|health;PSG College of Technology|edu;Amrita Vishwa Vidyapeetham|edu",
+"Thiruvananthapuram":"UST|tech;IBS Software|tech;TCS (Technopark)|tech,cons;Infosys (Thiruvananthapuram)|tech,cons;Vikram Sarabhai Space Centre (ISRO)|aero;BrahMos Aerospace Thiruvananthapuram|aero;Trivandrum International Airport|aero,logi;KIMSHEALTH|health;Sree Chitra Tirunal Institute|health;University of Kerala|edu;IIST|edu;Kerala State Electricity Board|energy;Lulu Mall Thiruvananthapuram|retail",
+"Jaipur":"Genpact (Jaipur)|cons;Infosys (Jaipur)|tech,cons;AU Small Finance Bank|fin;Jaipur Rugs|mfg,retail;Fortis Escorts Hospital Jaipur|health;Mahatma Gandhi Hospital|health;MNIT Jaipur|edu;Manipal University Jaipur|edu;Rambagh Palace (Taj)|hosp;ITC Rajputana|hosp;Fairmont Jaipur|hosp;Rajasthan Patrika|mktg;Jaipur Vidyut Vitran Nigam|energy",
+"Chandigarh":"Infosys (Mohali)|tech,cons;Quark|tech;Tech Mahindra (Chandigarh)|tech,cons;PGIMER|health;Fortis Hospital Mohali|health;Panjab University|edu;Chitkara University|edu;Swaraj Tractors (Mahindra)|mfg,agri;Taj Chandigarh|hosp",
+"Indore":"TCS (Indore)|tech,cons;Infosys (Indore)|tech,cons;Impetus Technologies|tech;Yash Technologies|tech;Force Motors (Pithampur)|mfg;VE Commercial Vehicles (Eicher, Pithampur)|mfg;Bombay Hospital Indore|health;IIM Indore|edu;IIT Indore|edu",
+"Mysuru":"Infosys Global Education Centre|tech,edu;BEML (Mysuru)|mfg;TVS Motor (Mysuru plant)|mfg;Automotive Axles|mfg;University of Mysore|edu;JSS Hospital|health",
+"Bhubaneswar":"TCS (Bhubaneswar)|tech,cons;Infosys (Bhubaneswar)|tech,cons;NALCO|mfg,energy;AIIMS Bhubaneswar|health;KIIT University|edu;IIT Bhubaneswar|edu;Mayfair Hotels & Resorts|hosp",
+"Vadodara":"Bank of Baroda|fin;Alstom (Savli)|mfg;MG Motor India (Halol)|mfg;Tata Advanced Systems – Airbus C295 Final Assembly Line|aero;GSFC|energy,agri;Indian Oil Gujarat Refinery|energy;Sun Pharma (Vadodara R&D)|health;Maharaja Sayajirao University|edu",
+"Nagpur":"TCS (Nagpur)|tech,cons;HCLTech (Nagpur)|tech,cons;Infosys (Nagpur)|tech,cons;Mahindra & Mahindra (Nagpur plant)|mfg,agri;Haldiram's (Nagpur)|agri;Dinshaw's Dairy Foods|agri;AI Engineering Services MRO (Nagpur)|aero;Western Coalfields|energy;AIIMS Nagpur|health;VNIT Nagpur|edu",
+"Visakhapatnam":"Rashtriya Ispat Nigam (Vizag Steel)|mfg;HPCL Visakh Refinery|energy;NTPC Simhadri|energy;Visakhapatnam Port Authority|logi;Hindustan Shipyard|mfg;Tech Mahindra (Visakhapatnam)|tech,cons;Andhra University|edu",
+"Lucknow":"HCLTech (Lucknow)|tech,cons;TCS (Lucknow)|tech,cons;Tata Motors (Lucknow plant)|mfg;HAL Accessories Division (Lucknow)|aero;SGPGIMS|health;King George's Medical University|health,edu;University of Lucknow|edu;Taj Mahal Lucknow|hosp",
 "Bengaluru":"Infosys|tech,cons;Wipro|tech,cons;TCS|tech,cons;Accenture|cons;Google|tech;Microsoft|tech;Amazon|tech,retail;Flipkart|retail,tech;Swiggy|tech,logi;Goldman Sachs|fin;JPMorgan Chase|fin;HAL|aero;ISRO|aero;Biocon|health;Narayana Health|health;Manipal Hospitals|health;Toyota Kirloskar|mfg;Bosch|mfg;IISc|edu;Ola|tech,logi;Prestige Group|constr;Britannia Industries|agri",
 "Hyderabad":"Microsoft|tech;Google|tech;Amazon|tech;Apple|tech;Cyient|tech,aero;Deloitte|cons;TCS|cons,tech;Wells Fargo|fin;Novartis|health;Dr. Reddy's|health;Bharat Biotech|health;Aurobindo Pharma|health;Apollo Hospitals|health;Tata Advanced Systems|aero",
 "Pune":"TCS|tech,cons;Infosys|tech;Persistent Systems|tech;Accenture|cons;Barclays|fin;Bajaj Finserv|fin;Tata Motors|mfg;Bajaj Auto|mfg;Mercedes-Benz India|mfg;Volkswagen India|mfg;Bharat Forge|mfg,aero;Thermax|energy,mfg;Serum Institute of India|health;Ruby Hall Clinic|health;Symbiosis|edu",
@@ -1574,7 +1724,7 @@ function isUS(city){return city.region==='Americas'&&!NON_US_AMERICAS[city.label
    competitor list when few local employers in the searched industry are on file. Shown with a NATIONAL badge.
    Format: "Company|ind,ind|scope" where scope is empty (all benchmark metros in the country), "m" (major metros only,
    not the smaller markets in SMALL_METROS) or "@City/City" (only the listed metros). */
-var SMALL_METROS={"Huntsville":1,"Albuquerque":1,"Boise":1,"Waterloo":1,"Hsinchu":1,"Reading":1};
+var SMALL_METROS={"Huntsville":1,"Albuquerque":1,"Boise":1,"Waterloo":1,"Hsinchu":1,"Reading":1,"Kochi":1,"Coimbatore":1,"Thiruvananthapuram":1,"Jaipur":1,"Chandigarh":1,"Indore":1,"Mysuru":1,"Bhubaneswar":1,"Vadodara":1,"Nagpur":1,"Visakhapatnam":1,"Lucknow":1};
 var US_MAJOR="@San Francisco/Silicon Valley/New York/Seattle/Boston/Los Angeles/Washington, DC/Austin/Chicago/Atlanta/Dallas/Denver";
 var NAT_COS={
 US:"JPMorgan Chase|fin|m;Bank of America|fin|m;Wells Fargo|fin;Edward Jones|fin;State Farm|fin;Allstate|fin;Charles Schwab|fin|m;Fidelity Investments|fin|m;Morgan Stanley|fin|m;"+
@@ -1596,10 +1746,10 @@ GB:"HSBC UK|fin;Barclays|fin;Lloyds Banking Group|fin;NatWest Group|fin;Santande
   "NHS|health;BT Group|care;Vodafone UK|care;Virgin Media O2|care;Royal Mail|logi;DPD UK|logi;Whitbread (Premier Inn)|hosp;Compass Group UK|hosp;Greggs|hosp;Mitchells & Butlers|hosp|m;"+
   "British Airways|aero|m;easyJet|aero|m;Centrica (British Gas)|energy;BBC|mktg|@London/Manchester;ITV|mktg|@London/Manchester;Balfour Beatty|constr|m;Kier Group|constr|m;Morgan Sindall|constr|m",
 IE:"PTSB|fin;Tesco Ireland|retail;Dunnes Stores|retail;Musgrave (SuperValu)|retail;Dalata Hotel Group|hosp;Eir|care;Vodafone Ireland|care;Three Ireland|care;An Post|logi;daa (Dublin Airport)|aero,logi;ESB|energy;Bord Gáis Energy|energy;RTÉ|mktg;John Sisk & Son|constr;Diageo (Guinness)|agri;University College Dublin|edu",
-IN:"HDFC Bank|fin;ICICI Bank|fin;State Bank of India|fin;Axis Bank|fin;Kotak Mahindra Bank|fin;LIC|fin;TCS|tech,cons;Wipro|tech,cons;HCLTech|tech,cons;Cognizant|tech,cons;"+
+IN:"HDFC Bank|fin;ICICI Bank|fin;State Bank of India|fin;Axis Bank|fin;Kotak Mahindra Bank|fin;LIC|fin;TCS|tech,cons|m;Wipro|tech,cons|m;HCLTech|tech,cons|m;Cognizant|tech,cons|m;"+
   "Infosys|tech,cons|@Bengaluru/Hyderabad/Pune/Chennai/Mumbai;Tech Mahindra|tech,cons|@Bengaluru/Hyderabad/Pune/Chennai/Mumbai;Reliance Retail|retail;Flipkart|retail,logi;Amazon India|retail,logi;"+
-  "Avenue Supermarts (DMart)|retail|@Mumbai/Pune/Hyderabad/Bengaluru/Chennai;Reliance Jio|care;Bharti Airtel|care;Vodafone Idea|care;Delhivery|logi;Blue Dart|logi;Indian Hotels Company (Taj)|hosp;ITC Hotels|hosp;"+
-  "IndiGo|aero;Air India|aero;Larsen & Toubro|constr,cons;ITC Limited|agri,retail;Hindustan Unilever|agri,retail;The Times Group|mktg",
+  "Avenue Supermarts (DMart)|retail|@Mumbai/Pune/Hyderabad/Bengaluru/Chennai;Reliance Jio|care;Bharti Airtel|care;Vodafone Idea|care;Delhivery|logi;Blue Dart|logi;Indian Hotels Company (Taj)|hosp|m;ITC Hotels|hosp|m;"+
+  "IndiGo|aero;Air India|aero;Larsen & Toubro|constr,cons|m;ITC Limited|agri,retail|m;Hindustan Unilever|agri,retail|m;The Times Group|mktg",
 AU:"Commonwealth Bank|fin;Westpac|fin;NAB|fin;ANZ|fin;Macquarie|fin;Woolworths Group|retail;Coles|retail;Wesfarmers (Bunnings, Kmart)|retail;Telstra|care;Optus|care;Australia Post|logi;Toll Group|logi;"+
   "Qantas|aero;Virgin Australia|aero;Lendlease|constr;CIMIC|constr;Ramsay Health Care|health;Healthscope|health;AGL Energy|energy;Origin Energy|energy;Nine Entertainment|mktg;Seven West Media|mktg",
 MX:"BBVA México|fin;Banorte|fin;Santander México|fin;Banamex|fin;Walmart de México|retail;Liverpool|retail;OXXO (FEMSA)|retail;Soriana|retail;Telcel (América Móvil)|care;AT&T México|care;"+
@@ -1611,9 +1761,9 @@ var GLOBAL_COS="Deloitte|cons|m;PwC|cons|m;EY|cons|m;KPMG|cons|m;Accenture|cons|
 var CITY_COUNTRY={"Toronto":"CA","Vancouver":"CA","Montreal":"CA","Ottawa":"CA","Waterloo":"CA","Mexico City":"MX","Guadalajara":"MX","São Paulo":"BR","Bogotá":"CO","Buenos Aires":"AR",
   "London":"GB","Reading":"GB","Manchester":"GB","Edinburgh":"GB","Dublin":"IE","Amsterdam":"NL","Berlin":"DE","Munich":"DE","Paris":"FR","Zurich":"CH","Stockholm":"SE","Tel Aviv":"IL",
   "Madrid":"ES","Barcelona":"ES","Warsaw":"PL","Prague":"CZ","Bucharest":"RO","Lisbon":"PT","Dubai":"AE","Cairo":"EG","Johannesburg":"ZA","Bengaluru":"IN","Hyderabad":"IN","Pune":"IN",
-  "Chennai":"IN","Gurugram":"IN","Mumbai":"IN","Singapore":"SG","Tokyo":"JP","Seoul":"KR","Sydney":"AU","Melbourne":"AU","Hong Kong":"HK","Shanghai":"CN","Manila":"PH","Kuala Lumpur":"MY","Taipei":"TW","Hsinchu":"TW"};
+  "Chennai":"IN","Gurugram":"IN","Mumbai":"IN","Noida":"IN","New Delhi":"IN","Kolkata":"IN","Ahmedabad":"IN","Kochi":"IN","Coimbatore":"IN","Thiruvananthapuram":"IN","Jaipur":"IN","Chandigarh":"IN","Indore":"IN","Mysuru":"IN","Bhubaneswar":"IN","Vadodara":"IN","Nagpur":"IN","Visakhapatnam":"IN","Lucknow":"IN","Singapore":"SG","Tokyo":"JP","Seoul":"KR","Sydney":"AU","Melbourne":"AU","Hong Kong":"HK","Shanghai":"CN","Manila":"PH","Kuala Lumpur":"MY","Taipei":"TW","Hsinchu":"TW"};
 var CITY_CC={"Toronto":"CA","Vancouver":"CA","Montreal":"CA","Ottawa":"CA","Waterloo":"CA","Mexico City":"MX","Guadalajara":"MX","London":"GB","Reading":"GB","Manchester":"GB","Edinburgh":"GB","Dublin":"IE",
-  "Berlin":"DE","Munich":"DE","Madrid":"ES","Barcelona":"ES","Bengaluru":"IN","Hyderabad":"IN","Pune":"IN","Chennai":"IN","Gurugram":"IN","Mumbai":"IN","Sydney":"AU","Melbourne":"AU"};
+  "Berlin":"DE","Munich":"DE","Madrid":"ES","Barcelona":"ES","Bengaluru":"IN","Hyderabad":"IN","Pune":"IN","Chennai":"IN","Gurugram":"IN","Mumbai":"IN","Noida":"IN","New Delhi":"IN","Kolkata":"IN","Ahmedabad":"IN","Kochi":"IN","Coimbatore":"IN","Thiruvananthapuram":"IN","Jaipur":"IN","Chandigarh":"IN","Indore":"IN","Mysuru":"IN","Bhubaneswar":"IN","Vadodara":"IN","Nagpur":"IN","Visakhapatnam":"IN","Lucknow":"IN","Sydney":"AU","Melbourne":"AU"};
 var COUNTRY_NAME={US:"the US",CA:"Canada",GB:"the UK",IE:"Ireland",IN:"India",AU:"Australia",MX:"Mexico",DE:"Germany",ES:"Spain"};
 function parseNat(s){return s.split(';').filter(Boolean).map(function(e){var p=e.split('|');return {n:p[0].trim(),inds:p[1].split(','),sc:p[2]||''}})}
 function natCos(city){
@@ -1637,8 +1787,8 @@ function marketCompanies(city,P,t){
 var LIVE_JOBS=true;
 var ADZ_CC={"Toronto":"ca","Vancouver":"ca","Montreal":"ca","Ottawa":"ca","Waterloo":"ca","Mexico City":"mx","Guadalajara":"mx","São Paulo":"br",
   "London":"gb","Reading":"gb","Manchester":"gb","Edinburgh":"gb","Amsterdam":"nl","Berlin":"de","Munich":"de","Paris":"fr","Zurich":"ch","Madrid":"es","Barcelona":"es","Warsaw":"pl",
-  "Johannesburg":"za","Bengaluru":"in","Hyderabad":"in","Pune":"in","Chennai":"in","Gurugram":"in","Mumbai":"in","Singapore":"sg","Sydney":"au","Melbourne":"au"};
-var ADZ_WHERE={"San Francisco Bay Area":"San Francisco","Silicon Valley":"San Jose","Washington, DC":"Washington, DC","Gurugram":"Gurgaon","Bengaluru":"Bangalore","Orange County":"Irvine"};
+  "Johannesburg":"za","Bengaluru":"in","Hyderabad":"in","Pune":"in","Chennai":"in","Gurugram":"in","Mumbai":"in","Noida":"in","New Delhi":"in","Kolkata":"in","Ahmedabad":"in","Kochi":"in","Coimbatore":"in","Thiruvananthapuram":"in","Jaipur":"in","Chandigarh":"in","Indore":"in","Mysuru":"in","Bhubaneswar":"in","Vadodara":"in","Nagpur":"in","Visakhapatnam":"in","Lucknow":"in","Singapore":"sg","Sydney":"au","Melbourne":"au"};
+var ADZ_WHERE={"San Francisco Bay Area":"San Francisco","Silicon Valley":"San Jose","Washington, DC":"Washington, DC","Gurugram":"Gurgaon","Bengaluru":"Bangalore","Orange County":"Irvine","New Delhi":"Delhi","Mysuru":"Mysore","Thiruvananthapuram":"Trivandrum","Visakhapatnam":"Visakhapatnam"};
 var ADZ_CAT={sales:'sales-jobs',hr:'hr-jobs',ps:'consultancy-jobs',tech:'it-jobs',fin:'accounting-finance-jobs',health:'healthcare-nursing-jobs',mfg:'manufacturing-jobs',aero:'engineering-jobs',retail:'retail-jobs',logi:'logistics-warehouse-jobs',
   hosp:'hospitality-catering-jobs',mktg:'pr-advertising-marketing-jobs',cons:'consultancy-jobs',edu:'teaching-jobs',energy:'energy-oil-gas-jobs',constr:'trade-construction-jobs',care:'social-work-jobs'};
 var ADZ_TITLE={"Head of AI / Principal AI Engineer":"AI Engineer","Staff ML Engineer":"Machine Learning Engineer","Applied AI Scientist":"AI Scientist","Principal / Staff Engineer":"Staff Engineer",
@@ -1686,7 +1836,109 @@ function applyLive(x,live){
 }
 
 /* ===================== RENDER: RESULTS ===================== */
-function miRun(){
+/* ===================== MULTI-CITY COMPARISON ===================== */
+var MI_CMP=[],CMP_CTX=null,CMP_MAX=5;
+function cmpDraw(){
+  var el=$('cmp-tags');if(!el)return;
+  el.innerHTML=MI_CMP.map(function(c,i){return '<span class="cmp-tag">'+esc(c)+'<button type="button" aria-label="Remove '+esc(c)+'" onclick="cmpRemove('+i+')">&times;</button></span>'}).join('');
+  var left=CMP_MAX-1-MI_CMP.length,inp=$('cmp-in');
+  if(inp){inp.disabled=left<=0;inp.placeholder=left<=0?'Comparison is full':MI_CMP.length?'+ Add another city':'+ Add a city to compare'}
+  $('cmp-h').textContent=MI_CMP.length?'Comparing '+(MI_CMP.length+1)+' cities. Press Analyze Market to compare.':'Add up to '+(CMP_MAX-1)+' cities to compare side by side.';
+  $('mi-btn').innerHTML=MI_CMP.length?'Compare Markets &rarr;':'Analyze Market &rarr;';
+}
+function cmpAdd(label){
+  var c=findCity(label),l=c.label,main=$('mi-city').value.trim();
+  if(!main){$('mi-city').value=l;cmpDraw();return}
+  if(findCity(main).label===l||MI_CMP.indexOf(l)>-1){toast(l+' is already in the comparison.');return}
+  if(MI_CMP.length>=CMP_MAX-1){toast('You can compare up to '+CMP_MAX+' cities.');return}
+  MI_CMP.push(l);cmpDraw();
+}
+function cmpRemove(i){MI_CMP.splice(i,1);cmpDraw()}
+function cmpSet(main,list){$('mi-city').value=main;MI_CMP=list.slice(0,CMP_MAX-1);cmpDraw()}
+function cmpBasisLabel(xs){var s={};xs.forEach(function(x){s[compBasis(x).s]=1});return Object.keys(s).join(' / ')}
+function miCompare(cities,roleKey,roleLabel,io){
+  var el=$('mi-results');
+  el.innerHTML='<div class="loading"><div class="spin"></div>Comparing '+cities.length+' talent markets…</div>';
+  track('market_compare',{search_cities:cities.join(' | '),city_count:cities.length,search_role:roleLabel,search_industry:io?IND[io].s:'All industries'});
+  var _t0=Date.now();
+  Promise.all(cities.map(function(c){return fetchLive(findCity(c),profile(roleKey,io)).catch(function(){return null})})).then(function(lives){setTimeout(function(){
+    var xs=cities.map(function(c,i){var x=build(c,roleKey,roleLabel,io);if(lives[i])applyLive(x,lives[i]);return x});
+    CTX=xs[0];CMP_CTX={cities:xs.map(function(x){return x.city.label}),xs:xs,role:roleKey,label:roleLabel,io:io};try{tkRefresh()}catch(e){}
+    el.innerHTML=cmpHtml(xs);
+    el.querySelectorAll('[data-full]').forEach(function(b){b.onclick=function(){$('mi-city').value=b.dataset.full;miRun(true)}});
+  },Math.max(0,700-(Date.now()-_t0)))});
+}
+function cmpRows(xs){
+  function tl(t){return t===1?'Major Tech Hub':t===2?'Growth Market':'Emerging Market'}
+  function pay(x,k){return money(k)+(x.cc==='IN'?'<small class="lc">'+inr(k)+'</small>':'')}
+  var mixed=xs.some(function(x){return compBasis(x).k!==compBasis(xs[0]).k});
+  return [
+    ['Market type',function(x){return tl(x.tier)},null,null],
+    ['Median '+cmpBasisLabel(xs)+' (P50)',function(x){return pay(x,x.medRow.tc)+(mixed?'<small class="lc">'+compBasis(x).s+'</small>':'')},function(x){return x.medRow.tc},'low'],
+    ['Base pay (P50)',function(x){return pay(x,x.medRow.mid)},function(x){return x.medRow.mid},'low'],
+    ['Pay vs US national',function(x){var d=Math.round((x.sal[0].mid/x.p.salNat[0].mid-1)*100);return (d>=0?'+':'')+d+'%'},null,null],
+    ['Talent pool',function(x){return fmt(x.pool)},function(x){return x.pool},'high'],
+    ['Open positions',function(x){return fmt(x.openings)+(x.live?'<small class="lc">LIVE</small>':'<small class="lc">MODELED</small>')},null,null],
+    ['Avg days to fill',function(x){return x.days+' days'},function(x){return x.days},'low'],
+    ['Competition for talent',function(x){return x.competition+'/100'},function(x){return x.competition},'low'],
+    ['Hiring difficulty',function(x){return x.difficulty+'/100'},function(x){return x.difficulty},'low'],
+    ['Talent availability',function(x){return x.talentScore+'/100'},function(x){return x.talentScore},'high'],
+    ['Passive talent',function(x){return x.passive+'%'},null,null],
+    ['Demand growth (YoY)',function(x){return (x.growth>=0?'+':'')+x.growth+'%'},function(x){return x.growth},'high'],
+    ['Work mode (remote / hybrid / on-site)',function(x){return x.wm.remote+' / '+x.wm.hybrid+' / '+x.wm.office+'%'},null,null],
+    ['Opportunity score',function(x){return '<b>'+x.oppScore+'</b>/100'},function(x){return x.oppScore},'high'],
+    ['Top employers',function(x){return x.companies.slice(0,3).map(function(c){return esc(c.n)}).join('<br>')||'—'},null,null]
+  ];
+}
+function cmpBest(xs,f,dir){var v=xs.map(f),b=dir==='low'?Math.min.apply(null,v):Math.max.apply(null,v);return v.map(function(z){return z===b})}
+function cmpHtml(xs){
+  var role=plain(xs[0].roleLabel),rows=cmpRows(xs);
+  function pick(f,dir){var bi=cmpBest(xs,f,dir).indexOf(true);return esc(xs[bi].city.label)}
+  var h='<div class="pn cmp-head"><div><div class="lbl" style="margin-bottom:4px">Market comparison</div><b>'+esc(role)+' &middot; '+xs.length+' cities</b>'+(xs[0].p.ov&&xs[0].p.I?'<small> in '+esc(xs[0].p.I.s)+'</small>':'')+'</div>'+
+    '<div class="ex-btns"><button class="btn btn-primary" id="btn-cmpx" onclick="exportCompareXLSX()">Download comparison (Excel)</button><button class="btn btn-ghost" onclick="document.getElementById(\'toolkit\').scrollIntoView({behavior:\'smooth\'})">Plan with these cities &rarr;</button></div></div>';
+  h+='<div class="cmp-wins">'+[['Lowest cost',pick(function(x){return x.medRow.tc},'low')],['Deepest talent pool',pick(function(x){return x.pool},'high')],['Fastest to hire',pick(function(x){return x.days},'low')],['Least competition',pick(function(x){return x.competition},'low')],['Best overall opportunity',pick(function(x){return x.oppScore},'high')]]
+    .map(function(w){return '<div><span>'+w[0]+'</span><b>'+w[1]+'</b></div>'}).join('')+'</div>';
+  h+='<div class="pn"><div class="pn-t">Side-by-side market view<span class="tag">BEST VALUE IN EACH ROW HIGHLIGHTED</span></div><div class="tbl-wrap"><table class="t cmp-t"><thead><tr><th>Measure</th>'+
+    xs.map(function(x){return '<th><b>'+esc(x.city.label)+'</b><small>'+esc(x.city.region)+(x.cc?' · '+x.cc:'')+'</small><button class="cmp-full" data-full="'+esc(x.city.label)+'">Full analysis &rarr;</button></th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){var best=r[2]?cmpBest(xs,r[2],r[3]):xs.map(function(){return false});
+    h+='<tr><td>'+esc(r[0])+'</td>'+xs.map(function(x,i){return '<td'+(best[i]&&xs.length>1?' class="best"':'')+'>'+r[1](x)+'</td>'}).join('')+'</tr>'});
+  h+='</tbody></table></div><div class="foot">USD unless noted'+(xs.some(function(x){return x.cc==='IN'})?'; ₹ LPA at ₹'+FX.INR+' per US$ (Dec 2026)':'')+'. Median pay is '+xs.map(function(x){return compBasis(x)}).filter(function(b,i,a){return a.map(function(z){return z.k}).indexOf(b.k)===i}).map(function(b){return '<b>'+b.s+'</b> ('+b.d+')'}).join('; ')+'. Highlighted cells show the lowest cost, deepest supply, fastest hiring, least competition or strongest opportunity. Open positions are LIVE where job-board data is available, otherwise MODELED.</div></div>';
+  var mxP=Math.max.apply(null,xs.map(function(x){return x.medRow.tc})),mxO=100,pal=["#38D6F5","#2EE6C5","#3B82F6","#8B7CFF","#F5B544"];
+  h+='<div class="g2"><div class="pn"><div class="pn-t">Median '+esc(cmpBasisLabel(xs))+' by city</div>'+bars(xs.map(function(x,i){return {n:x.city.label,v:money(x.medRow.tc)+(x.cc==='IN'?' · '+inr(x.medRow.tc):''),p:Math.max(4,Math.round(x.medRow.tc/mxP*100)),c:pal[i%5]}}))+'</div>'+
+    '<div class="pn"><div class="pn-t">Opportunity score by city</div>'+bars(xs.map(function(x,i){return {n:x.city.label,v:x.oppScore+'/100',p:x.oppScore,c:pal[i%5]}}))+'</div></div>';
+  h+='<div class="src">Comparison built from public sources: '+curSources().filter(function(s){return s[2]}).map(function(s){return esc(s[0].replace(/\s*\(.*?\)/g,''))}).join(', ')+' &middot; Updated Q4 2026 &middot; <a href="#data" style="color:var(--cyan)">How the data is built</a><br>Some figures are estimated where public data is limited. For informational use only. <a href="#" onclick="openModal(\'m-disclaimer\');return false" style="color:var(--cyan)">Disclaimer</a></div>';
+  return h;
+}
+function exportCompareXLSX(){
+  if(!CMP_CTX)return;var xs=CMP_CTX.xs;track('report_download',{file_type:'xlsx_compare',search_city:CMP_CTX.cities.join(' | '),search_role:plain(xs[0].roleLabel)});
+  setBusy('btn-cmpx',true,'Building Excel…');
+  loadLib('xlsx').then(function(){
+    var X=window.XLSX,wb=X.utils.book_new(),hdr=['Measure'].concat(xs.map(function(x){return x.city.label}));
+    var IN_=xs.some(function(x){return x.cc==='IN'});
+    var rows=[['Global Workforce Grid - Market Comparison'],['Role',plain(xs[0].roleLabel)],['Generated',new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})],[],hdr,
+      ['Country / region'].concat(xs.map(function(x){return (x.cc||'')+' '+x.city.region})),
+      ['Market type'].concat(xs.map(function(x){return x.tier===1?'Major Tech Hub':x.tier===2?'Growth Market':'Emerging Market'})),
+      ['Pay basis'].concat(xs.map(function(x){return compBasis(x).l})),
+      ['Median pay P50 (USD)'].concat(xs.map(function(x){return x.medRow.tc*1000})),
+      ['Base pay P50 (USD)'].concat(xs.map(function(x){return x.medRow.mid*1000}))]
+      .concat(IN_?[['Median pay P50 (INR lakh per annum)'].concat(xs.map(function(x){return x.cc==='IN'?Math.round(x.medRow.tc*1000*FX.INR/1e4)/10:''}))]:[])
+      .concat([['Talent pool'].concat(xs.map(function(x){return x.pool})),['Open positions'].concat(xs.map(function(x){return x.openings})),['Open positions source'].concat(xs.map(function(x){return x.live?'Live job boards':'Modeled'})),
+      ['Avg days to fill'].concat(xs.map(function(x){return x.days})),['Competition (0-100)'].concat(xs.map(function(x){return x.competition})),['Hiring difficulty (0-100)'].concat(xs.map(function(x){return x.difficulty})),
+      ['Talent availability (0-100)'].concat(xs.map(function(x){return x.talentScore})),['Passive talent (%)'].concat(xs.map(function(x){return x.passive})),['Demand growth YoY (%)'].concat(xs.map(function(x){return x.growth})),
+      ['Remote (%)'].concat(xs.map(function(x){return x.wm.remote})),['Hybrid (%)'].concat(xs.map(function(x){return x.wm.hybrid})),['On-site (%)'].concat(xs.map(function(x){return x.wm.office})),
+      ['Opportunity score (0-100)'].concat(xs.map(function(x){return x.oppScore})),['Top employers'].concat(xs.map(function(x){return x.companies.slice(0,5).map(function(c){return plain(c.n)}).join(', ')})),
+      [],['Pay basis definitions: OTE = base plus commission at 100% of quota; CTC = fixed + target variable + employer PF/gratuity (India); Total comp = base + target bonus.'+(IN_?' INR at '+FX.INR+' per US$ (Dec 2026).':'')],[DISCLAIMER]]);
+    var ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:36}].concat(xs.map(function(){return {wch:22}}));
+    [8,9].forEach(function(r){xs.forEach(function(x,i){var c=ws[X.utils.encode_cell({r:r,c:i+1})];if(c)c.z='$#,##0'})});
+    X.utils.book_append_sheet(wb,ws,'Comparison');
+    X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([['#','Source','Used for','Link']].concat(curSources().map(function(s,i){return [i+1,s[0],s[1],s[2]||'Internal model']}))),'Data Sources');
+    X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([['Legal']].concat(LEGAL.map(function(p){return [p]}))),'Legal');
+    X.writeFile(wb,'Global Workforce Grid - Market Comparison - '+fileSafe(plain(xs[0].p.label||xs[0].roleLabel))+' - '+xs.length+' cities.xlsx');toast('Comparison downloaded.');
+  }).catch(function(){toast('Couldn’t load the Excel builder. Check your connection and try again.')}).then(function(){setBusy('btn-cmpx',false)});
+}
+
+function miRun(_single){
+  _single=_single===true;
   var ind=$('mi-ind').value||'';
   track('market_search',{search_city:$('mi-city').value.trim(),search_role:$('mi-role-input').value,search_industry:ind?IND[ind].s:'All industries'});
   var cityQ=$('mi-city').value.trim();
@@ -1694,13 +1946,16 @@ function miRun(){
   var roleKey=$('mi-role').value||'all',roleLabel=$('mi-role-input').value||'All Roles';
   if(ind&&roleKey==='all'){roleKey=String(allIdFor(ind));roleLabel=RDEF[+roleKey].label}
   var r0=RDEF[+roleKey],io=(ind&&r0&&!r0.ind)?ind:'';
+  if(!_single&&MI_CMP.length){var list=[findCity(cityQ).label].concat(MI_CMP.filter(function(l){return l!==findCity(cityQ).label}));if(list.length>1)return miCompare(list,roleKey,roleLabel,io)}
+  if(!_single)CMP_CTX=null;
   var el=$('mi-results');
   el.innerHTML='<div class="loading"><div class="spin"></div>Analyzing '+esc(cityQ)+' talent market…</div>';
   var _t0=Date.now();
   fetchLive(findCity(cityQ),profile(roleKey,io)).then(function(live){setTimeout(function(){
-    var x=build(cityQ,roleKey,roleLabel,io);if(live)applyLive(x,live);CTX=x;
+    var x=build(cityQ,roleKey,roleLabel,io);if(live)applyLive(x,live);CTX=x;try{tkRefresh()}catch(e){}
     var c=x.city,t=x.tier,tierLabel=t===1?"Major Tech Hub":t===2?"Growth Market":"Emerging Market",tierCol=t===1?"var(--teal)":t===2?"#7FB0FF":"var(--amber)";
     var h='';
+    if(_single&&CMP_CTX)h+='<div class="cmp-back"><button type="button" onclick="cmpSet(CMP_CTX.cities[0],CMP_CTX.cities.slice(1));miRun()">&larr; Back to the '+CMP_CTX.cities.length+'-city comparison</button></div>';
     if(!c.known)h+='<div class="pn" style="padding:14px 18px;font-size:14px;color:var(--ink2)">&#9432; '+esc(c.label)+' isn&rsquo;t in the benchmark set yet, so figures use the regional emerging-market baseline.</div>';
     h+='<div class="pn export"><div><div class="lbl" style="margin-bottom:4px">Analysis ready</div><b>'+esc(c.label)+' &middot; '+esc(x.roleLabel)+'</b></div><div class="ex-btns"><button class="btn btn-primary" id="btn-pdf" onclick="exportPDF()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>Download PDF report</button><button class="btn btn-ghost" id="btn-xlsx" onclick="exportXLSX()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Download Excel</button></div></div>';
     if(x.p.I)h+='<div class="pn ind-ctx"><span class="eyebrow">'+esc(x.p.I.n)+'</span><p>'+esc(x.p.I.d)+'</p>'+(x.p.ov?'<div class="flt"><b>Industry filter on:</b> '+esc(x.p.label)+' within '+esc(x.p.I.s)+'. Competitors, demand, work mode and skills reflect this industry; pay reflects the role, adjusted to this industry&rsquo;s pay levels.</div>':'')+'</div>';
@@ -1713,12 +1968,13 @@ function miRun(){
       '<div class="foot">YoY demand growth: <b style="color:var(--green)">+'+x.growth+'%</b></div></div>'+
       '<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-8 8-8s8 4 8 8"/></svg>Talent Availability</div>'+bars(x.talentRows)+
       '<div class="foot">Talent availability score: <b style="color:#7FB0FF">'+x.talentScore+'/100</b></div></div></div>';
-    var hasOte=x.sal.some(function(r){return r.ote});
-    h+='<div class="pn"><div class="pn-t">'+(hasOte?'Base &amp; OTE Benchmarks':'Salary Benchmarks')+' &mdash; '+esc(c.label)+(x.role!=="all"?' &middot; '+esc(x.roleLabel):'')+'<span class="tag">USD &middot; '+c.mult.toFixed(2)+'× BASELINE</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>'+(x.p.all?'Role':'Role / Level')+'</th>'+
-      (hasOte?'<th>Base (entry)</th><th>Base P50</th><th>Base high</th><th>OTE (P50)</th><th>Pay mix</th>':'<th>Entry / Base</th><th>Mid-Range</th><th>Senior / Market High</th><th>Equity (VC/PE)</th>')+'</tr></thead><tbody>';
-    x.sal.forEach(function(r,i){var b=i===0?'b-hi':i===1?'b-md':'b-lo';h+='<tr><td><strong>'+esc(r.lvl)+'</strong></td><td>'+money(r.entry)+'</td><td><span class="badge '+b+'">'+money(r.mid)+'</span></td><td><strong>'+money(r.high)+'+</strong></td>'+
-      (hasOte?'<td><strong style="color:var(--amber)">'+(r.ote?money(r.ote):'—')+'</strong></td><td style="font-family:var(--mono);font-size:12px">'+(r.mix||'—')+'</td>':'<td style="font-family:var(--mono);font-size:12px">'+r.eq+'</td>')+'</tr>'});
-    h+='</tbody></table></div><div class="foot">Adjusted to '+esc(c.label)+' at '+c.mult.toFixed(2)+'× the US national baseline. '+(hasOte?'<b>OTE</b> = on-target earnings: base plus commission or incentive at 100% of quota. <b>Pay mix</b> = base / variable split at target.':'Total cash = base + target bonus. Equity ranges apply to venture- and PE-backed companies.')+(x.p.payF&&x.p.payF!==1?' Pay reflects '+esc(x.p.I.s)+' sector levels ('+(x.p.payF>1?'+':'')+Math.round((x.p.payF-1)*100)+'% vs. the all-industry baseline).':'')+(x.p.type==='f'?' Frontline pay shown as annualized full-time equivalent.':'')+(x.p.all?' Senior-level P50 shown for representative roles in this group.':'')+'</div></div>';
+    var hasOte=x.sal.some(function(r){return r.ote}),CB=compBasis(x),isIN=x.cc==='IN';
+    function lc(k){return isIN?'<small class="lc">'+inr(k)+'</small>':''}
+    h+='<div class="pn"><div class="pn-t">'+(hasOte?'Base &amp; OTE Benchmarks':CB.k==='ctc'?'Base &amp; CTC Benchmarks':'Base &amp; Total Comp Benchmarks')+' &mdash; '+esc(c.label)+(x.role!=="all"?' &middot; '+esc(x.roleLabel):'')+'<span class="tag">USD'+(isIN?' + ₹ LPA':'')+' &middot; '+c.mult.toFixed(2)+'× BASELINE</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>'+(x.p.all?'Role':'Role / Level')+'</th>'+
+      (hasOte?'<th>Base (entry)</th><th>Base P50</th><th>Base high</th><th>OTE (P50)</th><th>Pay mix</th>':'<th>Base entry</th><th>Base P50</th><th>Base high</th><th>'+CB.s+' (P50)</th><th>Equity (VC/PE)</th>')+'</tr></thead><tbody>';
+    x.sal.forEach(function(r,i){var b=i===0?'b-hi':i===1?'b-md':'b-lo';h+='<tr><td><strong>'+esc(r.lvl)+'</strong></td><td>'+money(r.entry)+lc(r.entry)+'</td><td><span class="badge '+b+'">'+money(r.mid)+'</span>'+lc(r.mid)+'</td><td><strong>'+money(r.high)+'+</strong>'+lc(r.high)+'</td>'+
+      (hasOte?'<td><strong style="color:var(--amber)">'+(r.ote?money(r.ote):'—')+'</strong>'+(r.ote?lc(r.ote):'')+'</td><td style="font-family:var(--mono);font-size:12px">'+(r.mix||'—')+'</td>':'<td><strong style="color:var(--amber)">'+money(r.tc)+'</strong>'+lc(r.tc)+'</td><td style="font-family:var(--mono);font-size:12px">'+r.eq+'</td>')+'</tr>'});
+    h+='</tbody></table></div><div class="foot">Adjusted to '+esc(c.label)+' at '+c.mult.toFixed(2)+'× the US national baseline'+(isIN&&x.p.type!=='p'&&x.p.type!=='s'?', with an India-specific factor for '+(x.p.type==='x'?'executive':'frontline')+' pay':'')+'. '+(hasOte?'<b>OTE</b> = on-target earnings: base plus commission or incentive at 100% of quota. <b>Pay mix</b> = base / variable split at target.':'<b>'+CB.s+'</b> = '+CB.d+' (target bonus '+esc(x.p.bonus)+'). Equity ranges apply to venture- and PE-backed companies.')+(isIN?' ₹ LPA = lakh rupees per annum at ₹'+FX.INR+' per US$ (Dec 2026).':'')+(x.p.payF&&x.p.payF!==1?' Pay reflects '+esc(x.p.I.s)+' sector levels ('+(x.p.payF>1?'+':'')+Math.round((x.p.payF-1)*100)+'% vs. the all-industry baseline).':'')+(x.p.type==='f'?' Frontline pay shown as annualized full-time equivalent.':'')+(x.p.all?' Senior-level P50 shown for representative roles in this group.':'')+'</div></div>';
     h+='<div class="pn"><div class="pn-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38D6F5" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>Competitive Landscape &mdash; '+(x.p.I?esc(x.p.I.s)+' &middot; ':'')+esc(c.label)+'<span class="tag">'+(x.companies.some(function(z){return z.b==='hiring'})?'LIVE + VERIFIED':'VERIFIED IN MARKET')+'</span></div>';
     if(x.companies.length){h+='<div class="cos">';x.companies.forEach(function(co){h+='<div class="co"><b>'+esc(co.n)+'</b><small>'+esc(co.s)+'</small><span class="cb '+co.b+'">'+(co.b==='hiring'?'HIRING NOW':co.b==='local'?'LOCAL':'NATIONAL')+'</span></div>'});h+='</div>'}
     else h+='<div class="rv-empty" style="padding:22px">No verified employer list for '+(x.p.I?esc(x.p.I.s)+' in ':'')+esc(c.label)+' yet. We only show companies confirmed to operate in this market.</div>';
@@ -1738,7 +1994,7 @@ function miRun(){
     $('fb-ctx').textContent=c.label+' · '+x.roleLabel;
   },Math.max(0,650-(Date.now()-_t0)))});
 }
-function bars(rows){return rows.map(function(r){return '<div class="row'+(r.sel?' sel':'')+'"><div class="row-l">'+esc(r.n)+(r.sel?' <span class="you">your search</span>':'')+'</div><div class="row-b"><i style="width:'+r.p+'%;background:'+r.c+'"></i></div><div class="row-v">'+r.p+'%</div></div>'}).join('')}
+function bars(rows){return rows.map(function(r){return '<div class="row'+(r.sel?' sel':'')+'"><div class="row-l">'+esc(r.n)+(r.sel?' <span class="you">your search</span>':'')+'</div><div class="row-b"><i style="width:'+r.p+'%;background:'+r.c+'"></i></div><div class="row-v">'+(r.v!=null?esc(r.v):r.p+'%')+'</div></div>'}).join('')}
 function donut(w){
   var R=48,C=2*Math.PI*R,o=0,s='';
   [[w.remote,'#38D6F5'],[w.hybrid,'#3B82F6'],[w.office,'#3A4670']].forEach(function(p){var L=C*p[0]/100;s+='<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="'+p[1]+'" stroke-width="18" stroke-dasharray="'+L+' '+(C-L)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 65 65)"/>';o+=L});
@@ -1771,7 +2027,7 @@ function pOverview(x){
   return '<div class="kpis">'+
     kpi('Talent Pool',fmt(x.pool),'Qualified professionals in market')+
     kpi('Open Roles',fmt(x.openings),liveLbl(x),'+'+x.growth+'%')+
-    kpi(x.medRow.ote?'Median OTE (P50)':'Median Comp (P50)',money(x.medRow.ote||compK),esc(x.medRow.lvl)+(x.medRow.ote?' · base '+money(compK):''))+
+    kpi('Median '+compBasis(x).s+' (P50)',(x.cc==='IN'?inr(x.medRow.tc):money(x.medRow.tc)),(x.cc==='IN'?money(x.medRow.tc)+' · ':'')+'base '+money(compK)+' · '+esc(x.medRow.lvl))+
     kpi('Hiring Difficulty',x.difficulty+'<em style="font-size:16px">/100</em>',x.difficulty>70?'High — move fast':x.difficulty>50?'Moderate':'Manageable')+
     kpi('Availability',x.availability+'<em style="font-size:16px">/100</em>','Share of pool reachable now')+
     kpi('Days to Fill',x.days+'<em style="font-size:16px">d</em>','Market average')+
@@ -1781,19 +2037,19 @@ function pOverview(x){
     '<div style="margin-top:16px">'+bars([{n:'Supply depth',p:x.talentScore,c:'#2EE6C5'},{n:'Competition (lower is better)',p:x.competition,c:'#FF6B6B'},{n:'Passive share',p:x.passive,c:'#3B82F6'}])+'</div></div></div></div>';
 }
 function pComp(x){
-  var maxH=Math.max.apply(null,x.sal.map(function(r){return Math.max(r.high,r.ote||0)}))*1.08,hasO=x.sal.some(function(r){return r.ote}),h='<div class="pn"><div class="pn-t">'+(hasO?'Base pay ranges &amp; OTE by level':'Pay ranges by level')+'<span class="tag">'+(hasO?'BASE P25 · P50 · P75 · OTE · USD':'P25 · P50 · P75 · USD')+'</span></div>';
+  var CB=compBasis(x),maxH=Math.max.apply(null,x.sal.map(function(r){return Math.max(r.high,r.tc||0)}))*1.08,hasO=x.sal.some(function(r){return r.ote}),h='<div class="pn"><div class="pn-t">Base pay ranges &amp; '+CB.s+' by level<span class="tag">BASE P25 · P50 · P75 · '+CB.s.toUpperCase()+' · USD</span></div>';
   x.sal.forEach(function(r){
     var p25=Math.round((r.entry+r.mid)/2/5)*5,p75=Math.round((r.mid+r.high)/2/5)*5;
     var l=r.entry/maxH*100,w=(r.high-r.entry)/maxH*100;
-    h+='<div class="cl"><div class="cl-h"><b>'+esc(r.lvl)+'</b><span>P25 '+money(p25)+' · <b style="color:var(--cyan)">P50 '+money(r.mid)+'</b> · P75 '+money(p75)+(r.ote?' · <b style="color:var(--amber)">OTE '+money(r.ote)+'</b>':'')+'</span></div><div class="range"><div class="track"></div><div class="fill" style="left:'+l+'%;width:'+w+'%"></div><div class="mk" style="left:'+(r.mid/maxH*100)+'%"></div>'+(r.ote?'<div class="mk ote" style="left:'+(r.ote/maxH*100)+'%" title="OTE"></div>':'')+'</div></div>';
+    h+='<div class="cl"><div class="cl-h"><b>'+esc(r.lvl)+'</b><span>P25 '+money(p25)+' · <b style="color:var(--cyan)">P50 '+money(r.mid)+'</b> · P75 '+money(p75)+' · <b style="color:var(--amber)">'+CB.s+' '+money(r.tc)+(x.cc==='IN'?' ('+inr(r.tc)+')':'')+'</b></span></div><div class="range"><div class="track"></div><div class="fill" style="left:'+l+'%;width:'+w+'%"></div><div class="mk" style="left:'+(r.mid/maxH*100)+'%"></div><div class="mk ote" style="left:'+(r.tc/maxH*100)+'%" title="'+CB.s+'"></div></div></div>';
   });
   h+='<div class="range-lbls"><span>$0</span><span>'+money(maxH/2)+'</span><span>'+money(maxH)+'</span></div></div>';
   var nat=x.p.salNat[0].mid,loc=x.sal[0].mid,diff=Math.round((loc/nat-1)*100);
   var mr=x.medRow;
   h+='<div class="g3" style="margin-top:16px">'+kpi('vs US national',(diff>=0?'+':'')+diff+'%','P50 for '+esc(x.sal[0].lvl))+
     (mr.ote?kpi('On-target earnings',money(mr.ote),esc(mr.lvl)+' · mix '+mr.mix)+kpi('Variable at target',money(mr.ote-mr.mid),'Commission at 100% of quota'):
-      kpi('Target bonus',x.p.bonus,x.p.type==='f'?'Typical incentive structure':'Of base, typical range')+kpi('Comp index',x.tier===1?'92':x.tier===2?'105':'118','Value per $ vs hub (100)'))+'</div>';
-  if(hasO)h+='<div class="foot" style="margin-top:10px">White marker = base P50 · <span style="color:var(--amber)">amber marker = OTE</span> (base plus commission at 100% of quota).</div>';
+      kpi(CB.s+' (P50)',x.cc==='IN'?inr(mr.tc):money(mr.tc),esc(mr.lvl)+' · target bonus '+esc(x.p.bonus))+kpi('Comp index',x.tier===1?'92':x.tier===2?'105':'118','Value per $ vs hub (100)'))+'</div>';
+  h+='<div class="foot" style="margin-top:10px">White marker = base P50 · <span style="color:var(--amber)">amber marker = '+CB.s+'</span> ('+CB.d+').'+(x.cc==='IN'?' ₹ at ₹'+FX.INR+' per US$.':'')+'</div>';
   return h;
 }
 var RADAR_AX=["Comp","Brand","Growth","Flexibility","Hiring velocity","AI focus"];
@@ -1832,8 +2088,8 @@ function pSkills(x){
 }
 function geoRow(key,x,cur){
   var c=findCity(key),d=MI_DATA.demand[c.tier],rs=c.region==="Americas"?1:c.region==="EMEA"?0.72:0.85,s=hash(c.key+x.role);
-  var op=Math.max(12,Math.round(x.p.openings(c.tier)*jit(s,1,.12)*rs)),pool=Math.round(op/(c.tier===1?.28:c.tier===2?.22:.18));
-  var comp=adj((x.p.salNat[1]||x.p.salNat[0]).mid,c.mult);
+  var op=Math.max(12,Math.round(x.p.openings(c.tier)*jit(s,1,.12)*rs*(CITY_SIZE[c.label]||1))),pool=Math.round(op/(c.tier===1?.28:c.tier===2?.22:.18));
+  var r1=x.p.salNat[1]||x.p.salNat[0],comp=adj(r1.mid,payMult(c,r1.t||x.p.type,r1.mid,x.p.ind));
   var opp=Math.min(99,Math.round(((c.tier===1?82:c.tier===2?61:44)*.3)+(100-(c.tier===1?91:c.tier===2?72:55))*.25+(1.5-c.mult)*30+(c.tier===1?18:c.tier===2?14:8)));
   if(cur){pool=x.pool;op=x.openings;comp=x.sal[1]?x.sal[1].mid:x.sal[0].mid;opp=x.oppScore}
   return {c:c,pool:pool,op:op,comp:comp,opp:opp};
@@ -1907,8 +2163,9 @@ function reportData(x){
     industry:x.p.I?plain(x.p.I.n):(x.p.id==='all'?'All industries':'Executive leadership (cross-industry)'),indDesc:x.p.I?plain(x.p.I.d):'',
     date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),
     kpis:[['Market type',tl,plain(x.city.label)+' | '+x.city.region],['Open positions',fmt(x.openings)+'+',liveLbl(x)],['Passive talent',x.passive+'%','Not actively searching'],['Avg days open',x.days+' days','Average time to fill'],
-          ['Talent pool',fmt(x.pool),'Qualified professionals'],[x.medRow.ote?'Median OTE (P50)':'Median comp (P50)',money(x.medRow.ote||x.medRow.mid),plain(x.medRow.lvl)],['Opportunity score',x.oppScore+'/100',x.oppScore>=70?'Strong market':x.oppScore>=55?'Balanced market':'Contested market'],['Hiring difficulty',x.difficulty+'/100',x.difficulty>70?'High - move fast':x.difficulty>50?'Moderate':'Manageable']],
-    sal:x.sal.map(function(r){return {lvl:plain(r.lvl),entry:r.entry,p25:Math.round((r.entry+r.mid)/2/5)*5,mid:r.mid,p75:Math.round((r.mid+r.high)/2/5)*5,high:r.high,eq:plain(r.eq),ote:r.ote||0,oteHigh:r.ote?Math.round(r.ote*r.high/r.mid/5)*5:0,mix:r.mix||''}}),
+          ['Talent pool',fmt(x.pool),'Qualified professionals'],['Median '+compBasis(x).s+' (P50)',x.cc==='IN'?inrP((x.medRow.tc)):money(x.medRow.tc),(x.cc==='IN'?money(x.medRow.tc)+' | ':'')+'Base '+money(x.medRow.mid)],['Opportunity score',x.oppScore+'/100',x.oppScore>=70?'Strong market':x.oppScore>=55?'Balanced market':'Contested market'],['Hiring difficulty',x.difficulty+'/100',x.difficulty>70?'High - move fast':x.difficulty>50?'Moderate':'Manageable']],
+    basis:compBasis(x),cc:x.cc,medTc:x.medRow.tc,
+    sal:x.sal.map(function(r){return {tc:r.tc,lvl:plain(r.lvl),entry:r.entry,p25:Math.round((r.entry+r.mid)/2/5)*5,mid:r.mid,p75:Math.round((r.mid+r.high)/2/5)*5,high:r.high,eq:plain(r.eq),ote:r.ote||0,oteHigh:r.ote?Math.round(r.ote*r.high/r.mid/5)*5:0,mix:r.mix||''}}),
     hasOte:x.sal.some(function(r){return r.ote}),medOte:x.medRow.ote||0,medMix:x.medRow.mix||'',medLvl:plain(x.medRow.lvl),
     live:!!x.live,natDiff:diff,bonus:plain(x.p.bonus),mult:x.city.mult,
     demandTitle:plain(x.demandTitle),demand:x.roleOpen.map(function(r){return [plain(r.n),r.p,r.c]}),growth:x.growth,
@@ -1947,6 +2204,340 @@ var LEGAL=['This report was generated by the Global Workforce Grid for general i
   'Company names and trademarks appear for illustrative market context only and belong to their respective owners. Their use does not imply endorsement, sponsorship or affiliation.'];
 var DISCLAIMER='Informational use only. Built from open-source, publicly available data; where public data is limited, figures are estimated or modeled and may differ from actual market conditions. Not legal, financial, compensation or employment advice. Validate against your own sources before making hiring or pay decisions. Company names are shown for illustration and do not imply endorsement or affiliation.';
 function setBusy(id,on,label){var b=$(id);if(!b)return;if(on){b.dataset.t=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin sm"></span>'+label}else{b.disabled=false;if(b.dataset.t)b.innerHTML=b.dataset.t}}
+
+/* ===================== WORKFORCE STRATEGY TOOLKIT =====================
+   Templates are generated in the browser (SheetJS / jsPDF). With a search on screen they are pre-filled with that
+   market's data; otherwise a blank template is produced. Nothing typed into a template is sent anywhere. */
+var TK_TOOLS={
+  plan:{n:'Workforce Plan Builder',f:'xlsx'},
+  loc:{n:'Location Strategy Scorecard',f:'xlsx'},
+  pay:{n:'Pay Band Builder',f:'xlsx'},
+  hire:{n:'Hiring Capacity and Cost Model',f:'xlsx'},
+  skills:{n:'Skills and Succession Matrix',f:'xlsx'},
+  page:{n:'Workforce Strategy on a Page',f:'pdf'},
+  qbr:{n:'Quarterly Workforce Review',f:'xlsx'}
+};
+function tkRefresh(){
+  var el=$('tk-ctx');if(!el)return;
+  if(CTX){el.innerHTML='<span class="tk-dot on"></span>Pre-filling with <b>'+(CMP_CTX?esc(CMP_CTX.cities.join(' vs ')):esc(CTX.city.label))+' &middot; '+esc(plain(CTX.roleLabel))+'</b> market data.'+(CMP_CTX?' The Location Scorecard uses all compared cities.':'')+' <a href="#platform">Change search</a>';
+    document.querySelectorAll('.tk-pre').forEach(function(b){b.disabled=false;b.title=''})}
+  else{el.innerHTML='<span class="tk-dot"></span>Run a market search above to pre-fill templates with that city&rsquo;s pay, talent supply, time-to-fill and competitors. <a href="#platform">Go to search</a>';
+    document.querySelectorAll('.tk-pre').forEach(function(b){b.disabled=true;b.title='Run a market search first'})}
+}
+/* Market P50 base (USD) and key metrics for a role in the current search's city. */
+function tkRoleMarket(label,cityLabel){
+  var i=RDEF.findIndex(function(r){return r.label===label});if(i<0||!CTX)return null;
+  var y=build(cityLabel||CTX.city.label,String(i),label,CTX.p.ind||null);
+  return {role:label,tc:Math.round(y.medRow.tc*1000),p50:Math.round(y.medRow.mid*1000),entry:Math.round(y.sal[y.sal.length-1].entry*1000),high:Math.round(y.sal[0].high*1000),
+    openings:y.openings,pool:y.pool,days:y.days,competition:y.competition,growth:y.growth,difficulty:y.difficulty,type:y.p.type};
+}
+function tkRoles(){
+  if(!CTX)return [];var names=[];
+  if(CTX.p.id!=='all'&&!CTX.p.all)names.push(CTX.p.label);
+  CTX.roleOpen.forEach(function(r){if(names.indexOf(r.n)<0&&RDEF.some(function(z){return z.label===r.n}))names.push(r.n)});
+  return names.slice(0,8).map(function(n){return tkRoleMarket(n)}).filter(Boolean);
+}
+/* Company branding for templates: entered on the page, kept only in this browser. */
+var TK_BRAND={company:'',unit:'',by:'',period:'',conf:'',logo:null};
+try{var _b=JSON.parse(localStorage.getItem('gwg_tk_brand_v1')||'null');if(_b)for(var _k in TK_BRAND)if(_b[_k]!=null)TK_BRAND[_k]=_b[_k]}catch(e){}
+function tkSaveBrand(){try{localStorage.setItem('gwg_tk_brand_v1',JSON.stringify(TK_BRAND))}catch(e){}}
+function tkBrandInit(){
+  ['company','unit','by','period','conf'].forEach(function(k){var el=$('tkb-'+k);if(!el)return;el.value=TK_BRAND[k]||'';el.addEventListener('input',function(){TK_BRAND[k]=el.value.trim();tkSaveBrand()})});
+  var f=$('tkb-logo');if(f)f.addEventListener('change',function(){var file=f.files&&f.files[0];if(!file)return;
+    if(!/^image\/(png|jpeg|jpg|webp|svg\+xml)$/.test(file.type)){toast('Please choose a PNG, JPG, WebP or SVG image.');f.value='';return}
+    var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,600/im.width,240/im.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);TK_BRAND.logo={d:c.toDataURL('image/png'),w:c.width,h:c.height};tkSaveBrand();tkLogoPreview();toast('Logo added. It will appear on the PDF.')};im.src=rd.result};rd.readAsDataURL(file)});
+  tkLogoPreview();
+}
+function tkLogoPreview(){var p=$('tkb-prev');if(!p)return;
+  if(TK_BRAND.logo){p.innerHTML='<img src="'+TK_BRAND.logo.d+'" alt="Your logo"><button type="button" onclick="TK_BRAND.logo=null;tkSaveBrand();tkLogoPreview();$(\'tkb-logo\').value=\'\'">Remove</button>'}
+  else p.innerHTML='<span>Your logo</span>'}
+function tkCo(){return TK_BRAND.company||'[Company name]'}
+function tkFile(tool,pre){var n=(TK_BRAND.company?fileSafe(TK_BRAND.company)+' - ':'')+TK_TOOLS[tool].n;return pre&&CTX?n+' - '+fileSafe(plain(CTX.city.label))+' - '+fileSafe(plain(CTX.p.label||CTX.roleLabel)):n+(TK_BRAND.company?'':' (template)')}
+function tkDownload(tool,pre){
+  pre=!!(pre&&CTX);track('toolkit_download',{tool:tool,prefilled:pre?'yes':'no',search_city:pre?CTX.city.label:'',search_role:pre?plain(CTX.roleLabel):''});
+  var btn='tk-'+tool+(pre?'-p':'-b');setBusy(btn,true,'Building…');
+  var job=TK_TOOLS[tool].f==='pdf'?tkPage(pre):loadLib('xlsx').then(function(){return TK_XLSX[tool](pre)});
+  Promise.resolve(job).then(function(){toast(TK_TOOLS[tool].n+' downloaded.')}).catch(function(e){console.error(e);toast('Couldn’t build that template. Check your connection and try again.')}).then(function(){setBusy(btn,false)});
+}
+/* ---------- workbook helpers ---------- */
+function F(f){return {t:'n',f:f}}
+function FS(f){return {t:'s',f:f}}
+function tkSheet(wb,name,aoa,widths,fmt){
+  var X=window.XLSX,ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=widths.map(function(w){return {wch:w}});
+  if(fmt){var rg=X.utils.decode_range(ws['!ref']);Object.keys(fmt).forEach(function(col){var c=X.utils.decode_col(col),z=fmt[col];
+    for(var r=1;r<=rg.e.r;r++){var cell=ws[X.utils.encode_cell({r:r,c:c})];if(cell&&(cell.t==='n'||cell.f))cell.z=z}})}
+  X.utils.book_append_sheet(wb,ws,name);return ws;
+}
+function tkFmtCells(ws,cells,z){cells.forEach(function(a){if(ws[a])ws[a].z=z})}
+function tkHow(wb,title,lines,pre){
+  var B=TK_BRAND,today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  var rows=[['[ YOUR COMPANY LOGO ]','To add your logo: click cell A1, then Insert > Pictures (Excel) or Insert > Image > Image over cells (Google Sheets).'],[],[title],[F('B6&IF(B7="","",IF(LEFT(B7,1)="[","",IF(B7="",""," | "&B7)))')],[],
+    ['Company',B.company||'[Company name]'],['Business unit / scope',B.unit||'[e.g. Global Engineering, EMEA]'],['Plan period',B.period||'[e.g. FY2027 - FY2029]'],['Prepared by',B.by||'[Name, title]'],
+    ['Date',today],['Version','1.0'],['Confidentiality',B.conf?B.conf:'[Internal / Confidential]'],['Currency','USD. If you enter your own figures in another currency, replace the market figures too.'],
+    ['Market data',pre&&CTX?plain(CTX.city.label)+' | '+plain(CTX.roleLabel)+' (pre-filled '+today+')':'Not pre-filled. Enter your own benchmarks.'],[],['How to use']];
+  lines.forEach(function(l,i){rows.push(['Step '+(i+1),l])});
+  rows.push([],['Customize','Everything is editable: rename roles, levels, KPIs and labels, change assumptions, add rows within the tables, and replace any [bracketed] placeholder.'],
+    ['Formulas','Cells with formulas update automatically. Fill in inputs and market figures; leave calculated columns as they are.'],
+    ['Privacy','This file was created on your device. Nothing you type into it is sent anywhere.']);
+  if(pre&&CTX)rows.push(['Market source','Market figures are modeled estimates calibrated to public sources (government wage statistics, public salary data, job-board postings), compiled by the Global Workforce Grid. '+DISCLAIMER]);
+  var ws=tkSheet(wb,'Cover',rows,[24,110]);ws['A4'].t='s';
+}
+function tkSave(wb,tool,pre){window.XLSX.writeFile(wb,tkFile(tool,pre)+'.xlsx')}
+var TK_XLSX={};
+
+/* ---------- 1. Workforce Plan Builder ---------- */
+TK_XLSX.plan=function(pre){
+  var X=window.XLSX,wb=X.utils.book_new(),roles=pre?tkRoles():[],N=20,city=pre?plain(CTX.city.label):'';
+  tkHow(wb,'Workforce Plan Builder',['Review the planning assumptions on the Assumptions sheet (attrition, burden, recruiting and reskilling costs).',
+    'On the Roles sheet, enter current headcount for each role. Demand grows at the market growth rate by default; overwrite Demand Y1-Y3 with your business plan where you have it.',
+    'The gap is the net new capacity needed each year after expected attrition.',
+    'On Close the Gap, split each role’s Year 1 gap across Build (reskill), Buy (hire), Borrow (contract) and Automate. The four percentages should add up to 100%.',
+    'Summary totals the workforce cost, gap and cost to close it. Market Data shows the benchmarks behind the pre-filled figures.'],pre);
+  var days=pre?CTX.days:60;
+  tkSheet(wb,'Assumptions',[['Assumption','Value','Notes'],
+    ['Plan start year',new Date().getFullYear()+1,'Year 1 of the plan'],
+    ['Default annual attrition',pre&&CTX.cc==='IN'?.18:.12,pre&&CTX.cc==='IN'?'India average attrition 18% in 2026 (Aon)':'Used when a role has no attrition rate of its own'],
+    ['Benefits and payroll tax burden',.25,'Added to base pay for loaded cost'],
+    ['Annual merit increase',.035,'Applied to Year 2 and Year 3 cost'],
+    ['Recruiting cost per hire (% of base)',.15,'Blended in-house and agency cost'],
+    ['Contractor premium over employee cost',.35,'Annual premium for borrowed talent'],
+    ['Reskilling cost per person',8000,'Training, certification and time off the job'],
+    ['Automation cost per FTE of work replaced',40000,'One-time build or license cost'],
+    ['Build: months to productivity',6,'Reskill an internal employee'],
+    ['Buy: market time to fill (days)',days,pre?'From the '+city+' market search':'Enter your market’s average'],
+    ['Buy: ramp to full productivity (months)',4,'After start date'],
+    ['Borrow: months to start',1,'Contractor or partner onboarding'],
+    ['Automate: months to deploy',9,'Design, build and adoption']],[44,14,52],{B:'General'});
+  var wsA=wb.Sheets['Assumptions'];tkFmtCells(wsA,['B3','B4','B5','B6','B7'],'0.0%');tkFmtCells(wsA,['B8','B9'],'$#,##0');
+  var h=['Role','Location','Current headcount','Annual attrition %','Market demand growth %','Market P50 base (USD)','Demand Y1','Demand Y2','Demand Y3','Supply Y1','Supply Y2','Supply Y3','Gap Y1','Gap Y2','Gap Y3','Loaded cost per FTE','Year 1 workforce cost'],rows=[h];
+  for(var i=0;i<N;i++){var r=i+2,m=roles[i];
+    rows.push([m?m.role:'',m?city:'','',F('IF(A'+r+'="","",Assumptions!$B$3)'),m?Math.round(m.growth)/100:'',m?m.p50:'',
+      F('IF(C'+r+'="","",ROUND(C'+r+'*(1+N(E'+r+')),0))'),F('IF(C'+r+'="","",ROUND(G'+r+'*(1+N(E'+r+')),0))'),F('IF(C'+r+'="","",ROUND(H'+r+'*(1+N(E'+r+')),0))'),
+      F('IF(C'+r+'="","",ROUND(C'+r+'*(1-D'+r+'),0))'),F('IF(C'+r+'="","",ROUND(C'+r+'*(1-D'+r+')^2,0))'),F('IF(C'+r+'="","",ROUND(C'+r+'*(1-D'+r+')^3,0))'),
+      F('IF(C'+r+'="","",G'+r+'-J'+r+')'),F('IF(C'+r+'="","",H'+r+'-K'+r+')'),F('IF(C'+r+'="","",I'+r+'-L'+r+')'),
+      F('IF(F'+r+'="","",F'+r+'*(1+Assumptions!$B$4))'),F('IF(C'+r+'="","",G'+r+'*P'+r+')')])}
+  tkSheet(wb,'Roles',rows,[40,16,12,12,14,16,10,10,10,10,10,10,9,9,9,16,18],{D:'0.0%',E:'0.0%',F:'$#,##0',P:'$#,##0',Q:'$#,##0'});
+  var g=[['Role','Year 1 gap','Build %','Buy %','Borrow %','Automate %','Check (should be 100%)','Build FTE','Buy FTE','Borrow FTE','Automate FTE','Build cost','Buy cost','Borrow cost (annual premium)','Automate cost','Total cost to close','Avg months to productivity']];
+  for(i=0;i<N;i++){r=i+2;
+    g.push([FS('IF(Roles!A'+r+'="","",Roles!A'+r+')'),F('IF(Roles!C'+r+'="","",MAX(0,Roles!M'+r+'))'),.3,.5,.15,.05,F('SUM(C'+r+':F'+r+')'),
+      F('IF(B'+r+'="","",B'+r+'*C'+r+')'),F('IF(B'+r+'="","",B'+r+'*D'+r+')'),F('IF(B'+r+'="","",B'+r+'*E'+r+')'),F('IF(B'+r+'="","",B'+r+'*F'+r+')'),
+      F('IF(B'+r+'="","",H'+r+'*Assumptions!$B$8)'),F('IF(B'+r+'="","",I'+r+'*N(Roles!F'+r+')*Assumptions!$B$6)'),F('IF(B'+r+'="","",J'+r+'*N(Roles!F'+r+')*(1+Assumptions!$B$4)*Assumptions!$B$7)'),
+      F('IF(B'+r+'="","",K'+r+'*Assumptions!$B$9)'),F('IF(B'+r+'="","",SUM(L'+r+':O'+r+'))'),
+      F('IF(OR(B'+r+'="",B'+r+'=0),"",(H'+r+'*Assumptions!$B$10+I'+r+'*(Assumptions!$B$11/30+Assumptions!$B$12)+J'+r+'*Assumptions!$B$13+K'+r+'*Assumptions!$B$14)/B'+r+')')])}
+  tkSheet(wb,'Close the Gap',g,[40,11,9,9,9,11,14,10,10,11,12,13,13,16,13,16,14],{C:'0%',D:'0%',E:'0%',F:'0%',G:'0%',H:'0.0',I:'0.0',J:'0.0',K:'0.0',L:'$#,##0',M:'$#,##0',N:'$#,##0',O:'$#,##0',P:'$#,##0',Q:'0.0'});
+  var s=[['Measure','Year 1','Year 2','Year 3'],
+    ['Total demand (FTE)',F('SUM(Roles!G2:G21)'),F('SUM(Roles!H2:H21)'),F('SUM(Roles!I2:I21)')],
+    ['Supply after attrition (FTE)',F('SUM(Roles!J2:J21)'),F('SUM(Roles!K2:K21)'),F('SUM(Roles!L2:L21)')],
+    ['Gap to close (FTE)',F('SUM(Roles!M2:M21)'),F('SUM(Roles!N2:N21)'),F('SUM(Roles!O2:O21)')],
+    ['Loaded workforce cost',F('SUM(Roles!Q2:Q21)'),F('SUMPRODUCT(Roles!H2:H21,Roles!P2:P21)*(1+Assumptions!B5)'),F('SUMPRODUCT(Roles!I2:I21,Roles!P2:P21)*(1+Assumptions!B5)^2')],
+    [],['Year 1 gap plan','FTE','Cost'],
+    ['Build (reskill)',F('SUM(\'Close the Gap\'!H2:H21)'),F('SUM(\'Close the Gap\'!L2:L21)')],
+    ['Buy (hire)',F('SUM(\'Close the Gap\'!I2:I21)'),F('SUM(\'Close the Gap\'!M2:M21)')],
+    ['Borrow (contract)',F('SUM(\'Close the Gap\'!J2:J21)'),F('SUM(\'Close the Gap\'!N2:N21)')],
+    ['Automate',F('SUM(\'Close the Gap\'!K2:K21)'),F('SUM(\'Close the Gap\'!O2:O21)')],
+    ['Total',F('SUM(B8:B11)'),F('SUM(C8:C11)')]];
+  var wsS=tkSheet(wb,'Summary',s,[32,16,16,16]);
+  tkFmtCells(wsS,['B5','C5','D5','C8','C9','C10','C11','C12'],'$#,##0');tkFmtCells(wsS,['B2','C2','D2','B3','C3','D3','B4','C4','D4'],'#,##0');tkFmtCells(wsS,['B8','B9','B10','B11','B12'],'0.0');
+  var md=[['Role','Market P50 base (USD)',(pre?compBasis(CTX).s:'Total comp')+' P50 (USD)','Entry (USD)','Senior / high (USD)','Open positions','Talent pool','Avg days to fill','Competition (0-100)','Demand growth (YoY %)']];
+  roles.forEach(function(m){md.push([m.role,m.p50,m.tc,m.entry,m.high,m.openings,m.pool,m.days,m.competition,m.growth])});
+  if(!roles.length)md.push(['[Enter your own market benchmarks for each role]']);
+  md.push([],[pre?'Market: '+city+'. Modeled estimates calibrated to public sources.':'Source: [your salary survey or benchmark provider]']);
+  tkSheet(wb,'Market Data',md,[40,18,18,14,16,13,12,14,16,18],{B:'$#,##0',C:'$#,##0',D:'$#,##0',E:'$#,##0'});
+  tkSave(wb,'plan',pre);
+};
+
+/* ---------- 2. Location Strategy Scorecard ---------- */
+TK_XLSX.loc=function(pre){
+  var X=window.XLSX,wb=X.utils.book_new(),cities=[];
+  if(pre){var lbl=CTX.p.label,role=RDEF.findIndex(function(r){return r.label===lbl});
+    var first=CMP_CTX?CMP_CTX.cities:[CTX.city.label],list=first.concat(geoList(CTX).map(function(g){return g.c.label}).filter(function(l){return first.indexOf(l)<0})).slice(0,Math.max(6,first.length));
+    list.forEach(function(l){var y=build(l,role>-1?String(role):CTX.role,lbl,CTX.p.ind||null);
+      cities.push([plain(y.city.label),y.city.region,Math.round(y.medRow.tc*1000),y.pool,y.openings,y.competition,y.days,y.growth/100])})}
+  tkHow(wb,'Location Strategy Scorecard',['Set how much each factor matters on the Scorecard sheet (weights should add up to 100%).',
+    'Each city is scored 0-100 on cost, talent supply, competition, speed to hire and demand growth, relative to the other cities in the list.',
+    'The weighted score and rank update automatically. Add up to 10 cities; overwrite any market figure with your own data.',
+    'Use the Notes column for factors the data can’t capture: time zones, languages, existing offices, incentives, tax and legal entity.'],pre);
+  var a=[[FS('Cover!B6&" | Location Strategy Scorecard'+(pre?' | '+plain(CTX.p.label||CTX.roleLabel).replace(/"/g,''):'')+'"')],[],['Weights (should total 100%)','Weight'],
+    ['Cost (lower pay = higher score)',.25],['Talent supply',.25],['Competition for talent (lower = higher score)',.2],['Speed to hire',.15],['Demand growth',.15],['Total',F('SUM(B4:B8)')],[],
+    ['City','Region','Median pay P50 (USD, OTE / CTC / total comp)','Talent pool','Open positions','Competition (0-100)','Avg days to fill','Demand growth (YoY)','Cost score','Supply score','Competition score','Speed score','Growth score','Weighted score','Rank','Notes']];
+  for(var i=0;i<10;i++){var r=12+i,c=cities[i]||['','','','','','','',''],g='IF($A'+r+'="","",';
+    a.push(c.concat([F(g+'MIN($C$12:$C$21)/C'+r+'*100)'),F(g+'D'+r+'/MAX($D$12:$D$21)*100)'),F(g+'100-F'+r+')'),F(g+'MIN($G$12:$G$21)/G'+r+'*100)'),
+      F(g+'IF(MAX($H$12:$H$21)<=0,50,MAX(0,H'+r+')/MAX($H$12:$H$21)*100))'),F(g+'I'+r+'*$B$4+J'+r+'*$B$5+K'+r+'*$B$6+L'+r+'*$B$7+M'+r+'*$B$8)'),F(g+'RANK(N'+r+',$N$12:$N$21))'),'']))}
+  var ws=tkSheet(wb,'Scorecard',a,[34,12,16,12,13,14,13,15,10,11,14,10,11,13,7,40]);
+  var rg=X.utils.decode_range(ws['!ref']);
+  for(var rr=11;rr<=rg.e.r;rr++){[['C','$#,##0'],['D','#,##0'],['E','#,##0'],['H','0%'],['I','0'],['J','0'],['K','0'],['L','0'],['M','0'],['N','0.0']].forEach(function(p){var cell=ws[p[0]+(rr+1)];if(cell)cell.z=p[1]})}
+  tkFmtCells(ws,['B4','B5','B6','B7','B8','B9'],'0%');
+  tkSave(wb,'loc',pre);
+};
+
+/* ---------- 3. Pay Band Builder ---------- */
+TK_XLSX.pay=function(pre){
+  var X=window.XLSX,wb=X.utils.book_new(),R=pre?reportData(CTX):null,lv=pre?R.sal.slice().reverse():[];
+  tkHow(wb,'Pay Band Builder',['On Band Design, set your target market position (100% = market median) and range spread (how wide each band is).',
+    'Market P25/P50/P75 are pre-filled from the search; replace them with your own survey data if you have it. Add levels as needed.',
+    'On Employees, list each person’s level (must match a level name on Band Design) and current base pay.',
+    'Compa-ratio, position in range and in/out-of-band status calculate automatically.',
+    'Budget totals your payroll, merit pool and the cost of bringing everyone up to band minimum.'],pre);
+  var d=[['Band design inputs','Value','Notes'],['Target market position (100% = P50)',1,'e.g. 110% to lead the market'],['Range spread (max / min - 1)',.5,'40-50% professional, 60%+ executive'],[],[],[],
+    ['Level','Market P25 (USD)','Market P50 (USD)','Market P75 (USD)','Band minimum','Band midpoint','Band maximum','Market OTE P50 (sales)']];
+  for(var i=0;i<20;i++){var r=8+i,l=lv[i];
+    d.push([l?l.lvl:'',l?l.p25*1000:'',l?l.mid*1000:'',l?l.p75*1000:'',F('IF(F'+r+'="","",F'+r+'*2/(2+$B$3))'),F('IF(C'+r+'="","",C'+r+'*$B$2)'),F('IF(E'+r+'="","",E'+r+'*(1+$B$3))'),l&&l.ote?l.ote*1000:''])}
+  var ws=tkSheet(wb,'Band Design',d,[44,16,16,16,15,15,15,20]);
+  for(var rr=8;rr<=27;rr++)['B','C','D','E','F','G','H'].forEach(function(cl){if(ws[cl+rr])ws[cl+rr].z='$#,##0'});
+  tkFmtCells(ws,['B2','B3'],'0%');
+  var e=[['Employee ID','Name','Level','Current base (USD)','Band minimum','Band midpoint','Band maximum','Compa-ratio','Position in range','Status','Cost to reach minimum']];
+  for(i=0;i<100;i++){r=i+2;var q='IF(C'+r+'="","",';
+    e.push(['','','','',F(q+'VLOOKUP(C'+r+',\'Band Design\'!$A$8:$G$27,5,FALSE))'),F(q+'VLOOKUP(C'+r+',\'Band Design\'!$A$8:$G$27,6,FALSE))'),F(q+'VLOOKUP(C'+r+',\'Band Design\'!$A$8:$G$27,7,FALSE))'),
+      F('IF(OR(C'+r+'="",D'+r+'=""),"",D'+r+'/F'+r+')'),F('IF(OR(C'+r+'="",D'+r+'=""),"",(D'+r+'-E'+r+')/(G'+r+'-E'+r+'))'),FS('IF(OR(C'+r+'="",D'+r+'=""),"",IF(D'+r+'<E'+r+',"Below band",IF(D'+r+'>G'+r+',"Above band","In band")))'),F('IF(OR(C'+r+'="",D'+r+'=""),"",MAX(0,E'+r+'-D'+r+'))')])}
+  tkSheet(wb,'Employees',e,[13,24,40,17,14,14,14,12,15,12,18],{D:'$#,##0',E:'$#,##0',F:'$#,##0',G:'$#,##0',H:'0.00',I:'0%',K:'$#,##0'});
+  var b=[['Budget','Value'],['Merit increase budget (% of payroll)',.035],['Total base payroll',F('SUM(Employees!D2:D101)')],['Merit pool',F('B3*B2')],
+    ['Cost to bring everyone to band minimum',F('SUM(Employees!K2:K101)')],['Total pay adjustment budget',F('B4+B5')],[],
+    ['Employees below band',F('COUNTIF(Employees!J2:J101,"Below band")')],['Employees in band',F('COUNTIF(Employees!J2:J101,"In band")')],['Employees above band',F('COUNTIF(Employees!J2:J101,"Above band")')],
+    ['Average compa-ratio',F('IFERROR(AVERAGE(Employees!H2:H101),"")')]];
+  var wb3=tkSheet(wb,'Budget',b,[40,18]);tkFmtCells(wb3,['B2'],'0.0%');tkFmtCells(wb3,['B3','B4','B5','B6'],'$#,##0');tkFmtCells(wb3,['B11'],'0.00');
+  var m=[['Level','Base entry','Base P25','Base P50','Base P75','Base senior / high','Equity (VC/PE)',(pre?R.basis.s:'Total comp / OTE / CTC')+' P50','Pay mix']];
+  if(pre){R.sal.forEach(function(s){m.push([s.lvl,s.entry*1000,s.p25*1000,s.mid*1000,s.p75*1000,s.high*1000,s.eq,s.tc*1000,s.mix])});m.push([],['Market',R.city],['City pay multiplier vs US national',R.mult],['Target bonus / incentive',R.bonus],[R.basis.s+' definition',R.basis.d])}
+  else m.push(['[Enter market pay from your salary survey or benchmark provider]']);
+  tkSheet(wb,'Market Data',m,[44,13,13,13,13,15,14,13,12],{B:'$#,##0',C:'$#,##0',D:'$#,##0',E:'$#,##0',F:'$#,##0',H:'$#,##0'});
+  tkSave(wb,'pay',pre);
+};
+
+/* ---------- 4. Hiring Capacity & Cost Model ---------- */
+TK_XLSX.hire=function(pre){
+  var X=window.XLSX,wb=X.utils.book_new(),t=pre?CTX.p.type:'p',load=t==='f'?120:t==='x'?12:t==='s'?35:40;
+  var sal=pre?Math.round(CTX.medRow.mid*1000):90000,days=pre?CTX.days:45,rc=Math.round(110000*(pre?CTX.city.mult:1)/1000)*1000;
+  tkHow(wb,'Hiring Capacity and Cost Model',['Enter planned hires and adjust the assumptions on Inputs. Pre-filled values come from the market search.',
+    'Capacity shows how many recruiters you need, the hiring funnel volume and how many roles will be open at once.',
+    'Cost shows total cost of hiring and cost per hire, split by recruiter time, agency fees, advertising and tools, and hiring-manager time.',
+    'Quarterly Plan spreads hires across the year and shows recruiter capacity needed each quarter.'],pre);
+  var inp=[['Input','Value','Notes'],
+    ['Planned hires (next 12 months)',50,''],['Average base salary of hires (USD)',sal,pre?'Market P50 for '+plain(CTX.medRow.lvl):''],['Market time to fill (days)',days,pre?'From the market search':''],
+    ['Requisitions a recruiter can fill per year',load,'~120 hourly/volume, ~40 professional, ~12 executive'],['Recruiter fully loaded annual cost (USD)',rc,pre?'Adjusted for '+plain(CTX.city.label):''],
+    ['Share of hires through agencies',.15,''],['Agency fee (% of first-year base)',.2,''],['Advertising, job boards and tools per hire (USD)',1500,''],
+    ['Hiring-manager hours per hire',15,'Intake, interviews, debriefs'],['Hiring-manager hourly cost (USD)',90,''],
+    ['Offer acceptance rate',.85,''],['Interview-to-offer rate',.25,''],['Screen-to-interview rate',.35,''],['Applicant-to-screen rate',.2,'']];
+  var w1=tkSheet(wb,'Inputs',inp,[46,16,44]);tkFmtCells(w1,['B3','B6','B9','B11'],'$#,##0');tkFmtCells(w1,['B7','B8','B12','B13','B14','B15'],'0%');
+  var cap=[['Capacity','Value'],['In-house hires',F('Inputs!B2*(1-Inputs!B7)')],['Recruiters needed (FTE)',F('Inputs!B2*(1-Inputs!B7)/Inputs!B5')],['Roles open at any one time',F('Inputs!B2*Inputs!B4/365')],[],
+    ['Hiring funnel (12 months)','Volume'],['Offers to make',F('Inputs!B2/Inputs!B12')],['Interviews (finalist stage)',F('B7/Inputs!B13')],['Screens',F('B8/Inputs!B14')],['Applicants needed',F('B9/Inputs!B15')]];
+  var w2=tkSheet(wb,'Capacity',cap,[34,14]);['B2','B4','B7','B8','B9','B10'].forEach(function(a){if(w2[a])w2[a].z='#,##0'});tkFmtCells(w2,['B3'],'0.0');
+  var cost=[['Cost of hiring','USD'],['Recruiter cost',F('Capacity!B3*Inputs!B6')],['Agency fees',F('Inputs!B2*Inputs!B7*Inputs!B3*Inputs!B8')],['Advertising, job boards and tools',F('Inputs!B2*Inputs!B9')],
+    ['Hiring-manager time',F('Inputs!B2*Inputs!B10*Inputs!B11')],['Total cost of hiring',F('SUM(B2:B5)')],['Cost per hire',F('IFERROR(B6/Inputs!B2,0)')],['Cost per hire as % of base',F('IFERROR(B7/Inputs!B3,0)')]];
+  var w3=tkSheet(wb,'Cost',cost,[36,16]);tkFmtCells(w3,['B2','B3','B4','B5','B6','B7'],'$#,##0');tkFmtCells(w3,['B8'],'0.0%');
+  var qp=[['Quarter','Planned hires','Recruiters needed (FTE)','Cost of hiring (USD)'],['Q1',F('ROUND(Inputs!B2*0.3,0)')],['Q2',F('ROUND(Inputs!B2*0.3,0)')],['Q3',F('ROUND(Inputs!B2*0.2,0)')],['Q4',F('Inputs!B2-SUM(B2:B4)')],['Total',F('SUM(B2:B5)')]];
+  for(var i=2;i<=6;i++){qp[i-1][2]=i<6?F('B'+i+'*(1-Inputs!$B$7)/(Inputs!$B$5/4)'):F('MAX(C2:C5)');qp[i-1][3]=F('B'+i+'*Cost!$B$7')}
+  var w4=tkSheet(wb,'Quarterly Plan',qp,[10,14,22,20],{C:'0.0',D:'$#,##0'});
+  tkSave(wb,'hire',pre);
+};
+
+/* ---------- 5. Skills & Succession Matrix ---------- */
+TK_XLSX.skills=function(pre){
+  var X=window.XLSX,wb=X.utils.book_new(),R=pre?reportData(CTX):null;
+  tkHow(wb,'Skills and Succession Matrix',['Critical Roles: list the roles the business can’t afford to leave empty. Score criticality and flight risk 1-5 and count successors.',
+    'Risk score and bench strength calculate automatically; sort by risk score to set priorities.',
+    'Skills Inventory: pre-filled with in-demand skills for the searched role and how scarce they are in the market. Enter required and current proficiency (1-4).',
+    'The suggested lever recommends Build or Buy based on the gap and market scarcity.',
+    'Talent 9-Box: rate performance and potential 1-3 for each person to place them in the grid.'],pre);
+  var scar=pre?(CTX.difficulty>=70?'High':CTX.difficulty>=50?'Medium':'Low'):'';
+  var c=[['Critical role','Incumbent','Business criticality (1-5)','Flight risk (1-5)','Ready-now successors','Ready in 1-2 years','Market scarcity (Low/Medium/High)','Risk score','Bench strength','Suggested action']];
+  for(var i=0;i<30;i++){var r=i+2;
+    c.push([i===0&&pre?plain(CTX.p.label||CTX.roleLabel):'','','','','','',i===0&&pre?scar:'',F('IF(OR(C'+r+'="",D'+r+'=""),"",C'+r+'*D'+r+'*IF(N(E'+r+')=0,2,1)*IF(G'+r+'="High",1.5,IF(G'+r+'="Medium",1.2,1)))'),
+      FS('IF(A'+r+'="","",IF(N(E'+r+')>=2,"Strong",IF(N(E'+r+')+N(F'+r+')>=2,"Developing","Weak")))'),
+      FS('IF(H'+r+'="","",IF(H'+r+'>=30,"Priority: name successors and a retention plan now",IF(H'+r+'>=15,"Build a development plan for successors","Monitor")))')])}
+  tkSheet(wb,'Critical Roles',c,[36,22,14,12,14,14,18,11,14,48],{H:'0.0'});
+  var s=[['Skill','Market demand index','Market scarcity','Required level (1-4)','Current average level (1-4)','People with this skill','Gap','Suggested lever']];
+  var sk=pre?R.skills:[];
+  for(i=0;i<25;i++){r=i+2;var k=sk[i];
+    s.push([k?k[0]:'',k?k[1]:'',k?(k[2]==='High scarcity'?'High':k[2]==='Moderate'?'Medium':'Low'):'','','','',F('IF(OR(D'+r+'="",E'+r+'=""),"",D'+r+'-E'+r+')'),
+      FS('IF(G'+r+'="","",IF(G'+r+'<=0,"Maintain",IF(C'+r+'="High","Build (scarce in the market)",IF(G'+r+'>=2,"Buy","Build"))))')])}
+  tkSheet(wb,'Skills Inventory',s,[46,18,15,16,22,18,8,30]);
+  var nb=[['Name','Role','Performance (1-3)','Potential (1-3)','9-box placement']];
+  var box='CHOOSE((D{r}-1)*3+C{r},"Talent risk","Core contributor","Solid performer","Inconsistent player","Core player","High performer","Rough diamond","Emerging star","Future leader")';
+  for(i=0;i<40;i++){r=i+2;nb.push(['','','','',FS('IF(OR(C'+r+'="",D'+r+'=""),"",'+box.replace(/\{r\}/g,r)+')')])}
+  tkSheet(wb,'Talent 9-Box',nb,[24,30,16,14,22]);
+  tkSave(wb,'skills',pre);
+};
+
+/* ---------- 7. Quarterly Workforce Review ---------- */
+TK_XLSX.qbr=function(pre){
+  var X=window.XLSX,wb=X.utils.book_new();
+  tkHow(wb,'Quarterly Workforce Review',['Confirm each KPI’s target on KPI Tracker. Targets marked from the market search use that market’s benchmark.',
+    'Enter actuals each quarter. Latest and status update automatically: On track or Off track, based on whether higher or lower is better.',
+    'Use the Review Agenda sheet to run a 60-minute quarterly review with leadership.'],pre);
+  var k=[['KPI','Definition','Better if','Target','Q1','Q2','Q3','Q4','Latest','Status','Owner'],
+    ['Headcount vs. plan','Actual headcount / planned headcount','Higher',1],
+    ['Hires vs. plan','Hires completed / hires planned','Higher',1],
+    ['Time to fill (days)','Average days from requisition approval to offer accepted','Lower',pre?CTX.days:45],
+    ['Offer acceptance rate','Offers accepted / offers made','Higher',.85],
+    ['Cost per hire (USD)','Total cost of hiring / hires','Lower',''],
+    ['Quality of hire (1-5)','Hiring-manager rating at 90 days','Higher',4],
+    ['Regretted attrition (annualized)','Voluntary exits of people you wanted to keep / average headcount','Lower',.08],
+    ['Internal fill rate','Roles filled by internal moves / all roles filled','Higher',.3],
+    ['Average compa-ratio','Average base pay / band midpoint','Higher',.97],
+    ['Labor cost vs. budget','Actual workforce cost / budget','Lower',1],
+    ['Critical roles with a ready-now successor','Critical roles with at least one ready-now successor / critical roles','Higher',.75],
+    ['Engagement score','Latest employee survey index (0-100)','Higher',75]];
+  for(var r=2;r<=13;r++){var row=k[r-1];row.push('','','','',F('IF(H'+r+'<>"",H'+r+',IF(G'+r+'<>"",G'+r+',IF(F'+r+'<>"",F'+r+',IF(E'+r+'<>"",E'+r+',""))))'),
+    FS('IF(OR(I'+r+'="",D'+r+'=""),"",IF(C'+r+'="Higher",IF(I'+r+'>=D'+r+',"On track","Off track"),IF(I'+r+'<=D'+r+',"On track","Off track")))'),'')}
+  var ws=tkSheet(wb,'KPI Tracker',k,[38,62,9,10,10,10,10,10,10,11,16]);
+  [2,3,5,8,9,11,12].forEach(function(r){['D','E','F','G','H','I'].forEach(function(c){if(ws[c+r])ws[c+r].z='0%';else ws[c+r]={t:'z',z:'0%'}})});
+  [6].forEach(function(r){['D','E','F','G','H','I'].forEach(function(c){if(ws[c+r])ws[c+r].z='$#,##0';else ws[c+r]={t:'z',z:'$#,##0'}})});
+  tkSheet(wb,'Review Agenda',[['Minutes','Agenda item','What to bring','Owner'],
+    [5,'Business context','Changes to strategy, revenue outlook or priorities since last quarter','CEO / business lead'],
+    [10,'KPI scorecard','KPI Tracker: what’s off track and why','Head of HR'],
+    [10,'Hiring and capacity','Hires vs. plan, time to fill, hardest roles, agency spend','Talent Acquisition'],
+    [10,'Market update','Pay movement, competitor hiring, talent supply in key locations (refresh the market search)','Total Rewards / TA'],
+    [10,'Critical roles and succession','Risk scores, bench strength, retention actions','HR Business Partners'],
+    [10,'Plan changes','Build / buy / borrow / automate adjustments, location shifts, budget changes','Head of HR + Finance'],
+    [5,'Decisions and owners','Decisions needed, owners and due dates','All']],[9,30,80,24]);
+  tkSave(wb,'qbr',pre);
+};
+
+/* ---------- 6. Workforce Strategy on a Page (fillable PDF) ---------- */
+function tkPage(pre){
+  return loadLib('jspdf').then(function(){
+    var J=window.jspdf,doc=new J.jsPDF({orientation:'landscape',unit:'pt',format:'letter'}),W=792,H=612,M=30,TF=J.AcroFormTextField||null,B=TK_BRAND;
+    var ink=[15,23,42],mu=[100,116,139],ac=[14,116,144],ln=[203,213,225];
+    function t(s,x,y,sz,col,st,o){doc.setFont('helvetica',st||'normal');doc.setFontSize(sz);doc.setTextColor(col[0],col[1],col[2]);doc.text(String(s),x,y,o||{})}
+    function field(name,x,y,w,h,val,sz,multi,bold){
+      if(TF){var f=new TF();f.fieldName=name;f.Rect=[x,y,w,h];f.multiline=!!multi;f.fontSize=sz;if(bold)f.fontStyle='bold';f.value=val||'';f.defaultValue=val||'';try{doc.addField(f);return}catch(e){TF=null}}
+      doc.setFontSize(sz);if(val){doc.splitTextToSize(val,w-4).slice(0,multi?Math.floor(h/(sz*1.25)):1).forEach(function(l,k){t(l,x+2,y+sz+k*sz*1.25,sz,bold?ink:ink,bold?'bold':'normal')})}
+      else if(multi){doc.setDrawColor(226,232,240);for(var ly=y+16;ly<y+h;ly+=14)doc.line(x,ly,x+w,ly)}
+    }
+    doc.setFillColor(ac[0],ac[1],ac[2]);doc.rect(0,0,W,4,'F');
+    /* logo: uploaded image, or a placeholder box */
+    var lx=M,ly=12,lw=110,lh=36;
+    if(B.logo){var s=Math.min(lw/B.logo.w,lh/B.logo.h);doc.addImage(B.logo.d,'PNG',lx,ly+(lh-B.logo.h*s)/2,B.logo.w*s,B.logo.h*s)}
+    else{doc.setDrawColor(148,163,184);doc.setLineWidth(.8);if(doc.setLineDashPattern)doc.setLineDashPattern([3,2],0);doc.roundedRect(lx,ly,lw,lh,4,4,'S');if(doc.setLineDashPattern)doc.setLineDashPattern([],0);t('YOUR LOGO',lx+lw/2,ly+lh/2+3,8,mu,'bold',{align:'center'})}
+    t('WORKFORCE STRATEGY ON A PAGE',lx+lw+14,26,13,ink,'bold');
+    field('company',lx+lw+12,31,250,16,B.company||'[Company name]',10,false,false);
+    var meta=[['Business unit',B.unit||''],['Plan period',B.period||''],['Owner',B.by||''],['Date',new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})]];
+    meta.forEach(function(m,k){var mx=W-M-4*92+k*92;t(m[0].toUpperCase(),mx,18,6,mu,'bold');doc.setDrawColor(ln[0],ln[1],ln[2]);doc.line(mx,44,mx+84,44);field('meta'+k,mx,29,84,14,m[1],8,false,false)});
+    var boxes=[['1. Business priorities','What the business must achieve in the next 12-36 months.'],
+      ['2. Workforce demand','Roles, skills and headcount those priorities require.'],
+      ['3. Critical gaps and risks','Biggest gaps after attrition; roles we can’t afford to leave empty.'],
+      ['4. Build / Buy / Borrow / Automate','How each gap will be closed, and why.'],
+      ['5. Location strategy','Where roles will sit (hubs, nearshore, remote) and why those markets.'],
+      ['6. Investment and budget','Workforce cost, hiring and reskilling budget, expected return.'],
+      ['7. KPIs we will track','Targets reviewed every quarter.'],
+      ['8. Market snapshot','Pay, talent supply and competition in our key markets.'],
+      ['9. Decisions needed from leadership','Approvals, trade-offs and owners.']];
+    var gw=(W-2*M-2*12)/3,gh=170,y0=58;
+    var kpis='- Hires vs. plan\n- Time to fill'+(pre?' (market: '+CTX.days+' days)':'')+'\n- Offer acceptance rate\n- Regretted attrition\n- Internal fill rate\n- Critical roles with a ready-now successor\n- Labor cost vs. budget';
+    var snap=pre?plain(CTX.city.label)+' | '+plain(CTX.roleLabel)+'\n- Median '+compBasis(CTX).s+' (P50): '+money(CTX.medRow.tc)+(CTX.cc==='IN'?' ('+inrP((CTX.medRow.tc))+')':'')+' | base '+money(CTX.medRow.mid)+'\n- Talent pool: '+fmt(CTX.pool)+' | Open roles: '+fmt(CTX.openings)+'\n- Avg days to fill: '+CTX.days+'\n- Competition: '+CTX.competition+'/100 | Hiring difficulty: '+CTX.difficulty+'/100\n- Demand growth: '+CTX.growth+'% YoY\n- Top competitors: '+CTX.companies.slice(0,3).map(function(c){return plain(c.n)}).join(', '):'';
+    boxes.forEach(function(b,i){
+      var cx=M+(i%3)*(gw+12),cy=y0+Math.floor(i/3)*(gh+8);
+      doc.setDrawColor(ln[0],ln[1],ln[2]);doc.setLineWidth(.8);doc.roundedRect(cx,cy,gw,gh,6,6,'S');
+      doc.setFillColor(ac[0],ac[1],ac[2]);doc.rect(cx+10,cy+8,18,2,'F');
+      field('title'+(i+1),cx+8,cy+12,gw-16,15,b[0],10,false,true);
+      var body=i===6?kpis:i===7&&pre?snap:'';
+      t(b[1],cx+10,cy+36,6.8,mu);
+      field('box'+(i+1),cx+8,cy+41,gw-16,gh-49,body,8,true,false);
+    });
+    t((B.conf?B.conf+'  |  ':'')+'Every field is editable: type on screen in any PDF reader, or print and write by hand.'+(pre?'  Market snapshot: modeled estimates from public data (Global Workforce Grid), '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+'; informational use only.':''),M,H-12,6.3,mu);
+    doc.save(tkFile('page',pre)+'.pdf');
+  });
+}
 
 function exportPDF(){
   if(CTX)track('report_download',{file_type:'pdf',search_city:CTX.city.label,search_role:CTX.roleLabel});
@@ -2003,14 +2594,14 @@ function exportPDF(){
     [['Avg days open',x.days+'d'],['Passive talent',x.passive+'%'],['Competition',x.competition+'/100'],['Availability',x.availability+'/100']].forEach(function(s,i){var lx=508+i*102;txt(s[0].toUpperCase(),lx,432,6.5,C.mu,'normal',{charSpace:.6});txt(s[1],lx,458,17,C.cy,'bold')});
     txt('Market type: '+R.tierLabel+' | City pay multiplier '+R.mult.toFixed(2)+'x US baseline',508,484,8,C.ink2);
     /* PAGE 3 — COMPENSATION */
-    frame(3,'Compensation Benchmarks','USD, adjusted to '+R.city+' at '+R.mult.toFixed(2)+'x the US national baseline. '+(R.hasOte?'Base pay plus OTE (base and commission at 100% of quota) and pay mix.':'Base pay; bonus and equity shown separately.'));
+    frame(3,'Compensation Benchmarks','USD, adjusted to '+R.city+' at '+R.mult.toFixed(2)+'x the US national baseline. '+(R.hasOte?'Base pay plus OTE (base and commission at 100% of quota) and pay mix.':R.cc==='IN'?'Base pay and CTC (fixed + target variable + PF/gratuity). INR at '+FX.INR+' per US$.':'Base pay and total comp (base + target bonus).'));
     var rows=R.sal.slice(0,9),rh=rows.length>5?22:26,tEnd=150+46+rows.length*rh;panel(40,150,880,tEnd-150);
-    var cx=[58,420,500,580,660,740,830];(R.hasOte?['ROLE / LEVEL','BASE ENTRY','BASE P50','BASE HIGH','OTE P50','OTE HIGH','PAY MIX']:['ROLE / LEVEL','ENTRY','P25','P50','P75','SENIOR / HIGH','EQUITY']).forEach(function(h,i){txt(h,cx[i],176,7,C.mu,'normal',{charSpace:.8})});
+    var cx=[58,420,500,580,660,740,830];(R.hasOte?['ROLE / LEVEL','BASE ENTRY','BASE P50','BASE HIGH','OTE P50','OTE HIGH','PAY MIX']:['ROLE / LEVEL','ENTRY','P25','P50','P75','SENIOR / HIGH',R.basis.s.toUpperCase()+' P50']).forEach(function(h,i){txt(h,cx[i],176,7,C.mu,'normal',{charSpace:.8})});
     dc(C.ln);doc.line(58,186,902,186);
     rows.forEach(function(r,i){var y2=204+i*rh;if(i%2===0){fc([23,37,74]);doc.rect(50,y2-14,860,rh-2,'F')}
       txt(wrap(r.lvl,350,9)[0],58,y2,9,C.ink,'bold');
       if(R.hasOte){txt(money(r.entry),420,y2,9,C.ink2);txt(money(r.mid),500,y2,9.5,C.cy,'bold');txt(money(r.high),580,y2,9,C.ink2);txt(r.ote?money(r.ote):'-',660,y2,9.5,C.am,'bold');txt(r.oteHigh?money(r.oteHigh):'-',740,y2,9,C.ink2);txt(r.mix||'-',830,y2,8.5,C.mu)}
-      else{txt(money(r.entry),420,y2,9,C.ink2);txt(money(r.p25),500,y2,9,C.ink2);txt(money(r.mid),580,y2,9.5,C.cy,'bold');txt(money(r.p75),660,y2,9,C.ink2);txt(money(r.high)+'+',740,y2,9,C.ink,'bold');txt(r.eq,830,y2,8.5,C.mu)}});
+      else{txt(money(r.entry),420,y2,9,C.ink2);txt(money(r.p25),500,y2,9,C.ink2);txt(money(r.mid),580,y2,9.5,C.cy,'bold');txt(money(r.p75),660,y2,9,C.ink2);txt(money(r.high)+'+',740,y2,9,C.ink,'bold');txt(money(r.tc),830,y2,9.5,C.am,'bold');if(R.cc==='IN')txt(inrP((r.tc)),868,y2,7.5,C.mu)}});
     var ty=398;
     if(rows.length<=5){var ry0=tEnd+14,rh2=ty-14-ry0;panel(40,ry0,880,rh2,'Pay range by level');var mx=Math.max.apply(null,rows.map(function(r){return Math.max(r.high,r.ote||0)}))*1.05,step=Math.min(24,(rh2-44)/rows.length);
       rows.forEach(function(r,i){var y2=ry0+46+i*step;txt(wrap(r.lvl,250,8)[0],58,y2+5,8,C.ink2);var x0=330,w0=R.hasOte?460:520;fc([32,46,84]);doc.roundedRect(x0,y2-1,w0,8,4,4,'F');
@@ -2018,7 +2609,7 @@ function exportPDF(){
         if(R.hasOte){txt(money(r.mid),846,y2+6,8.5,C.cy,'bold',{align:'right'});txt(r.ote?money(r.ote):'',902,y2+6,8.5,C.am,'bold',{align:'right'})}else txt(money(r.mid),902,y2+6,8.5,C.cy,'bold',{align:'right'})});
       txt(R.hasOte?'Blue = base range   |   Teal = P25 to P75   |   White line = base P50   |   Amber dot = OTE':'Blue = entry to senior   |   Teal = P25 to P75   |   White line = P50',902,ry0+26,7,C.mu,'normal',{align:'right'})}
     else ty=Math.max(tEnd+14,398);
-    var tl2=[['VS US NATIONAL',(R.natDiff>=0?'+':'')+R.natDiff+'%','P50 for '+R.sal[0].lvl],(R.medOte?['ON-TARGET EARNINGS (P50)',money(R.medOte),'Pay mix '+R.medMix+' base/variable at target']:['TARGET BONUS / INCENTIVE',R.bonus,R.bonus==='Varies by role'?'Depends on role and employer':'Typical range for this role']),['CITY PAY MULTIPLIER',R.mult.toFixed(2)+'x','Relative to US national baseline']];
+    var tl2=[['VS US NATIONAL',(R.natDiff>=0?'+':'')+R.natDiff+'%','P50 for '+R.sal[0].lvl],(R.medOte?['ON-TARGET EARNINGS (P50)',money(R.medOte),'Pay mix '+R.medMix+' base/variable at target']:['MEDIAN '+R.basis.s.toUpperCase()+' (P50)',R.cc==='IN'?inrP((R.medTc)):money(R.medTc),(R.cc==='IN'?money(R.medTc)+' | ':'')+'Target bonus '+R.bonus]),['CITY PAY MULTIPLIER',R.mult.toFixed(2)+'x','Relative to US national baseline']];
     tl2.forEach(function(k,i){var xx=40+i*297,hh=498-ty;panel(xx,ty,286,hh);txt(k[0],xx+18,ty+22,7,C.mu,'normal',{charSpace:.8});txt(k[1],xx+18,ty+hh/2+12,k[1].length>14?14:22,C.te,'bold');txt(wrap(k[2],250,8)[0],xx+18,ty+hh-16,8,C.ink2)});
     /* PAGE 4 — COMPETITORS & SKILLS */
     frame(4,'Competitor Analysis & Skills','Who is hiring the same talent, the skills in demand, and what candidates value.');
@@ -2078,7 +2669,7 @@ function exportXLSX(){
       X.utils.book_append_sheet(wb,ws,name)}
     add('Summary',[['Global Workforce Grid - Talent Market Report'],[],['Market',R.city],['Region',R.region],['Role',R.role],['Industry',R.industry],['Generated',R.date],[],['Metric','Value','Note']].concat(R.kpis).concat([[],['Disclaimer',DISCLAIMER]]),[24,28,40]);
     if(R.hasOte)add('Compensation',[['Role / Level','Base entry (USD)','Base P25 (USD)','Base P50 (USD)','Base P75 (USD)','Base high (USD)','OTE P50 (USD)','OTE high (USD)','Pay mix (base/variable)']].concat(R.sal.map(function(r){return [r.lvl,r.entry*1000,r.p25*1000,r.mid*1000,r.p75*1000,r.high*1000,r.ote?r.ote*1000:'',r.oteHigh?r.oteHigh*1000:'',r.mix||'']})).concat([[],['City pay multiplier',R.mult],['Base P50 vs US national',R.natDiff/100],['OTE definition','Base plus commission or incentive at 100% of quota']]),[46,14,14,14,14,14,14,14,20],[1,2,3,4,5,6,7]);
-    else add('Compensation',[['Role / Level','Entry (USD)','P25 (USD)','P50 (USD)','P75 (USD)','Senior / High (USD)','Equity (VC/PE)']].concat(R.sal.map(function(r){return [r.lvl,r.entry*1000,r.p25*1000,r.mid*1000,r.p75*1000,r.high*1000,r.eq]})).concat([[],['City pay multiplier',R.mult],['P50 vs US national',R.natDiff/100],['Target bonus / incentive',R.bonus]]),[46,14,14,14,14,18,16],[1,2,3,4,5]);
+    else{var IN_=R.cc==='IN';add('Compensation',[['Role / Level','Base entry (USD)','Base P25 (USD)','Base P50 (USD)','Base P75 (USD)','Base high (USD)',R.basis.s+' P50 (USD)'].concat(IN_?[R.basis.s+' P50 (INR lakh per annum)','Base P50 (INR lakh per annum)']:[]).concat(['Equity (VC/PE)'])].concat(R.sal.map(function(r){return [r.lvl,r.entry*1000,r.p25*1000,r.mid*1000,r.p75*1000,r.high*1000,r.tc*1000].concat(IN_?[Math.round(r.tc*1000*FX.INR/1e4)/10,Math.round(r.mid*1000*FX.INR/1e4)/10]:[]).concat([r.eq])})).concat([[],['City pay multiplier',R.mult],['P50 vs US national',R.natDiff/100],['Target bonus / incentive',R.bonus],[R.basis.s+' definition',R.basis.d]].concat(IN_?[['Exchange rate','US$1 = INR '+FX.INR+' (Dec 2026)']]:[])),[46,14,14,14,14,14,16].concat(IN_?[20,20]:[]).concat([16]),[1,2,3,4,5,6])}
     add('Demand',[[R.demandTitle,'Demand index (%)']].concat(R.demand.map(function(d){return [d[0],d[1]]})).concat([[],['YoY demand growth (%)',R.growth],['Open positions',x.openings],['Avg days open',x.days]]),[44,18]);
     add('Talent Supply',[['Measure','Value (%)']].concat(R.talent.map(function(d){return [d[0],d[1]]})).concat([[],['Talent pool',x.pool],['Talent availability score',R.talentScore],['Competition score',x.competition],['Hiring difficulty',x.difficulty],['Opportunity score',x.oppScore]]),[30,14]);
     add('Work Mode',[['Work mode','Share (%)'],['Fully remote',R.wm.remote],['Hybrid (2-3 days)',R.wm.hybrid],['5 days on-site',R.wm.office]],[22,12]);
@@ -2215,22 +2806,34 @@ function rvRender(failed){
   rDd.addEventListener('mousedown',function(e){var o=e.target.closest('.dd-o[data-v]');if(!o)return;e.preventDefault();rIn.value=o.dataset.l;rHid.value=o.dataset.v;syncInd(o.dataset.v);rDd.classList.remove('open')});
   rIn.addEventListener('blur',function(){setTimeout(function(){rDd.classList.remove('open');var m=null;ROLES.forEach(function(g){g[1].forEach(function(o){if(o[0].toLowerCase()===rIn.value.trim().toLowerCase())m=o})});if(m){rIn.value=m[0];rHid.value=m[1];syncInd(m[1])}else if(!rIn.value.trim()){var ai=iSel.value?allIdFor(iSel.value):-1;rIn.value=ai>-1?RDEF[ai].label:'All Roles';rHid.value=ai>-1?String(ai):'all'}},150)});
   rIn.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=rDd.querySelector('.dd-o[data-v]');if(f){rIn.value=f.dataset.l;rHid.value=f.dataset.v;syncInd(f.dataset.v)}rDd.classList.remove('open');miRun()}});
-  var names=[],seen={};Object.keys(MI_DATA.cities).forEach(function(k){var c=MI_DATA.cities[k];if(!seen[c[2]]){seen[c[2]]=1;names.push([c[2],c[3]])}});
+  var names=[],seen={},alias={};Object.keys(MI_DATA.cities).forEach(function(k){var c=MI_DATA.cities[k];alias[c[2]]=(alias[c[2]]||c[2].toLowerCase())+' '+k;if(!seen[c[2]]){seen[c[2]]=1;names.push([c[2],c[3]])}});
+  function cityMatch(n,q){return alias[n[0]].indexOf(q)>-1}
   function drawCities(q){q=q.toLowerCase().trim();if(q.length<1){cDd.classList.remove('open');return}
-    var m=names.filter(function(n){return n[0].toLowerCase().indexOf(q)>-1}).slice(0,8);
-    if(!m.length){cDd.classList.remove('open');return}
+    var m=names.filter(function(n){return cityMatch(n,q)}).slice(0,8);
+    if(!m.length){cDd.innerHTML='';cDd.classList.remove('open');return}
     cDd.innerHTML=m.map(function(n){return '<div class="dd-o" data-c="'+esc(n[0])+'">'+esc(n[0])+' <span style="color:var(--mute);font-size:12px">· '+n[1]+'</span></div>'}).join('');cDd.classList.add('open');
   }
   cIn.addEventListener('input',function(){drawCities(cIn.value)});
   cIn.addEventListener('blur',function(){setTimeout(function(){cDd.classList.remove('open')},150)});
   cDd.addEventListener('mousedown',function(e){var o=e.target.closest('.dd-o');if(!o)return;e.preventDefault();cIn.value=o.dataset.c;cDd.classList.remove('open')});
   cIn.addEventListener('keydown',function(e){if(e.key==='Enter'){cDd.classList.remove('open');miRun()}});
-  $('mi-btn').onclick=miRun;
-  document.querySelectorAll('.chip').forEach(function(ch){ch.onclick=function(){setSearch(ch.dataset.c,ch.dataset.r);miRun()}});
+  var kIn=$('cmp-in'),kDd=$('cmp-dd');
+  function drawCmp(q){q=q.toLowerCase().trim();if(q.length<1){kDd.innerHTML='';kDd.classList.remove('open');return}
+    var m=names.filter(function(n){return cityMatch(n,q)&&!/^(Remote|US National)/.test(n[0])}).slice(0,8);
+    if(!m.length){kDd.innerHTML='';kDd.classList.remove('open');return}
+    kDd.innerHTML=m.map(function(n){return '<div class="dd-o" data-c="'+esc(n[0])+'">'+esc(n[0])+' <span style="color:var(--mute);font-size:12px">· '+n[1]+'</span></div>'}).join('');kDd.classList.add('open')}
+  kIn.addEventListener('input',function(){drawCmp(kIn.value)});
+  kIn.addEventListener('blur',function(){setTimeout(function(){kDd.classList.remove('open')},150)});
+  kDd.addEventListener('mousedown',function(e){var o=e.target.closest('.dd-o');if(!o)return;e.preventDefault();cmpAdd(o.dataset.c);kIn.value='';kDd.classList.remove('open')});
+  kIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();drawCmp(kIn.value);var f=kDd.querySelector('.dd-o');if(f)cmpAdd(f.dataset.c);else if(kIn.value.trim())cmpAdd(kIn.value.trim());kIn.value='';kDd.classList.remove('open')}});
+  cmpDraw();
+  $('mi-btn').onclick=function(){miRun()};
+  document.querySelectorAll('.chip').forEach(function(ch){ch.onclick=function(){setSearch(ch.dataset.c,ch.dataset.r);MI_CMP=ch.dataset.cmp?ch.dataset.cmp.split('|'):[];cmpDraw();miRun()}});
   document.querySelectorAll('#mnav a').forEach(function(a){a.addEventListener('click',function(){$('mnav').classList.remove('open')})});
 })();
 (function(){
   var rc=Math.floor(ROLE_COUNT/10)*10+'+';document.querySelectorAll('.rc').forEach(function(s){s.textContent=rc});
+  try{tkRefresh();tkBrandInit()}catch(e){}
   try{$('ds-list').innerHTML=SOURCES.map(function(s,i){return '<div class="ds-src"><div class="n">'+(i+1)+'</div><b>'+(s[2]?'<a href="'+esc(s[2])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>':esc(s[0]))+'</b><span>'+esc(s[1])+'</span></div>'}).join('')}catch(e){}
   /* Platform stats, counted from the data on this page. Alias spellings of a metro (e.g. Brooklyn -> New York) count once. */
   function setAll(sel,v){document.querySelectorAll(sel).forEach(function(s){s.textContent=v})}
